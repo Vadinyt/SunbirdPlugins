@@ -1,5 +1,5 @@
 // @description Experimental native server quick switcher for Phoenix 358202: select a currently rendered server without synthetic navigation guesses.
-// @version 0.1.0
+// @version 0.1.1
 // @author SunbirdPlugins contributors
 // @platform android
 // @permissions hooks discord-read
@@ -20,7 +20,7 @@ if(typeof ui.find!=="function"||typeof ui.node!=="function"||typeof ui.dispatch!
 // Ensure view observation is activated even if no other raw UI plugin is enabled.
 removeWatcher=ui.onNode({prefix},()=>{});
 const removers=[];
-if(s.compact&&typeof ui.patchProps==="function")removers.push(ui.patchProps({prefix},{margin:[0,1,0,1]}));
+if(s.compact&&typeof ui.patchProps==="function")removers.push(ui.patchProps({prefix},{margin:[0,1,0,1]},{}));
 function liveRows(){
  const rows=new Map();
  for(const node of ui.find({prefix}).slice(0,200)){

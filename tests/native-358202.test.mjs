@@ -17,8 +17,21 @@ test("native server switcher only dispatches explicitly selected live press-enab
 });
 test("native appearance registers optional rules only on confirmed anchors",()=>{
  const rules=[],removals=[],cleanups=[];
- const host={settings:{define:s=>({...Object.fromEntries(Object.entries(s).map(([k,v])=>[k,v.default])),palette:"rose",menus:false,composer:false,chatSurface:true,navigation:true})},ui:{patchProps:(m,p)=>{rules.push([m,p]);return()=>removals.push(m);},toast(){}},log:{info(){},error(){}},onUnload:f=>cleanups.push(f)};
+ const host={settings:{define:s=>({...Object.fromEntries(Object.entries(s).map(([k,v])=>[k,v.default])),palette:"rose",menus:false,composer:false,chatSurface:true,navigation:true})},ui:{patchProps:(m,p,o)=>{assert.ok(o!==null&&typeof o==="object","Rust binding requires options object");rules.push([m,p]);return()=>removals.push(m);},toast(){}},log:{info(){},error(){}},onUnload:f=>cleanups.push(f)};
  load("native/native-appearance.js",host);
  assert.equal(rules.length,3);assert.equal(rules[0][0],"chat-input-container");assert.equal(rules[1][0].prefix,"navigation.channel:");assert.equal(rules[2][0].prefix,"navigation.category:");
  cleanups[0]();assert.equal(removals.length,3);
+});
+
+test("palette registration supplies actual options objects for every rule",()=>{
+ const rules=[],errors=[],cleanups=[],removals=[];
+ const host={settings:{define:s=>({...Object.fromEntries(Object.entries(s).map(([k,v])=>[k,v.default])),palette:"rose",menus:true,composer:true,chatSurface:true,navigation:true,timestamps:true,authors:true})},ui:{patchProps(m,p,o){if(o===null||typeof o!=="object")throw TypeError("Error converting from js 'undefined' into type 'object'");rules.push([m,p,o]);return()=>removals.push(m);},toast(){}},log:{info(){},error:e=>errors.push(e)},onUnload:f=>cleanups.push(f)};
+ load("native/native-appearance.js",host);
+ assert.equal(errors.length,0);assert.equal(rules.length,10);assert.equal(rules[0][2].target,"sheet");assert.ok(rules.slice(1).every(r=>Object.keys(r[2]).length===0));
+ cleanups[0]();assert.equal(removals.length,10);
+});
+test("compact server switcher passes explicit patch options",()=>{
+ let cleanup;const calls=[];
+ load("native/server-switcher.js",{settings:{define:()=>({compact:true})},ui:{find:()=>[],node(){},dispatch(){},onNode:()=>()=>{},patchProps(m,p,o){assert.ok(o!==null&&typeof o==="object");calls.push(m);return()=>{};},addHeaderButton:()=>()=>{},toast(){}},onUnload:f=>cleanup=f});
+ assert.equal(calls.length,1);cleanup();
 });

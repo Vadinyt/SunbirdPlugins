@@ -1,5 +1,5 @@
 // @description Experimental Android native palette for verified navigation and composer anchors. Restart required.
-// @version 0.3.0
+// @version 0.3.1
 // @author SunbirdPlugins contributors; palette credits: Benjii, dxckie, Catppuccin
 // @platform android
 // @permissions hooks
@@ -29,7 +29,7 @@ const s=phoenix.settings.define({
 const p=map[s.palette];if(!p)return;
 if(typeof phoenix.ui.patchProps!=="function"){phoenix.ui.toast("Native prop patching is unavailable on this build.");return;}
 const rgb=x=>(0xff000000|parseInt(x,16))>>>0,removers=[];
-function patch(match,props,options){const r=phoenix.ui.patchProps(match,props,options);if(typeof r==="function")removers.push(r);}
+function patch(match,props,options={}){const r=phoenix.ui.patchProps(match,props,options);if(typeof r==="function")removers.push(r);}
 try{
  // Known Phoenix 356207 accessibility IDs. No global root overrides.
  if(s.menus)patch("message.actions.root",{background:rgb(p.surface)},{target:"sheet"});

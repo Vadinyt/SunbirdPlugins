@@ -29,7 +29,7 @@
       "permissions": [
         "hooks"
       ],
-      "note": "Confirmed composer/container/channel/category anchors on 358202; optional background rules; actual render not yet tested."
+      "note": "Confirmed composer/container/channel/category anchors on 358202; optional background rules; actual render not yet tested. v0.3.1 fixes explicit undefined passed to the Rust options binding."
     },
     {
       "name": "Native Diagnostics",
@@ -66,7 +66,7 @@
         "hooks",
         "discord-read"
       ],
-      "note": "Verified navigation.server: selector; explicit native press only after validating live row and user-selected guild. Optional compact row margin. Not original drawer gestures."
+      "note": "Verified navigation.server: selector; explicit native press only after validating live row and user-selected guild. Optional compact row margin. Not original drawer gestures. v0.1.1 supplies explicit empty patch options for compact rows."
     }
   ]
 }

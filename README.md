@@ -83,3 +83,7 @@ The full variant includes 65 regular adaptations and 4 native experiments. The n
 ## v0.7.0 — verified Android anchors
 
 Device structural capture succeeded. Optional Native Appearance navigation/composer background rules and Native Server Switcher are included in the full bundle. Both remain experimental; server switcher is a quick-selection alternative, not a full Server Drawer 120Hz replacement.
+
+## v0.7.1 — native patch options compatibility
+
+The Phoenix 358202 device log showed `Error converting from js 'undefined' into type 'object'` during palette registration. Native Appearance now always supplies an actual options object to `patchProps`; the compact server switcher uses the same convention. Regression tests mimic the strict Rust argument conversion. On-device rendering remains unverified. Keep only one bundle active, and disable equivalent standalone plugins. Other Sunbird host initialization and DNS warnings are not addressed by this fix.
