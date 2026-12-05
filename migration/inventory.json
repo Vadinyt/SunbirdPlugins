@@ -223,7 +223,7 @@
       "enabled": true,
       "sourceRepo": "https://val.is-your.app/",
       "status": "experimental-native-diagnostics",
-      "note": "New local redacted native tree report; does not replicate all Valenced Diagnostics metrics.",
+      "note": "Device diagnostic succeeded using named-node fallback (16 samples, zero capture errors). Root operation still absent.",
       "nativeFile": "native/native-diagnostics.js"
     },
     {
@@ -683,8 +683,9 @@
       "version": "1.0.14",
       "enabled": true,
       "sourceRepo": "https://raw.githubusercontent.com/Vadinyt/ValencedFonts/main/index.json",
-      "status": "blocked-or-review-native",
-      "note": "Original source README confirms native-driven transforms, folder drag/drop, virtualized lists and context menus. Current Android plugin API supplies raw mounts and events, not native server rail navigation, stable folder/member data, or measured frame scheduling. Requires runtime extension plus target build capture; no menu substitute claimed."
+      "status": "experimental-native-recreation",
+      "note": "Native server quick switcher and optional compact row spacing; target build report confirms navigation.server: rows, but their press event and actual navigation must be tested. Not equivalent to animated drawer, folder drag/drop or 120 Hz measured performance.",
+      "nativeFile": "native/server-switcher.js"
     },
     {
       "id": "marklong.server-info",

@@ -79,3 +79,7 @@ The full variant includes 65 regular adaptations and 4 native experiments. The n
 ## v0.6.1 — Phoenix 358202 compatibility audit
 
 [Static APK audit and single-session native capture](migration/APK-358202.md). Native Diagnostics v0.2.0 adds local, bounded multi-screen structural capture and API availability reporting. No APK or proprietary resources are published. Native functionality remains subject to device testing.
+
+## v0.7.0 — verified Android anchors
+
+Device structural capture succeeded. Optional Native Appearance navigation/composer background rules and Native Server Switcher are included in the full bundle. Both remain experimental; server switcher is a quick-selection alternative, not a full Server Drawer 120Hz replacement.

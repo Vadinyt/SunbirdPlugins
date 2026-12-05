@@ -54,5 +54,5 @@ test("full bundle has all regular and native sources, no duplicate module IDs",(
  assert.equal(new Set([...paths,...n.map(x=>x.file)]).size,paths.length+n.length);
  for(const p of [...paths,...n.map(x=>x.file)])assert.ok(full.includes(readFileSync(new URL("../"+p,import.meta.url),"utf8").trim()),p);
  for(const p of n){assert.ok(!basic.includes(readFileSync(new URL("../"+p.file,import.meta.url),"utf8").trim()));assert.match(full,new RegExp('"id":"'+p.file.slice(7,-3)+'"[^\\n]*"defaultEnabled":false'));}
- assert.match(full,/^\/\/ @permissions discord gateway hooks http messages$/m);
+ assert.match(full,/^\/\/ @permissions discord discord-read gateway hooks http messages$/m);
 });

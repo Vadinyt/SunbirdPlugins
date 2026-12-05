@@ -28,7 +28,8 @@
       ],
       "permissions": [
         "hooks"
-      ]
+      ],
+      "note": "Confirmed composer/container/channel/category anchors on 358202; optional background rules; actual render not yet tested."
     },
     {
       "name": "Native Diagnostics",
@@ -55,6 +56,17 @@
       "platform": "android",
       "status": "experimental-unverified",
       "permissions": []
+    },
+    {
+      "name": "Native Server Switcher",
+      "file": "native/server-switcher.js",
+      "platform": "android",
+      "status": "experimental-unverified",
+      "permissions": [
+        "hooks",
+        "discord-read"
+      ],
+      "note": "Verified navigation.server: selector; explicit native press only after validating live row and user-selected guild. Optional compact row margin. Not original drawer gestures."
     }
   ]
 }

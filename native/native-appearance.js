@@ -1,5 +1,5 @@
-// @description Experimental Android native palette: message action sheets, composer icons and timestamps. Restart required.
-// @version 0.2.0
+// @description Experimental Android native palette for verified navigation and composer anchors. Restart required.
+// @version 0.3.0
 // @author SunbirdPlugins contributors; palette credits: Benjii, dxckie, Catppuccin
 // @platform android
 // @permissions hooks
@@ -19,9 +19,11 @@ const s=phoenix.settings.define({
  palette:{type:"select",title:"Dark palette",default:"off",options:[{value:"off",label:"Off (Discord)"},...palettes.map(p=>({value:p.id,label:p.name}))],onChange:()=>phoenix.ui.toast("Restart Discord to apply the selected palette.")},
  menus:{type:"switch",title:"Message action sheets",default:true,onChange:()=>phoenix.ui.toast("Restart Discord to apply.")},
  composer:{type:"switch",title:"Composer icon accents",default:true,onChange:()=>phoenix.ui.toast("Restart Discord to apply.")},
+ chatSurface:{type:"switch",title:"Chat input surface",default:false,onChange:()=>phoenix.ui.toast("Restart Discord to apply.")},
+ navigation:{type:"switch",title:"Navigation row accents",description:"Experimental row background; may replace native selected-row highlights.",default:false,onChange:()=>phoenix.ui.toast("Restart Discord to apply.")},
  timestamps:{type:"switch",title:"Timestamp accents",default:false,onChange:()=>phoenix.ui.toast("Restart Discord to apply.")},
  authors:{type:"switch",title:"Author text (replaces role color)",default:false,onChange:()=>phoenix.ui.toast("Restart Discord to apply.")},
- preview:{type:"button",title:"Preview selected palette",onPress(){const p=map[s.palette];if(!p)return phoenix.ui.toast("Select a palette first.");phoenix.ui.openPage({title:p.name,sections:[{type:"text",title:"Palette",text:"Surface #"+p.surface+"\nText #"+p.text+"\nMuted #"+p.muted+"\nAccent #"+p.accent},{type:"buttons",buttons:[{label:"Copy palette",onPress:()=>phoenix.ui.copy(JSON.stringify(p,null,2))}]}]});}},
+ preview:{type:"button",title:"Copy selected palette",onPress(){const p=map[s.palette];if(!p)return phoenix.ui.toast("Select a palette first.");phoenix.ui.copy(JSON.stringify(p,null,2));phoenix.ui.toast("Selected palette copied.");}},
  restart:{type:"button",title:"Restart Discord",onPress(){if(typeof phoenix.ui.restart==="function")phoenix.ui.restart();else phoenix.ui.toast("Close and reopen Discord.");}}
 });
 const p=map[s.palette];if(!p)return;
@@ -32,6 +34,11 @@ try{
  // Known Phoenix 356207 accessibility IDs. No global root overrides.
  if(s.menus)patch("message.actions.root",{background:rgb(p.surface)},{target:"sheet"});
  if(s.composer)for(const id of ["send","composer.expressions","composer.gift","Record Voice Message"])patch(id,{tint:rgb(p.accent)});
+ if(s.chatSurface)patch("chat-input-container",{background:rgb(p.surface)});
+ if(s.navigation){
+  patch({prefix:"navigation.channel:"},{background:rgb(p.surface)});
+  patch({prefix:"navigation.category:"},{background:rgb(p.surface)});
+ }
  if(s.timestamps)patch({prefix:"message.timestamp:"},{color:rgb(p.muted)});
  if(s.authors)patch({prefix:"message.author:"},{color:rgb(p.text)});
  phoenix.log.info("Native palette registered: "+p.id+" ("+removers.length+" rules)");
