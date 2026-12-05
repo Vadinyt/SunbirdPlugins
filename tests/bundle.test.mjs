@@ -23,7 +23,8 @@ function run(chosen={}){
 }
 test("bundle includes all enabled implemented Android modules with namespaced settings",()=>{
  const r=run();const inv=JSON.parse(readFileSync(new URL("../migration/inventory.json",import.meta.url),"utf8"));
- assert.equal(Object.keys(r.schema()).filter(k=>k.startsWith("feature__")).length,inv.plugins.filter(p=>p.enabled&&p.file).length);
+ const extra=JSON.parse(readFileSync(new URL("../migration/equibird.json",import.meta.url),"utf8"));
+ assert.equal(Object.keys(r.schema()).filter(k=>k.startsWith("feature__")).length,[...inv.plugins,...extra.plugins].filter(p=>p.enabled&&p.file).length);
  assert.ok(r.commands.has("cat"));assert.ok(r.commands.has("serverinfo"));
  assert.equal(r.tabs.length,1);assert.equal(r.actions.length,2);
  assert.ok(r.schema()["animal-commands__enabled_cat"]);assert.ok(r.schema()["who-reacted__maxUsers"]);assert.ok(r.schema()["codeblock-viewer__highlight"]);
@@ -40,6 +41,12 @@ test("bundle feature switches are honored at startup",()=>{
 });
 test("bundle banner contains valid permission tokens and no dynamic loading",()=>{
  const header=source.split("\n").find(x=>x.startsWith("// @permissions "));
- assert.equal(header,"// @permissions discord http");
+ assert.equal(header,"// @permissions discord gateway http messages");
  assert.doesNotMatch(source,/\beval\s*\(|\bnew\s+Function\s*\(/);
+});
+
+test("Equibird additions are opt-in and retain namespaced settings",()=>{
+ const normal=run();assert.equal(normal.schema().feature__copy_user_mention.default,false);
+ const enabled=run({feature__copy_user_mention:true,feature__copy_user_urls:true,feature__unit_converter:true});
+ assert.equal(enabled.actions.length,5);assert.ok(enabled.schema()["unit-converter__myUnits"]);
 });

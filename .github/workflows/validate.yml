@@ -26,6 +26,7 @@ jobs:
           path: |
             plugins/*.js
             migration/inventory.json
+            migration/equibird.json
             sunbird-plugins.js
           if-no-files-found: error
   publish-bundle:

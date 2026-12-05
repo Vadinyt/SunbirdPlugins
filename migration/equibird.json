@@ -1,0 +1,812 @@
+{
+  "format": "equibird-import-v1",
+  "archiveFile": "plugins.zip",
+  "sourceCount": 94,
+  "plugins": [
+    {
+      "id": "equibird.at-someone",
+      "name": "At Someone",
+      "archivePath": "plugins/at-someone.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.auto-dnd-while-playing",
+      "name": "Auto Dnd While Playing",
+      "archivePath": "plugins/auto-dnd-while-playing.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.better-plus-reacts",
+      "name": "Better Plus Reacts",
+      "archivePath": "plugins/better-plus-reacts.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.better-sessions",
+      "name": "Better Sessions",
+      "archivePath": "plugins/better-sessions.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.block-keywords",
+      "name": "Block Keywords",
+      "archivePath": "plugins/block-keywords.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "block-keywords"
+    },
+    {
+      "id": "equibird.blur-nsfw",
+      "name": "Blur Nsfw",
+      "archivePath": "plugins/blur-nsfw.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "blur-nsfw"
+    },
+    {
+      "id": "equibird.bypass-status",
+      "name": "Bypass Status",
+      "archivePath": "plugins/bypass-status.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.clean-channel-name",
+      "name": "Clean Channel Name",
+      "archivePath": "plugins/clean-channel-name.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.client-side-block",
+      "name": "Client Side Block",
+      "archivePath": "plugins/client-side-block.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.content-warning",
+      "name": "Content Warning",
+      "archivePath": "plugins/content-warning.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.copy-emoji-markdown",
+      "name": "Copy Emoji Markdown",
+      "archivePath": "plugins/copy-emoji-markdown.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/copy-emoji-markdown.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.copy-file-contents",
+      "name": "Copy File Contents",
+      "archivePath": "plugins/copy-file-contents.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.copy-profile-colors",
+      "name": "Copy Profile Colors",
+      "archivePath": "plugins/copy-profile-colors.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/copy-profile-colors.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.copy-user-mention",
+      "name": "Copy User Mention",
+      "archivePath": "plugins/copy-user-mention.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/copy-user-mention.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.copy-user-urls",
+      "name": "Copy User Urls",
+      "archivePath": "plugins/copy-user-urls.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/copy-user-urls.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.custom-commands",
+      "name": "Custom Commands",
+      "archivePath": "plugins/custom-commands.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/custom-commands.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.custom-idle",
+      "name": "Custom Idle",
+      "archivePath": "plugins/custom-idle.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.custom-rpc",
+      "name": "Custom Rpc",
+      "archivePath": "plugins/custom-rpc.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.decode-base64",
+      "name": "Decode Base64",
+      "archivePath": "plugins/decode-base64.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/decode-base64.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.download-all-attachments",
+      "name": "Download All Attachments",
+      "archivePath": "plugins/download-all-attachments.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.equicord-themes",
+      "name": "Equicord Themes",
+      "archivePath": "plugins/equicord-themes.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "android-api-review",
+      "note": "Full mobile CSS theme API unavailable; desktop support is not Android support."
+    },
+    {
+      "id": "equibird.export-messages",
+      "name": "Export Messages",
+      "archivePath": "plugins/export-messages.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.fake-profile-themes",
+      "name": "Fake Profile Themes",
+      "archivePath": "plugins/fake-profile-themes.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.favorite-anything",
+      "name": "Favorite Anything",
+      "archivePath": "plugins/favorite-anything.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "favorite-anything"
+    },
+    {
+      "id": "equibird.fix-file-extensions",
+      "name": "Fix File Extensions",
+      "archivePath": "plugins/fix-file-extensions.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.friend-invites",
+      "name": "Friend Invites",
+      "archivePath": "plugins/friend-invites.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.friendship-ranks",
+      "name": "Friendship Ranks",
+      "archivePath": "plugins/friendship-ranks.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.google-that",
+      "name": "Google That",
+      "archivePath": "plugins/google-that.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/google-that.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.hide-media",
+      "name": "Hide Media",
+      "archivePath": "plugins/hide-media.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.hide-messages",
+      "name": "Hide Messages",
+      "archivePath": "plugins/hide-messages.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.husk",
+      "name": "Husk",
+      "archivePath": "plugins/husk.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.i-remember-you",
+      "name": "I Remember You",
+      "archivePath": "plugins/i-remember-you.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.ignore-activities",
+      "name": "Ignore Activities",
+      "archivePath": "plugins/ignore-activities.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.ignore-calls",
+      "name": "Ignore Calls",
+      "archivePath": "plugins/ignore-calls.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.in-role",
+      "name": "In Role",
+      "archivePath": "plugins/in-role.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.ingtoninator",
+      "name": "Ingtoninator",
+      "archivePath": "plugins/ingtoninator.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.invisible-chat",
+      "name": "Invisible Chat",
+      "archivePath": "plugins/invisible-chat.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.keyword-notify",
+      "name": "Keyword Notify",
+      "archivePath": "plugins/keyword-notify.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "keyword-notify"
+    },
+    {
+      "id": "equibird.message-burst",
+      "name": "Message Burst",
+      "archivePath": "plugins/message-burst.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.message-click-actions",
+      "name": "Message Click Actions",
+      "archivePath": "plugins/message-click-actions.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "taptap"
+    },
+    {
+      "id": "equibird.message-colors",
+      "name": "Message Colors",
+      "archivePath": "plugins/message-colors.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.message-fetch-timer",
+      "name": "Message Fetch Timer",
+      "archivePath": "plugins/message-fetch-timer.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.message-link-embeds",
+      "name": "Message Link Embeds",
+      "archivePath": "plugins/message-link-embeds.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.message-notifier",
+      "name": "Message Notifier",
+      "archivePath": "plugins/message-notifier.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.message-peek",
+      "name": "Message Peek",
+      "archivePath": "plugins/message-peek.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.more-commands",
+      "name": "More Commands",
+      "archivePath": "plugins/more-commands.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.music-rich-presence",
+      "name": "Music Rich Presence",
+      "archivePath": "plugins/music-rich-presence.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.mutual-group-dms",
+      "name": "Mutual Group Dms",
+      "archivePath": "plugins/mutual-group-dms.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.new-guild-settings",
+      "name": "New Guild Settings",
+      "archivePath": "plugins/new-guild-settings.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.no-reply-ping",
+      "name": "No Reply Ping",
+      "archivePath": "plugins/no-reply-ping.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "no-reply-mention"
+    },
+    {
+      "id": "equibird.no-track",
+      "name": "No Track",
+      "archivePath": "plugins/no-track.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.normalize-message-links",
+      "name": "Normalize Message Links",
+      "archivePath": "plugins/normalize-message-links.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/normalize-message-links.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.pause-invites-forever",
+      "name": "Pause Invites Forever",
+      "archivePath": "plugins/pause-invites-forever.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.ping-notifications",
+      "name": "Ping Notifications",
+      "archivePath": "plugins/ping-notifications.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.polish-wording",
+      "name": "Polish Wording",
+      "archivePath": "plugins/polish-wording.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.preview-message",
+      "name": "Preview Message",
+      "archivePath": "plugins/preview-message.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/preview-message.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.questify",
+      "name": "Questify",
+      "archivePath": "plugins/questify.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.read-all-notifications",
+      "name": "Read All Notifications",
+      "archivePath": "plugins/read-all-notifications.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.repeat-messages",
+      "name": "Repeat Messages",
+      "archivePath": "plugins/repeat-messages.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.replace-google-search",
+      "name": "Replace Google Search",
+      "archivePath": "plugins/replace-google-search.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.reply-ping-control",
+      "name": "Reply Ping Control",
+      "archivePath": "plugins/reply-ping-control.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.reveal-all-spoilers",
+      "name": "Reveal All Spoilers",
+      "archivePath": "plugins/reveal-all-spoilers.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.scheduled-messages",
+      "name": "Scheduled Messages",
+      "archivePath": "plugins/scheduled-messages.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.sed-enhanced",
+      "name": "Sed Enhanced",
+      "archivePath": "plugins/sed-enhanced.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.send-timestamps",
+      "name": "Send Timestamps",
+      "archivePath": "plugins/send-timestamps.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/send-timestamps.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.server-info",
+      "name": "Server Info",
+      "archivePath": "plugins/server-info.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "our existing server-info"
+    },
+    {
+      "id": "equibird.show-badges-in-chat",
+      "name": "Show Badges In Chat",
+      "archivePath": "plugins/show-badges-in-chat.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.show-connections",
+      "name": "Show Connections",
+      "archivePath": "plugins/show-connections.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.show-me-your-name",
+      "name": "Show Me Your Name",
+      "archivePath": "plugins/show-me-your-name.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "show-me-your-name"
+    },
+    {
+      "id": "equibird.signature",
+      "name": "Signature",
+      "archivePath": "plugins/signature.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.silence-users",
+      "name": "Silence Users",
+      "archivePath": "plugins/silence-users.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.song-link",
+      "name": "Song Link",
+      "archivePath": "plugins/song-link.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.split-large-messages",
+      "name": "Split Large Messages",
+      "archivePath": "plugins/split-large-messages.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.spotify-share-commands",
+      "name": "Spotify Share Commands",
+      "archivePath": "plugins/spotify-share-commands.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.sticker-blocker",
+      "name": "Sticker Blocker",
+      "archivePath": "plugins/sticker-blocker.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.streaks",
+      "name": "Streaks",
+      "archivePath": "plugins/streaks.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.talk-in-reverse",
+      "name": "Talk In Reverse",
+      "archivePath": "plugins/talk-in-reverse.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/talk-in-reverse.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.timeout-duration",
+      "name": "Timeout Duration",
+      "archivePath": "plugins/timeout-duration.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "show-timeout-duration"
+    },
+    {
+      "id": "equibird.timezones",
+      "name": "Timezones",
+      "archivePath": "plugins/timezones.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.toast-notifications",
+      "name": "Toast Notifications",
+      "archivePath": "plugins/toast-notifications.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.tone-indicators",
+      "name": "Tone Indicators",
+      "archivePath": "plugins/tone-indicators.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.trivia-ai",
+      "name": "Trivia Ai",
+      "archivePath": "plugins/trivia-ai.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.typing-indicator",
+      "name": "Typing Indicator",
+      "archivePath": "plugins/typing-indicator.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "android-api-review",
+      "note": "Official plugin displayed unsupported on user's phone; requires Android-native review."
+    },
+    {
+      "id": "equibird.unindent",
+      "name": "Unindent",
+      "archivePath": "plugins/unindent.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.unit-converter",
+      "name": "Unit Converter",
+      "archivePath": "plugins/unit-converter.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/unit-converter.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    },
+    {
+      "id": "equibird.unsuppress-embeds",
+      "name": "Unsuppress Embeds",
+      "archivePath": "plugins/unsuppress-embeds.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "unsuppress-embeds"
+    },
+    {
+      "id": "equibird.user-voice-show",
+      "name": "User Voice Show",
+      "archivePath": "plugins/user-voice-show.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "source-review-pending"
+    },
+    {
+      "id": "equibird.view-icons",
+      "name": "View Icons",
+      "archivePath": "plugins/view-icons.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "android-api-review",
+      "note": "Original uses desktop-only openUrl and submenu; needs Android-specific adaptation."
+    },
+    {
+      "id": "equibird.voice-channel-log",
+      "name": "Voice Channel Log",
+      "archivePath": "plugins/voice-channel-log.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.voice-chat-utilities",
+      "name": "Voice Chat Utilities",
+      "archivePath": "plugins/voice-chat-utilities.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.voice-download",
+      "name": "Voice Download",
+      "archivePath": "plugins/voice-download.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "existing-alternative-candidate",
+      "alternative": "voice-download"
+    },
+    {
+      "id": "equibird.voice-join-messages",
+      "name": "Voice Join Messages",
+      "archivePath": "plugins/voice-join-messages.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.voice-stats",
+      "name": "Voice Stats",
+      "archivePath": "plugins/voice-stats.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "permission-or-privacy-review"
+    },
+    {
+      "id": "equibird.write-upper-case",
+      "name": "Write Upper Case",
+      "archivePath": "plugins/write-upper-case.js",
+      "enabled": true,
+      "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
+      "status": "adaptation-unverified",
+      "file": "plugins/write-upper-case.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
+    }
+  ]
+}
