@@ -16,7 +16,7 @@ function run(chosen={}){
   return values;
  }},storage:{get:k=>memory.get(k),set:(k,v)=>memory.set(k,v),delete:k=>memory.delete(k),keys:()=>Array.from(memory.keys())},
  commands:{list(){return Array.from(commands.values());},register(c){commands.set(c.name,c);return()=>commands.delete(c.name);}},
- ui:{hide(){return()=>{};},addMemberDecoration(){return Object.assign(()=>{},{update(){}});},addMessageAccessory(){return()=>{};},addComposerButton(){return Object.assign(()=>{},{update(){}});},notify(){},addMessageAction(a){actions.push(a);return()=>{};},addProfileTab(t){tabs.push(t);return()=>{};},toast:t=>toasts.push(t),copy(){},async showSheet(){return -1;},openPage(){}},
+ ui:{addHeaderButton(){return()=>{};},addMessageHeaderDecoration(){return Object.assign(()=>{},{update(){}});},hide(){return()=>{};},addMemberDecoration(){return Object.assign(()=>{},{update(){}});},addMessageAccessory(){return()=>{};},addComposerButton(){return Object.assign(()=>{},{update(){}});},notify(){},addMessageAction(a){actions.push(a);return()=>{};},addProfileTab(t){tabs.push(t);return()=>{};},toast:t=>toasts.push(t),copy(){},async showSheet(){return -1;},openPage(){}},
  log:{error(s){failures.push(s);}},gateway:{ready:"ready",messageCreate:"create",messageUpdate:"update",sessionsReplace:"sessions",guildCreate:"guild",channelCreate:"channel",typingStart:"typing"},on(){},hook(){},sleep:async()=>{},messages:{onSend(){},addLocal(){}},discord:{onRequest(){},onResponse(){}},enqueue(){},fetch(){throw Error("unexpected startup network call");},onUnload(fn){unload.push(fn);}};
  vm.runInNewContext(source,{phoenix:host});
  return {commands,actions,tabs,unload,memory,toasts,failures,schema:()=>latest};

@@ -69,3 +69,9 @@ See [recreation report](migration/RECREATION.md). The regular bundle now contain
 ## v0.5.0
 
 See [native continuation](migration/NATIVE-CONTINUATION.md). New standalone native Character Counter and Font Manager, 18 appearance presets, two regular Android recreations, and a generated bundle catalog / flag-only export. Full native parity and device tests remain unfinished.
+
+## v0.6.0 — consolidated build
+
+**Full install URL:** https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/sunbird-plugins-full.js
+
+The full variant includes 65 regular adaptations and 4 native experiments. The native features default off and require the broad hooks permission. Do not enable both bundles or overlapping standalone plugins. Existing standard URL still provides the narrower-permission bundle. [Consolidated implementation and remaining runtime requirements](migration/CONSOLIDATED.md). Device verification remains pending; not all original features are implemented.

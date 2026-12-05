@@ -18,8 +18,8 @@
       "archivePath": "plugins/auto-dnd-while-playing.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "review-required",
-      "note": "Requires broad hooks grant and outgoing presence validation."
+      "status": "blocked-mobile-outgoing-gateway",
+      "note": "Outgoing gateway interception is documented desktop-only. Android native presence support required; no credential handling or presence spoofing shipped."
     },
     {
       "id": "equibird.better-plus-reacts",
@@ -178,8 +178,8 @@
       "archivePath": "plugins/custom-idle.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "review-required",
-      "note": "Requires broad hooks grant and outgoing presence validation."
+      "status": "blocked-mobile-outgoing-gateway",
+      "note": "Outgoing gateway interception is documented desktop-only. Android native presence support required; no credential handling or presence spoofing shipped."
     },
     {
       "id": "equibird.custom-rpc",
@@ -187,8 +187,8 @@
       "archivePath": "plugins/custom-rpc.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "review-required",
-      "note": "Requires broad hooks grant and outgoing presence validation."
+      "status": "blocked-mobile-outgoing-gateway",
+      "note": "Outgoing gateway interception is documented desktop-only. Android native presence support required; no credential handling or presence spoofing shipped."
     },
     {
       "id": "equibird.decode-base64",
@@ -258,8 +258,11 @@
       "archivePath": "plugins/fix-file-extensions.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "review-required",
-      "note": "Renaming file extensions without transcoding can misrepresent actual formats; conflicts with anonymise-file-names."
+      "status": "adaptation-unverified",
+      "note": "Only same-format JPEG aliases and explicit matching MIME. Does not disguise different file formats, change file contents, or bypass upload restrictions.",
+      "file": "plugins/fix-file-extensions.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.friend-invites",
@@ -311,8 +314,11 @@
       "archivePath": "plugins/hide-messages.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending",
-      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
+      "status": "adaptation-unverified",
+      "note": "Session-only selected message IDs, no content retention or deletion events. Filter applies on reload and incoming events; no server writes.",
+      "file": "plugins/hide-messages.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.husk",
@@ -341,8 +347,8 @@
       "archivePath": "plugins/ignore-activities.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "review-required",
-      "note": "Requires broad hooks grant and outgoing presence validation."
+      "status": "blocked-mobile-outgoing-gateway",
+      "note": "Outgoing gateway interception is documented desktop-only. Android native presence support required; no credential handling or presence spoofing shipped."
     },
     {
       "id": "equibird.ignore-calls",
@@ -350,8 +356,11 @@
       "archivePath": "plugins/ignore-calls.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending",
-      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
+      "status": "adaptation-unverified",
+      "note": "Account-scoped local ringing list; no calls placed, no server state changes. Requires incoming call events exposed by installed Phoenix runtime.",
+      "file": "plugins/ignore-calls.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.in-role",
@@ -440,8 +449,11 @@
       "archivePath": "plugins/message-link-embeds.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending",
-      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
+      "status": "adaptation-unverified",
+      "note": "Same open channel only, server permission checks, no auto-fetch or external content, spoilers remain hidden. Native sheet instead of automatic embeds.",
+      "file": "plugins/message-link-embeds.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.message-notifier",
@@ -479,8 +491,8 @@
       "archivePath": "plugins/music-rich-presence.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "review-required",
-      "note": "Requires hooks and external scrobbler credentials; archive includes a shared API key, not republished."
+      "status": "blocked-mobile-outgoing-gateway",
+      "note": "Outgoing gateway interception is documented desktop-only. Android native presence support required; no credential handling or presence spoofing shipped."
     },
     {
       "id": "equibird.mutual-group-dms",
@@ -488,8 +500,11 @@
       "archivePath": "plugins/mutual-group-dms.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending",
-      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
+      "status": "adaptation-unverified",
+      "note": "Profile-triggered read of your own group list, only common groups, no persistent history or background cache.",
+      "file": "plugins/mutual-group-dms.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.new-guild-settings",
@@ -497,8 +512,11 @@
       "archivePath": "plugins/new-guild-settings.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending",
-      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
+      "status": "adaptation-unverified",
+      "note": "Recent-join automation explicitly opt-in; manual command confirms current server only. No mass edits or server administration.",
+      "file": "plugins/new-guild-settings.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.no-reply-ping",
@@ -621,8 +639,11 @@
       "archivePath": "plugins/reply-ping-control.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending",
-      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
+      "status": "adaptation-unverified",
+      "note": "Incoming replies only, own reply notifications. Changes local event mention list; does not ping anyone or change the outgoing reply.",
+      "file": "plugins/reply-ping-control.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.reveal-all-spoilers",
@@ -648,8 +669,11 @@
       "archivePath": "plugins/sed-enhanced.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "review-required",
-      "note": "Original may delete previous message on empty replacement; no implicit deletion shipped."
+      "status": "adaptation-unverified",
+      "note": "Literal replacement preview/copy only, selected recent own message; no implicit deletion, regular-expression execution or edit. Not full original parity.",
+      "file": "plugins/sed-enhanced.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.send-timestamps",
@@ -677,8 +701,11 @@
       "archivePath": "plugins/show-badges-in-chat.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending",
-      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
+      "status": "adaptation-unverified",
+      "note": "Native header decorations from public_flags only, bounded in-memory cache. Generic colored badge glyphs, not counterfeit Discord badges; actual labels in message menu.",
+      "file": "plugins/show-badges-in-chat.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.show-connections",

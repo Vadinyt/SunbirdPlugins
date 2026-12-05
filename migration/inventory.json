@@ -21,8 +21,11 @@
       "version": "1.0.2",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "blocked-or-review-native",
-      "note": "Original modifies opt-in guild settings and listens for joins. No verified Phoenix join/settings store equivalent; requires account-scoped validation."
+      "status": "adaptation-unverified",
+      "note": "Original notification flag preserved except opt-in bit 16384. Requires fresh account-scoped flags from READY/settings events; declines if absent. Automatic recent-join behavior is opt-in. No access-control modification.",
+      "file": "plugins/auto-show-all-channels.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "yumistra.better-animations",
@@ -190,8 +193,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://plugins.val.kmmiio99o.dev/index.json",
-      "status": "blocked-or-review-native",
-      "note": "Equibird uses outgoing gateway hooks; requires broad hooks grant and real presence validation; excluded from all-in-one."
+      "status": "blocked-mobile-outgoing-gateway",
+      "note": "Current phoenix.d.ts explicitly declares outgoing gateway interception desktop-only. Native Android presence write hook required; no fabricated presence implementation."
     },
     {
       "id": "lisaexists.custom-voice-messages",
@@ -310,8 +313,8 @@
       "version": "1.0.2",
       "enabled": true,
       "sourceRepo": "https://k1ng0p.github.io/Valenced-Plugins-by-k1ng0p/",
-      "status": "source-audit-required",
-      "note": "Original feature still requires source and Android API verification; no implementation claimed."
+      "status": "not-recreated-destructive-auto-confirm",
+      "note": "Original automatically confirms deletion, leaving servers, removing friends, blocking and masked links. Native confirmation remains intact; no broad prompt bypass."
     },
     {
       "id": "k1ngop.last-online-tracker",
@@ -437,8 +440,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "blocked-or-review-native",
-      "note": "Equibird custom-idle requires outgoing gateway presence hook with broad hooks grant; no equivalent safe regular-plugin port."
+      "status": "blocked-mobile-outgoing-gateway",
+      "note": "Current phoenix.d.ts explicitly declares outgoing gateway interception desktop-only. Native Android presence write hook required; no fabricated presence implementation."
     },
     {
       "id": "marklong.no-suggestions",
@@ -681,7 +684,7 @@
       "enabled": true,
       "sourceRepo": "https://raw.githubusercontent.com/Vadinyt/ValencedFonts/main/index.json",
       "status": "blocked-or-review-native",
-      "note": "Native Phoenix server-drawer, gesture, virtualization and frame pacing hooks required; cannot reuse React Native FlashList."
+      "note": "Original source README confirms native-driven transforms, folder drag/drop, virtualized lists and context menus. Current Android plugin API supplies raw mounts and events, not native server rail navigation, stable folder/member data, or measured frame scheduling. Requires runtime extension plus target build capture; no menu substitute claimed."
     },
     {
       "id": "marklong.server-info",
