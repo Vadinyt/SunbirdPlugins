@@ -1,5 +1,5 @@
 // @description All-in-one experimental Android adaptations from SunbirdPlugins; feature switches require restart.
-// @version 0.5.0
+// @version 0.6.0
 // @author SunbirdPlugins contributors; original credits in each module
 // @platform android
 // @enabled false
@@ -10,7 +10,7 @@
 (function(host){
   "use strict";
   const modules=[
-Object.assign({"id":"animal-commands","name":"Animal Commands","version":"0.1.0","defaultEnabled":true},{start:function(phoenix){
+Object.assign({"id":"animal-commands","name":"Animal Commands","version":"0.1.0","path":"plugins/animal-commands.js","defaultEnabled":true},{start:function(phoenix){
 // @description Random animal image commands; copies a selected image link for review before sending.
 // @version 0.1.0
 // @author Xezjk (original), SunbirdPlugins contributors (adaptation)
@@ -93,7 +93,53 @@ Object.assign({"id":"animal-commands","name":"Animal Commands","version":"0.1.0"
   phoenix.onUnload(()=>{ active=false; for(const remove of removers.values()) remove(); removers.clear(); });
 })();
 }}),
-Object.assign({"id":"composer-controls","name":"Better Chat Buttons","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"auto-show-all-channels","name":"Auto Show All Channels","version":"0.1.0","path":"plugins/auto-show-all-channels.js","defaultEnabled":false},{start:function(phoenix){
+// @description Apply Discord's Show All Channels preference in a community server
+// @version 0.1.0
+// @author MarkLong0467 (original); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions gateway discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/MarkLong0467/EskimoPlugins/tree/main/plugins/auto-show-all-channels
+(function(){
+"use strict";
+let active=true,busy=false,account=null;const flags=new Map(),fresh=new Set(),BIT=16384;
+const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const s=phoenix.settings.define({automatic:{type:"switch",title:"Apply when joining a community server",default:false,description:"Only changes your own onboarding display preference; does not change channel permissions."}});
+function remember(x){if(valid(x?.guild_id)&&Number.isSafeInteger(x.flags)&&x.flags>=0&&x.flags<=0xffffffff){flags.set(x.guild_id,x.flags);if(flags.size>1000)flags.delete(flags.keys().next().value);}}
+if(phoenix.gateway.ready)phoenix.on(phoenix.gateway.ready,p=>{flags.clear();fresh.clear();account=valid(p?.user?.id)?p.user.id:null;for(const x of p?.user_guild_settings?.entries??[])remember(x);});
+if(phoenix.gateway.userGuildSettingsUpdate)phoenix.on(phoenix.gateway.userGuildSettingsUpdate,remember);
+if(phoenix.gateway.userGuildSettingsGuildUpdate)phoenix.on(phoenix.gateway.userGuildSettingsGuildUpdate,remember);
+async function update(gid,uid){
+ if(!active||!valid(gid)||!valid(uid)||uid!==account||!flags.has(gid))return "Current server preference unavailable; no change made. Reconnect Discord.";
+ const old=flags.get(gid);if((old&BIT)===0)return "Show All Channels is already enabled.";
+ const response=await phoenix.discord.patch("/users/@me/guilds/"+gid+"/settings",{flags:old-(old&BIT)});
+ if(!active||account!==uid)return "Account changed.";
+ if(!response.ok)return "Discord refused the preference change.";
+ const returned=response.json();if(returned?.guild_id===gid&&Number.isSafeInteger(returned.flags))remember(returned);
+ return returned?.guild_id===gid&&Number.isSafeInteger(returned.flags)&&(returned.flags&BIT)===0?"Show All Channels enabled.":"Preference submitted; check the server menu after reconnecting.";
+}
+if(phoenix.gateway.guildCreate)phoenix.on(phoenix.gateway.guildCreate,g=>{
+ const joined=Date.parse(g?.joined_at??""),age=Date.now()-joined;
+ if(!active||!s.automatic||busy||!account||!valid(g?.id)||!g.features?.includes("COMMUNITY")||g.lurker||!Number.isFinite(age)||age<0||age>120000||fresh.has(g.id)||!flags.has(g.id))return;
+ const uid=account;fresh.add(g.id);if(fresh.size>200)fresh.delete(fresh.keys().next().value);
+ busy=true;update(g.id,uid).then(msg=>{if(active&&account===uid)phoenix.ui.toast(msg);}).catch(()=>{if(active)phoenix.ui.toast("Preference update unavailable.");}).finally(()=>{busy=false;});
+});
+phoenix.commands.register({name:"show-all-channels",description:"Enable your community server's Show All Channels preference",async execute(_,c){
+ if(busy||!active||!valid(c.channelId)||!valid(c.currentUserId))return;busy=true;
+ try{const r=await phoenix.discord.get("/channels/"+c.channelId);if(!active||!r.ok)return;const gid=r.json()?.guild_id;if(!valid(gid))return void c.reply("Open a community server channel.");
+ const g=await phoenix.discord.get("/guilds/"+gid);if(!active||!g.ok||!g.json()?.features?.includes("COMMUNITY"))return void c.reply("This is not a verified community server.");
+ if(c.currentUserId!==account||!flags.has(gid))return void c.reply("Server preference unavailable. Reconnect first; nothing was changed.");
+ if((flags.get(gid)&BIT)===0)return void c.reply("Show All Channels already enabled.");
+ const choice=await phoenix.ui.choose({title:"Show all channels?",message:"Change your display preference for this server only. Channel access and age restrictions are unchanged.",options:["Enable","Cancel"]});
+ if(active&&choice===0)c.reply(await update(gid,c.currentUserId));
+ }catch(_){if(active)c.reply("Preference update unavailable; check Discord's server menu.");}finally{busy=false;}
+}});
+phoenix.onUnload(()=>{active=false;flags.clear();fresh.clear();});
+})();
+}}),
+Object.assign({"id":"composer-controls","name":"Better Chat Buttons","version":"0.1.0","path":"plugins/composer-controls.js","defaultEnabled":false},{start:function(phoenix){
 // @description Hide optional native composer buttons and restore them independently
 // @version 0.1.0
 // @author Palm, mantikafasi (feature references); SunbirdPlugins contributors
@@ -118,7 +164,7 @@ for(const k of Object.keys(ids))apply(k,s[k]===true);
 phoenix.onUnload(()=>{for(const r of removers.values())r();removers.clear();});
 })();
 }}),
-Object.assign({"id":"attachment-info","name":"File Size on Picker","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"attachment-info","name":"File Size on Picker","version":"0.1.0","path":"plugins/attachment-info.js","defaultEnabled":false},{start:function(phoenix){
 // @description Inspect filenames, types and sizes of selected message attachments
 // @version 0.1.0
 // @author contrabags, Palm; SunbirdPlugins Android recreation
@@ -136,7 +182,7 @@ phoenix.ui.addMessageAction({label:"Attachment Info",visible:c=>Boolean(c.messag
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"new-members","name":"New Members","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"new-members","name":"New Members","version":"0.1.0","path":"plugins/new-members.js","defaultEnabled":false},{start:function(phoenix){
 // @description Show recent guild join date in a message accessory
 // @version 0.1.0
 // @author bleelblep; SunbirdPlugins Android adaptation
@@ -153,7 +199,7 @@ if(typeof phoenix.ui.addMessageAccessory==="function")phoenix.ui.addMessageAcces
 phoenix.ui.addMessageAction({label:"New Member",visible:c=>Boolean(text(c.message)),onPress:c=>phoenix.ui.toast(text(c.message))});
 })();
 }}),
-Object.assign({"id":"profile-replies","name":"Profile Replies","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"profile-replies","name":"Profile Replies","version":"0.1.0","path":"plugins/profile-replies.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy a profile bio as a quote for a manual reply
 // @version 0.1.0
 // @author k1ng_op; SunbirdPlugins Android adaptation
@@ -172,7 +218,7 @@ phoenix.ui.addProfileTab({title:"Quote bio",async render(c){if(!/^\d{15,20}$/.te
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"pronouns","name":"Pronouns","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"pronouns","name":"Pronouns","version":"0.1.0","path":"plugins/pronouns.js","defaultEnabled":false},{start:function(phoenix){
 // @description Show explicitly published Discord profile pronouns on demand
 // @version 0.1.0
 // @author bleelblep; SunbirdPlugins Android adaptation
@@ -191,7 +237,7 @@ phoenix.ui.addProfileTab({title:"Pronouns",async render(c){if(!/^\d{15,20}$/.tes
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"quoter","name":"Quoter","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"quoter","name":"Quoter","version":"0.1.0","path":"plugins/quoter.js","defaultEnabled":false},{start:function(phoenix){
 // @description Create a formatted text quote from a selected message
 // @version 0.1.0
 // @author Benjii; SunbirdPlugins Android recreation
@@ -210,7 +256,7 @@ phoenix.ui.addMessageAction({label:"Quote Message",visible:c=>Boolean(c.message?
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"repo-post","name":"Repo Post","version":"0.1.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"repo-post","name":"Repo Post","version":"0.1.1","path":"plugins/repo-post.js","defaultEnabled":false},{start:function(phoenix){
 // @description Preview, copy and manually update your own repository thread post.
 // @version 0.1.1
 // @author MarkLong0467 (original), SunbirdPlugins contributors
@@ -325,7 +371,7 @@ Object.assign({"id":"repo-post","name":"Repo Post","version":"0.1.1","defaultEna
   phoenix.onUnload(()=>{active=false;});
 })();
 }}),
-Object.assign({"id":"selectable-bios","name":"Selectable Bios","version":"0.1.0","defaultEnabled":true},{start:function(phoenix){
+Object.assign({"id":"selectable-bios","name":"Selectable Bios","version":"0.1.0","path":"plugins/selectable-bios.js","defaultEnabled":true},{start:function(phoenix){
 // @description Copy a user's visible profile bio from a dedicated profile tab.
 // @version 0.1.0
 // @author Loki-vtx (original), SunbirdPlugins contributors (adaptation)
@@ -361,7 +407,7 @@ Object.assign({"id":"selectable-bios","name":"Selectable Bios","version":"0.1.0"
   phoenix.onUnload(()=>{active=false;remove();});
 })();
 }}),
-Object.assign({"id":"server-info","name":"Server Info","version":"0.1.0","defaultEnabled":true},{start:function(phoenix){
+Object.assign({"id":"server-info","name":"Server Info","version":"0.1.0","path":"plugins/server-info.js","defaultEnabled":true},{start:function(phoenix){
 // @description Read-only information about the server of the current channel.
 // @version 0.1.0
 // @author MarkLong0467, fshin (original idea), SunbirdPlugins contributors
@@ -432,7 +478,7 @@ Object.assign({"id":"server-info","name":"Server Info","version":"0.1.0","defaul
   phoenix.onUnload(()=>{active=false;remove();});
 })();
 }}),
-Object.assign({"id":"codeblock-viewer","name":"Shiki Codeblocks","version":"0.1.0","defaultEnabled":true},{start:function(phoenix){
+Object.assign({"id":"codeblock-viewer","name":"Shiki Codeblocks","version":"0.1.0","path":"plugins/codeblock-viewer.js","defaultEnabled":true},{start:function(phoenix){
 // @description Open fenced code blocks in Phoenix's highlighted viewer; copy raw code.
 // @version 0.1.0
 // @author Palm (original), SunbirdPlugins contributors
@@ -485,7 +531,7 @@ Object.assign({"id":"codeblock-viewer","name":"Shiki Codeblocks","version":"0.1.
   phoenix.onUnload(()=>{active=false;remove();});
 })();
 }}),
-Object.assign({"id":"staff-tags","name":"Staff Tags","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"staff-tags","name":"Staff Tags","version":"0.1.0","path":"plugins/staff-tags.js","defaultEnabled":false},{start:function(phoenix){
 // @description Inspect guild-wide staff role permissions of a selected message author
 // @version 0.1.0
 // @author bleelblep, Fiery, siguma; SunbirdPlugins Android adaptation
@@ -511,7 +557,7 @@ phoenix.ui.addMessageAction({label:"Inspect Staff Tag",visible:c=>id(c.channelId
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"who-reacted","name":"Who Reacted","version":"0.1.0","defaultEnabled":true},{start:function(phoenix){
+Object.assign({"id":"who-reacted","name":"Who Reacted","version":"0.1.0","path":"plugins/who-reacted.js","defaultEnabled":true},{start:function(phoenix){
 // @description View people who reacted to a message, on demand from its action menu.
 // @version 0.1.0
 // @author Palm (original), SunbirdPlugins contributors
@@ -571,7 +617,7 @@ Object.assign({"id":"who-reacted","name":"Who Reacted","version":"0.1.0","defaul
   phoenix.onUnload(()=>{active=false;remove();});
 })();
 }}),
-Object.assign({"id":"better-plus-reacts","name":"Better Plus Reacts","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"better-plus-reacts","name":"Better Plus Reacts","version":"0.1.0","path":"plugins/better-plus-reacts.js","defaultEnabled":false},{start:function(phoenix){
 // @description React to a recent message using +emoji shorthand
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -597,7 +643,7 @@ phoenix.messages.onSend((text,ctx)=>{
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"clean-channel-name","name":"Clean Channel Name","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"clean-channel-name","name":"Clean Channel Name","version":"0.1.0","path":"plugins/clean-channel-name.js","defaultEnabled":false},{start:function(phoenix){
 // @description Normalize decorative channel names locally
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -615,7 +661,7 @@ const guild=g=>{for(const c of g?.channels??[])clean(c);for(const c of g?.thread
 for(const [sig,fn] of [[phoenix.gateway.ready,r=>{for(const g of r?.guilds??[])guild(g);}],[phoenix.gateway.guildCreate,guild],[phoenix.gateway.channelCreate,clean],[phoenix.gateway.channelUpdate,clean],[phoenix.gateway.threadCreate,clean],[phoenix.gateway.threadUpdate,clean]])if(sig)phoenix.hook(sig,{before:fn});
 })();
 }}),
-Object.assign({"id":"client-side-block","name":"Client Side Block","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"client-side-block","name":"Client Side Block","version":"0.1.0","path":"plugins/client-side-block.js","defaultEnabled":false},{start:function(phoenix){
 // @description Mute chosen authors locally without altering server state
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -638,7 +684,7 @@ phoenix.ui.addMessageAction({label:"Block Author Locally",visible:c=>valid(c.mes
 phoenix.commands.register({name:"unblock-local",description:"Remove local block: user ID or all",execute(a,c){const id=a.trim();if(id==="all")blocked.clear();else if(valid(id))blocked.delete(id);else return void c.reply("Enter a user ID or all.");phoenix.storage.set("blocked",[...blocked]);c.reply("Local menu blocks updated; check manual IDs and reload.");}});
 })();
 }}),
-Object.assign({"id":"content-warning","name":"Content Warning","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"content-warning","name":"Content Warning","version":"0.1.0","path":"plugins/content-warning.js","defaultEnabled":false},{start:function(phoenix){
 // @description Locally spoiler user-configured trigger words
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -663,7 +709,7 @@ for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])i
 phoenix.discord.onResponse({method:"GET",pathPrefix:"/channels/",pathIncludes:"/messages"},r=>{if(r.status!==200||!/\/messages(\?|$)/.test(r.path))return;const a=r.json();if(!Array.isArray(a))return;let changed=false;for(const m of a)changed=warn(m)||changed;if(changed)return{body:a};});
 })();
 }}),
-Object.assign({"id":"copy-emoji-markdown","name":"Copy Emoji Markdown","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"copy-emoji-markdown","name":"Copy Emoji Markdown","version":"1.0.1","path":"plugins/copy-emoji-markdown.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy custom emoji markdown from messages and reactions
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -691,7 +737,7 @@ phoenix.ui.addMessageAction({label:"Copy Emoji Markdown",visible:ctx=>emojisOf(c
 }});
 phoenix.onUnload(()=>{active=false;});
 }}),
-Object.assign({"id":"copy-file-contents","name":"Copy File Contents","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"copy-file-contents","name":"Copy File Contents","version":"0.1.0","path":"plugins/copy-file-contents.js","defaultEnabled":false},{start:function(phoenix){
 // @description View and copy text attachments on demand
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -716,7 +762,7 @@ phoenix.ui.addMessageAction({label:"Copy File Contents",visible:c=>files(c.messa
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"copy-profile-colors","name":"Copy Profile Colors","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"copy-profile-colors","name":"Copy Profile Colors","version":"1.0.1","path":"plugins/copy-profile-colors.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy visible profile theme colors on request
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -738,7 +784,7 @@ phoenix.ui.addMessageAction({label:"Copy Profile Colors",visible:ctx=>/^\d{15,20
 }});
 phoenix.onUnload(()=>{active=false;});
 }}),
-Object.assign({"id":"copy-user-mention","name":"Copy User Mention","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"copy-user-mention","name":"Copy User Mention","version":"1.0.1","path":"plugins/copy-user-mention.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy a message author's mention
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -748,7 +794,7 @@ Object.assign({"id":"copy-user-mention","name":"Copy User Mention","version":"1.
 // Based on uploaded plugins/copy-user-mention.js; original: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/copyUserMention
 phoenix.ui.addMessageAction({label:"Copy User Mention",icon:"message.actions.copy_id",visible:ctx=>/^\d{15,20}$/.test(ctx.message?.author?.id??""),onPress(ctx){const id=ctx.message?.author?.id;if(!/^\d{15,20}$/.test(id??""))return;phoenix.ui.copy("<@"+id+">");phoenix.ui.toast("Copied user mention");}});
 }}),
-Object.assign({"id":"copy-user-urls","name":"Copy User Urls","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"copy-user-urls","name":"Copy User Urls","version":"1.0.1","path":"plugins/copy-user-urls.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy a message author's profile URL
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -758,7 +804,7 @@ Object.assign({"id":"copy-user-urls","name":"Copy User Urls","version":"1.0.1","
 // Based on uploaded plugins/copy-user-urls.js; original: https://github.com/Equicord/Equicord/tree/main/src/plugins/copyUserURLs
 phoenix.ui.addMessageAction({label:"Copy User URL",icon:"res://ic_mana_id",visible:ctx=>/^\d{15,20}$/.test(ctx.message?.author?.id??""),onPress(ctx){const id=ctx.message?.author?.id;if(!/^\d{15,20}$/.test(id??""))return;phoenix.ui.copy("<https://discord.com/users/"+id+">");phoenix.ui.toast("Copied user URL");}});
 }}),
-Object.assign({"id":"custom-commands","name":"Custom Commands","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"custom-commands","name":"Custom Commands","version":"1.0.1","path":"plugins/custom-commands.js","defaultEnabled":false},{start:function(phoenix){
 // @description Create and manage local custom slash commands
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -780,7 +826,7 @@ phoenix.commands.register({name:"tag-create",description:"Create a command: /tag
 phoenix.commands.register({name:"tag-delete",description:"Delete a custom command",execute(args,ctx){const n=args.trim().toLowerCase();if(!Object.hasOwn(tags,n)){ctx.reply("No such tag.");return;}delete tags[n];save();registered.get(n)?.();registered.delete(n);ctx.reply("Deleted /"+n);}});
 phoenix.commands.register({name:"tags",description:"List your custom commands",execute(_,ctx){const names=Object.keys(tags).sort();ctx.reply(names.length?names.map(n=>"/"+n+": "+tags[n].slice(0,60)).join("\n").slice(0,1900):"No tags yet.");}});
 }}),
-Object.assign({"id":"decode-base64","name":"Decode Base64","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"decode-base64","name":"Decode Base64","version":"1.0.1","path":"plugins/decode-base64.js","defaultEnabled":false},{start:function(phoenix){
 // @description View and copy readable Base64 text in a selected message
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -809,7 +855,7 @@ function decodeAll(content){if(typeof content!=="string"||content.length>100000)
 phoenix.ui.addMessageAction({label:"Decode Base64",visible:ctx=>decodeAll(ctx.message?.content).length>0,async onPress(ctx){const text=decodeAll(ctx.message?.content).join("\n\n");if(!text)return phoenix.ui.toast("No readable Base64.");const i=await phoenix.ui.showSheet({title:"Decoded Base64",text,monospace:true,options:["Copy","Close"]});if(active&&i===0)phoenix.ui.copy(text);}});
 phoenix.onUnload(()=>{active=false;});
 }}),
-Object.assign({"id":"download-all-attachments","name":"Download All Attachments","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"download-all-attachments","name":"Download All Attachments","version":"0.1.0","path":"plugins/download-all-attachments.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy downloadable attachment links from a selected message
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -826,7 +872,7 @@ phoenix.ui.addMessageAction({label:"Copy Attachment Links",visible:c=>files(c.me
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"export-messages","name":"Export Messages","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"export-messages","name":"Export Messages","version":"0.1.0","path":"plugins/export-messages.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy one selected message as text or JSON
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -847,7 +893,25 @@ phoenix.ui.addMessageAction({label:"Export Message",visible:c=>Boolean(c.message
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"friendship-ranks","name":"Friendship Ranks","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"fix-file-extensions","name":"Fix File Extensions","version":"0.1.0","path":"plugins/fix-file-extensions.js","defaultEnabled":false},{start:function(phoenix){
+// @description Normalize equivalent JPEG filename extensions when MIME type confirms JPEG
+// @version 0.1.0
+// @author thororen (original), Equibird port; SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/fixFileExtensions
+(function(){
+"use strict";
+const s=phoenix.settings.define({enabled:{type:"switch",title:"Normalize verified JPEG aliases",default:true}});
+const mime=x=>String(x??"").toLowerCase().split(";")[0].trim();
+function change(x){if(!s.enabled||!x||typeof x.filename!=="string"||mime(x.content_type??x.contentType)!=="image/jpeg"||!/\.(?:jpeg|jpe|jfif)$/i.test(x.filename))return false;
+ x.filename=x.filename.replace(/\.(?:jpeg|jpe|jfif)$/i,".jpg");return true;}
+for(const [path,key] of [["/attachments","files"],["/messages","attachments"]])phoenix.discord.onRequest({method:"POST",pathPrefix:"/channels/",pathSuffix:path},r=>{const b=r.json();if(!b||!Array.isArray(b[key]))return;let updated=false;for(const x of b[key])updated=change(x)||updated;if(updated)return{body:b};});
+})();
+}}),
+Object.assign({"id":"friendship-ranks","name":"Friendship Ranks","version":"0.1.0","path":"plugins/friendship-ranks.js","defaultEnabled":false},{start:function(phoenix){
 // @description Show the signed-in user's existing friendship duration in a profile tab
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -868,7 +932,7 @@ phoenix.ui.addProfileTab({title:"Friendship Rank",async render(c){if(!valid(c.us
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"google-that","name":"Google That","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"google-that","name":"Google That","version":"1.0.1","path":"plugins/google-that.js","defaultEnabled":false},{start:function(phoenix){
 // @description Create a search link with /googlethat
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -882,7 +946,7 @@ phoenix.commands.register({name:"googlethat",description:"Create a search link",
  const url=(ENGINES[settings.defaultEngine]||ENGINES.Google)+encodeURIComponent(q);const link=settings.noEmbed?"<"+url+">":url;
  return settings.hyperlink?"["+q.replace(/[[\]\\]/g,"")+"]("+link+")":link;}});
 }}),
-Object.assign({"id":"hide-media","name":"Hide Media","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"hide-media","name":"Hide Media","version":"0.1.0","path":"plugins/hide-media.js","defaultEnabled":false},{start:function(phoenix){
 // @description Temporarily hide media in a selected message locally
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -903,7 +967,27 @@ phoenix.ui.addMessageAction({label:"Restore Hidden Media",visible:c=>saved.has(k
 phoenix.onUnload(()=>{alive=false;saved.clear();});
 })();
 }}),
-Object.assign({"id":"husk","name":"Husk","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"hide-messages","name":"Hide Messages","version":"0.1.0","path":"plugins/hide-messages.js","defaultEnabled":false},{start:function(phoenix){
+// @description Temporarily hide selected messages in the local client
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions gateway discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/hideMessages
+(function(){
+"use strict";
+let active=true;const hidden=new Set(),valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x),key=(c,m)=>c+":"+m;
+function isHidden(m){return valid(m?.channel_id)&&valid(m?.id)&&hidden.has(key(m.channel_id,m.id));}
+for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])if(sig)phoenix.hook(sig,{before:m=>isHidden(m)?false:undefined});
+phoenix.discord.onResponse({method:"GET",pathPrefix:"/channels/",pathIncludes:"/messages"},r=>{if(!hidden.size||r.status!==200||!/\/messages(\?|$)/.test(r.path))return;const a=r.json();if(!Array.isArray(a))return;const out=a.filter(m=>!isHidden(m));if(out.length!==a.length)return{body:out};});
+phoenix.ui.addMessageAction({label:"Hide Message Locally",visible:c=>valid(c.channelId)&&valid(c.messageId),onPress(c){if(!active||!valid(c.channelId)||!valid(c.messageId))return;if(hidden.size>=200)return phoenix.ui.toast("Local hide list full.");hidden.add(key(c.channelId,c.messageId));phoenix.ui.toast("Message hidden on next channel reload. /unhide-local restores the list.");}});
+phoenix.commands.register({name:"unhide-local",description:"Restore locally hidden messages on channel reload",execute(_,c){hidden.clear();c.reply("Local hide list cleared. Reopen the channel.");}});
+phoenix.onUnload(()=>{active=false;hidden.clear();});
+})();
+}}),
+Object.assign({"id":"husk","name":"Husk","version":"0.1.0","path":"plugins/husk.js","defaultEnabled":false},{start:function(phoenix){
 // @description React to a selected message with one configured emoji
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -924,7 +1008,36 @@ phoenix.ui.addMessageAction({label:"Husk",visible:c=>id(c.channelId)&&id(c.messa
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"ingtoninator","name":"Ingtoninator","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"ignore-calls","name":"Ignore Calls","version":"0.1.0","path":"plugins/ignore-calls.js","defaultEnabled":false},{start:function(phoenix){
+// @description Mute ringing locally in a selected DM or group conversation
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions gateway discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/ignoreCalls
+(function(){
+"use strict";
+let active=true,me=null;const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const key=id=>"channels-"+id;
+function list(){const x=me&&phoenix.storage.get(key(me));return new Set(Array.isArray(x)?x.filter(valid).slice(0,300):[]);}
+if(phoenix.gateway.ready)phoenix.on(phoenix.gateway.ready,p=>{me=valid(p?.user?.id)?p.user.id:null;});
+if(typeof phoenix.discord.me==="function")phoenix.discord.me().then(u=>{if(active&&!me&&valid(u?.id))me=u.id;}).catch(()=>{});
+function quiet(call){if(!active||!me||!valid(call?.channel_id)||!Array.isArray(call.ringing)||!call.ringing.includes(me)||!list().has(call.channel_id))return;call.ringing=call.ringing.filter(id=>id!==me);}
+for(const sig of [phoenix.gateway.callCreate,phoenix.gateway.callUpdate])if(sig)phoenix.hook(sig,{before:quiet});
+phoenix.commands.register({name:"ignore-calls",description:"Toggle local ringing for the current DM/group",async execute(_,c){
+ if(!active||!valid(c.channelId)||!valid(c.currentUserId))return;
+ try{const r=await phoenix.discord.get("/channels/"+c.channelId);if(!active||!r.ok||![1,3].includes(r.json()?.type))return void c.reply("Open a DM or group DM.");
+ if(me&&me!==c.currentUserId)return void c.reply("Account mismatch; reconnect first.");me=c.currentUserId;
+ const a=list();if(a.has(c.channelId))a.delete(c.channelId);else if(a.size<300)a.add(c.channelId);else return void c.reply("Local call mute list full.");
+ phoenix.storage.set(key(me),[...a]);c.reply(a.has(c.channelId)?"Ringing muted here on this client.":"Ringing restored here.");
+ }catch(_){if(active)c.reply("Call mute unavailable.");}
+}});
+phoenix.onUnload(()=>{active=false;me=null;});
+})();
+}}),
+Object.assign({"id":"ingtoninator","name":"Ingtoninator","version":"0.1.0","path":"plugins/ingtoninator.js","defaultEnabled":false},{start:function(phoenix){
 // @description Add the ington suffix to an eligible word when explicitly toggled
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -946,7 +1059,7 @@ phoenix.messages.onSend(text=>{if(!on||typeof text!=="string"||text.startsWith("
 });
 })();
 }}),
-Object.assign({"id":"message-colors","name":"Message Colors","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"message-colors","name":"Message Colors","version":"0.1.0","path":"plugins/message-colors.js","defaultEnabled":false},{start:function(phoenix){
 // @description Display color codes from messages in a native viewer
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -971,7 +1084,7 @@ phoenix.ui.addMessageAction({label:"Show Colors",visible:c=>colors(c.message?.co
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"message-fetch-timer","name":"Message Fetch Timer","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"message-fetch-timer","name":"Message Fetch Timer","version":"0.1.0","path":"plugins/message-fetch-timer.js","defaultEnabled":false},{start:function(phoenix){
 // @description Measure message history request latency
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -992,7 +1105,34 @@ phoenix.discord.onResponse(filter,r=>{if(!starts.has(r.path))return;const t=star
 phoenix.onUnload(()=>{starts.clear();});
 })();
 }}),
-Object.assign({"id":"more-commands","name":"More Commands","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"message-link-embeds","name":"Message Link Embeds","version":"0.1.0","path":"plugins/message-link-embeds.js","defaultEnabled":false},{start:function(phoenix){
+// @description Preview explicitly selected message links in the current channel
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/plugins/messageLinkEmbeds
+(function(){
+"use strict";
+let active=true,busy=false;
+const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const re=/https?:\/\/(?:(?:canary|ptb)\.)?discord(?:app)?\.com\/channels\/(?:\d{15,20}|@me)\/(\d{15,20})\/(\d{15,20})(?!\d)/g;
+function links(c){if(!valid(c.channelId)||typeof c.message?.content!=="string")return [];const found=new Set();for(const m of c.message.content.matchAll(re))if(m[1]===c.channelId){found.add(m[2]);if(found.size>=10)break;}return [...found];}
+phoenix.ui.addMessageAction({label:"Preview Linked Message",visible:c=>links(c).length>0,async onPress(c){
+ if(!active||busy)return;const a=links(c);if(!a.length)return;busy=true;
+ try{const i=a.length===1?0:await phoenix.ui.choose({title:"Choose linked message",options:a.map((_,j)=>"Link "+(j+1))});if(!active||!valid(a[i]))return;
+ const r=await phoenix.discord.get("/channels/"+c.channelId+"/messages/"+a[i]);if(!active)return;if(!r.ok)return phoenix.ui.toast("Message unavailable or access denied.");
+ const m=r.json();if(m?.id!==a[i]||m.channel_id!==c.channelId)throw Error("Mismatched response");
+ const text=typeof m.content==="string"?m.content.replace(/\|\|[\s\S]*?\|\|/g,"[spoiler hidden]"):"";
+ await phoenix.ui.showSheet({title:String(m.author?.global_name??m.author?.username??"Linked message").slice(0,100),text:(text||"[No text]")+(m.attachments?.length?"\nAttachments: "+m.attachments.length:""),options:["Close"]});
+ }catch(_){if(active)phoenix.ui.toast("Could not preview linked message.");}finally{busy=false;}
+}});
+phoenix.onUnload(()=>{active=false;});
+})();
+}}),
+Object.assign({"id":"more-commands","name":"More Commands","version":"0.1.0","path":"plugins/more-commands.js","defaultEnabled":false},{start:function(phoenix){
 // @description Local utility commands: choices, dice, coin, random numbers and Morse
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -1015,7 +1155,57 @@ const cmds={
 for(const [name,fn] of Object.entries(cmds))phoenix.commands.register({name,description:"Local utility: "+name,execute(args,c){const out=fn(args.slice(0,1000));c.reply(out.slice(0,1900));}});
 })();
 }}),
-Object.assign({"id":"no-track","name":"No Track","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"mutual-group-dms","name":"Mutual Group Dms","version":"0.1.0","path":"plugins/mutual-group-dms.js","defaultEnabled":false},{start:function(phoenix){
+// @description Show group DMs you share with the selected profile
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/plugins/mutualGroupDMs
+(function(){
+"use strict";
+let active=true;
+const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+phoenix.ui.addProfileTab({title:"Mutual Groups",async render(c){
+ if(!valid(c.userId)||!valid(c.currentUserId)||c.userId===c.currentUserId)return [{type:"text",text:"Open another user's profile."}];
+ try{const r=await phoenix.discord.get("/users/@me/channels");if(!active)return [];if(!r.ok)return [{type:"text",text:"Mutual groups unavailable."}];
+ const groups=r.json();if(!Array.isArray(groups))throw Error("Invalid groups");
+ const shared=groups.filter(g=>g?.type===3&&Array.isArray(g.recipients)&&g.recipients.some(u=>u?.id===c.userId));
+ if(!shared.length)return [{type:"text",text:"No mutual group DMs returned."}];
+ return shared.slice(0,100).map(g=>({type:"text",title:String(g.name||"Unnamed group").slice(0,150),text:g.name?"Shared group DM":g.recipients.map(u=>u?.global_name||u?.username||"Member").join(", ").slice(0,400)}));
+ }catch(_){return active?[{type:"text",text:"Could not load mutual groups."}]:[];}
+}});
+phoenix.onUnload(()=>{active=false;});
+})();
+}}),
+Object.assign({"id":"new-guild-settings","name":"New Guild Settings","version":"0.1.0","path":"plugins/new-guild-settings.js","defaultEnabled":false},{start:function(phoenix){
+// @description Apply notification preferences to recently joined servers
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions gateway discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/plugins/newGuildSettings
+(function(){
+"use strict";
+let active=true,busy=false;const seen=new Set(),valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const s=phoenix.settings.define({automatic:{type:"switch",title:"Apply to newly joined servers",default:false},muted:{type:"switch",title:"Mute server",default:false},messages:{type:"select",title:"Notifications",options:[{value:"3",label:"Server default"},{value:"0",label:"All messages"},{value:"1",label:"Only mentions"},{value:"2",label:"Nothing"}],default:"1"},everyone:{type:"switch",title:"Suppress everyone and here",default:true},roles:{type:"switch",title:"Suppress role mentions",default:true},events:{type:"switch",title:"Mute scheduled events",default:false}});
+function payload(){const b={muted:s.muted===true,suppress_everyone:s.everyone===true,suppress_roles:s.roles===true,mute_scheduled_events:s.events===true};if(["0","1","2"].includes(s.messages))b.message_notifications=Number(s.messages);return b;}
+async function apply(id){const r=await phoenix.discord.patch("/users/@me/guilds/"+id+"/settings",payload());return r.ok;}
+if(phoenix.gateway.ready)phoenix.on(phoenix.gateway.ready,()=>seen.clear());
+if(phoenix.gateway.guildCreate)phoenix.on(phoenix.gateway.guildCreate,g=>{const age=Date.now()-Date.parse(g?.joined_at??"");if(!active||busy||!s.automatic||!valid(g?.id)||g.lurker||!Number.isFinite(age)||age<0||age>120000||seen.has(g.id))return;seen.add(g.id);if(seen.size>200)seen.delete(seen.keys().next().value);busy=true;apply(g.id).then(ok=>{if(active)phoenix.ui.toast(ok?"New-server notification preferences applied.":"Notification preferences not applied.");}).catch(()=>{if(active)phoenix.ui.toast("Notification preference update unavailable.");}).finally(()=>{busy=false;});});
+phoenix.commands.register({name:"apply-guild-notifications",description:"Apply your notification preferences to the current server",async execute(_,c){if(!active||busy||!valid(c.channelId))return;busy=true;
+ try{const r=await phoenix.discord.get("/channels/"+c.channelId);if(!active||!r.ok)return;const id=r.json()?.guild_id;if(!valid(id))return void c.reply("Open a server channel.");
+ const choice=await phoenix.ui.choose({title:"Apply notification preferences?",message:JSON.stringify(payload(),null,2),options:["Apply","Cancel"]});if(active&&choice===0)c.reply(await apply(id)?"Preferences applied.":"Discord refused the update.");
+ }catch(_){if(active)c.reply("Notification preference update unavailable.");}finally{busy=false;}
+}});
+phoenix.onUnload(()=>{active=false;seen.clear();});
+})();
+}}),
+Object.assign({"id":"no-track","name":"No Track","version":"0.1.0","path":"plugins/no-track.js","defaultEnabled":false},{start:function(phoenix){
 // @description Optionally suppress exact analytics POST endpoints
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -1031,7 +1221,7 @@ let count=0;for(const path of ["/science","/metrics"])phoenix.discord.onRequest(
 phoenix.commands.register({name:"notrack",description:"Show blocked analytics request count",execute(_,c){c.reply("Blocked analytics requests this session: "+count);}});
 })();
 }}),
-Object.assign({"id":"normalize-message-links","name":"Normalize Message Links","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"normalize-message-links","name":"Normalize Message Links","version":"1.0.1","path":"plugins/normalize-message-links.js","defaultEnabled":false},{start:function(phoenix){
 // @description Normalize canary and PTB Discord links in sent and received messages
 // @version 1.0.1
 // @author bb010g (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -1047,7 +1237,7 @@ function rewrite(m){if(!settings.incoming||typeof m?.content!=="string")return f
 for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])if(sig)phoenix.hook(sig,{before:m=>void rewrite(m)});
 phoenix.discord.onResponse({method:"GET",pathPrefix:"/channels/",pathIncludes:"/messages"},res=>{if(res.status!==200||!/\/messages(\?|$)/.test(res.path))return;const list=res.json();if(!Array.isArray(list))return;let changed=false;for(const m of list)changed=rewrite(m)||changed;if(changed)return{body:list};});
 }}),
-Object.assign({"id":"polish-wording","name":"Polish Wording","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"polish-wording","name":"Polish Wording","version":"0.1.0","path":"plugins/polish-wording.js","defaultEnabled":false},{start:function(phoenix){
 // @description Correct contractions, capitalization and optional punctuation in your outgoing text
 // @version 0.1.0
 // @author Samwich, WKoA; SunbirdPlugins Android recreation
@@ -1074,7 +1264,7 @@ phoenix.messages.onSend(text=>{
 });
 })();
 }}),
-Object.assign({"id":"preview-message","name":"Preview Message","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"preview-message","name":"Preview Message","version":"1.0.1","path":"plugins/preview-message.js","defaultEnabled":false},{start:function(phoenix){
 // @description Preview message text locally via /preview
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -1088,7 +1278,7 @@ phoenix.commands.register({name:"preview",description:"Preview a message only fo
  if(ctx.channelId)phoenix.messages.addLocal(ctx.channelId,args,{author:"Preview"});
 }});
 }}),
-Object.assign({"id":"repeat-messages","name":"Repeat Messages","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"repeat-messages","name":"Repeat Messages","version":"0.1.0","path":"plugins/repeat-messages.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy or explicitly repeat a selected plain-text message
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -1109,7 +1299,7 @@ phoenix.ui.addMessageAction({label:"Repeat Message",visible:c=>Boolean(c.message
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"replace-google-search","name":"Replace Google Search","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"replace-google-search","name":"Replace Google Search","version":"0.1.0","path":"plugins/replace-google-search.js","defaultEnabled":false},{start:function(phoenix){
 // @description Choose a search engine and copy a query link from a message
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -1127,7 +1317,60 @@ phoenix.ui.addMessageAction({label:"Search With…",visible:c=>Boolean(c.message
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"send-timestamps","name":"Send Timestamps","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"reply-ping-control","name":"Reply Ping Control","version":"0.1.0","path":"plugins/reply-ping-control.js","defaultEnabled":false},{start:function(phoenix){
+// @description Customize local notifications for replies to your own messages
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions gateway discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/replyPingControl
+(function(){
+"use strict";
+let active=true,me=null;
+const s=phoenix.settings.define({always:{type:"switch",title:"Notify for replies to my messages",default:false},allow:{type:"text",title:"Always notify from user IDs",default:""},deny:{type:"text",title:"Never notify from user IDs",default:""}});
+const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const ids=x=>new Set(String(x??"").split(/[,\s]+/).filter(valid).slice(0,300));
+function set(u){if(active&&valid(u?.id))me={id:u.id,username:u.username,global_name:u.global_name??null,avatar:u.avatar??null,discriminator:u.discriminator??"0"};}
+if(typeof phoenix.discord.me==="function")phoenix.discord.me().then(u=>{if(!me)set(u);}).catch(()=>{});
+if(phoenix.gateway.ready)phoenix.on(phoenix.gateway.ready,p=>{me=null;set(p?.user);});
+if(phoenix.gateway.userUpdate)phoenix.on(phoenix.gateway.userUpdate,set);
+if(phoenix.gateway.messageCreate)phoenix.hook(phoenix.gateway.messageCreate,{before(m){
+ if(!active||!me||m?.referenced_message?.author?.id!==me.id||!valid(m?.author?.id)||m.author.id===me.id||!Array.isArray(m.mentions))return;
+ if(ids(s.deny).has(m.author.id)){m.mentions=m.mentions.filter(u=>u.id!==me.id);return;}
+ if((s.always||ids(s.allow).has(m.author.id))&&!m.mentions.some(u=>u.id===me.id))m.mentions=[...m.mentions,{...me}];
+}});
+phoenix.onUnload(()=>{active=false;me=null;});
+})();
+}}),
+Object.assign({"id":"sed-enhanced","name":"Sed Enhanced","version":"0.1.0","path":"plugins/sed-enhanced.js","defaultEnabled":false},{start:function(phoenix){
+// @description Preview literal text replacements in your most recent own message
+// @version 0.1.0
+// @author dawn, Willow, kat (original); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/sedEnhanced
+(function(){
+"use strict";
+let active=true,busy=false;const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+phoenix.commands.register({name:"sed-preview",description:"Preview a literal replacement: /sed-preview old | new",async execute(a,c){
+ if(!active||busy||!valid(c.channelId)||!valid(c.currentUserId))return;
+ const i=a.indexOf(" | ");if(i<=0)return void c.reply("Usage: /sed-preview old | new");
+ const find=a.slice(0,i),replace=a.slice(i+3);if(!find||find.length>500||replace.length>2000)return void c.reply("Invalid replacement length.");
+ busy=true;
+ try{const r=await phoenix.discord.get("/channels/"+c.channelId+"/messages?limit=25");if(!active||!r.ok)return;const a=r.json();const m=Array.isArray(a)?a.find(x=>x.author?.id===c.currentUserId&&!x.webhook_id):null;
+ if(!m||typeof m.content!=="string")return void c.reply("No recent own message found.");
+ const out=m.content.split(find).join(replace);if(!out.trim()||out.length>2000||out===m.content)return void c.reply("No valid non-empty replacement within 2000 characters.");
+ const choice=await phoenix.ui.showSheet({title:"Replacement preview",text:out,options:["Copy replacement","Close"]});if(active&&choice===0)phoenix.ui.copy(out);
+ }catch(_){if(active)c.reply("Message replacement unavailable.");}finally{busy=false;}
+}});
+phoenix.onUnload(()=>{active=false;});
+})();
+}}),
+Object.assign({"id":"send-timestamps","name":"Send Timestamps","version":"1.0.1","path":"plugins/send-timestamps.js","defaultEnabled":false},{start:function(phoenix){
 // @description Convert backticked clock times and /timestamp to Discord timestamps
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -1149,7 +1392,33 @@ phoenix.commands.register({name:"timestamp",description:"Create a Discord timest
  const markup="<t:"+Math.floor(time/1000)+":"+format+">";phoenix.ui.copy(markup);ctx.reply(markup+" · "+tick+markup+tick+" (copied)");
 }});
 }}),
-Object.assign({"id":"show-connections","name":"Show Connections","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"show-badges-in-chat","name":"Show Badges In Chat","version":"0.1.0","path":"plugins/show-badges-in-chat.js","defaultEnabled":false},{start:function(phoenix){
+// @description Display public Discord account badge indicators next to message authors
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// @permissions gateway discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/showBadgesInChat
+(function(){
+"use strict";
+if(typeof phoenix.ui.addMessageHeaderDecoration!=="function"){phoenix.ui.toast("Header badges unavailable on this build.");return;}
+const bits=[[0,"Staff",0xff5865f2],[1,"Partner",0xff5865f2],[2,"HypeSquad",0xfffbb848],[3,"Bug Hunter",0xff3ba55c],[6,"Bravery",0xff9c84ef],[7,"Brilliance",0xfff47b68],[8,"Balance",0xff45ddc0],[9,"Early Supporter",0xffeb459e],[14,"Golden Bug Hunter",0xfffaa61a],[17,"Early Verified Bot Developer",0xff3e70dd],[18,"Moderator Programs Alumni",0xff57f287],[22,"Active Developer",0xff23a55a]];
+const cache=new Map(),valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6l-9-4Zm-1 14-4-4 1.5-1.5L11 13l5-5 1.5 1.5L11 16Z"/></svg>';
+const names=f=>bits.filter(([b])=>(f&(1<<b))!==0);
+const d=phoenix.ui.addMessageHeaderDecoration({priority:5,render({userId}){const f=cache.get(userId)??0;const badges=names(f);return badges.length?{text:"",icons:badges.map(([,,color])=>({svg,color}))}:null;}});
+function learn(u){if(!valid(u?.id)||!Number.isSafeInteger(u.public_flags)||u.public_flags<0||cache.get(u.id)===u.public_flags)return;
+ cache.set(u.id,u.public_flags);if(cache.size>1000){const first=cache.keys().next().value;cache.delete(first);d.update?.(first);}d.update?.(u.id);
+}
+if(phoenix.gateway.messageCreate)phoenix.on(phoenix.gateway.messageCreate,m=>learn(m?.author));
+phoenix.discord.onResponse({method:"GET",pathPrefix:"/channels/",pathIncludes:"/messages"},r=>{if(r.status!==200||!/\/messages(\?|$)/.test(r.path))return;const a=r.json();if(Array.isArray(a))for(const m of a.slice(0,100))learn(m.author);});
+phoenix.ui.addMessageAction({label:"Public Account Badges",visible:c=>Number.isSafeInteger(c.message?.author?.public_flags)&&names(c.message.author.public_flags).length>0,async onPress(c){const list=names(c.message?.author?.public_flags??0);if(list.length)await phoenix.ui.showSheet({title:"Public account badges",text:list.map(([,label])=>label).join("\n"),options:["Close"]});}});
+phoenix.onUnload(()=>{cache.clear();d();});
+})();
+}}),
+Object.assign({"id":"show-connections","name":"Show Connections","version":"0.1.0","path":"plugins/show-connections.js","defaultEnabled":false},{start:function(phoenix){
 // @description Display only public connections returned by Discord in a profile tab
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -1169,7 +1438,7 @@ phoenix.ui.addProfileTab({title:"Connections",async render(c){if(!/^\d{15,20}$/.
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"signature","name":"Signature","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"signature","name":"Signature","version":"0.1.0","path":"plugins/signature.js","defaultEnabled":false},{start:function(phoenix){
 // @description Append a user-configured signature with an opt-in composer toggle
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -1191,7 +1460,7 @@ phoenix.messages.onSend(text=>{if(!on||typeof text!=="string"||!text.trim()||tex
  if(text.endsWith("\n"+footer)||text.length+footer.length+1>2000)return;return text+"\n"+footer;});
 })();
 }}),
-Object.assign({"id":"silence-users","name":"Silence Users","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"silence-users","name":"Silence Users","version":"0.1.0","path":"plugins/silence-users.js","defaultEnabled":false},{start:function(phoenix){
 // @description Suppress local guild mention notifications from chosen authors
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -1210,7 +1479,7 @@ for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])i
 phoenix.ui.addMessageAction({label:"Toggle Local Ping Mute",visible:c=>valid(c.message?.author?.id)&&c.message.author.id!==c.currentUserId,onPress(c){const id=c.message.author.id;if(chosen.has(id))chosen.delete(id);else if(chosen.size<500)chosen.add(id);phoenix.storage.set("silenced",[...chosen]);phoenix.ui.toast(muted(id)?"Local guild pings muted":"Local guild pings restored");}});
 })();
 }}),
-Object.assign({"id":"song-link","name":"Song Link","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"song-link","name":"Song Link","version":"0.1.0","path":"plugins/song-link.js","defaultEnabled":false},{start:function(phoenix){
 // @description Look up alternative music-service links after explicit confirmation
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -1232,7 +1501,7 @@ phoenix.ui.addMessageAction({label:"Find Music Links",visible:c=>Boolean(find(c)
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"spotify-share-commands","name":"Spotify Share Commands","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"spotify-share-commands","name":"Spotify Share Commands","version":"0.1.0","path":"plugins/spotify-share-commands.js","defaultEnabled":false},{start:function(phoenix){
 // @description Share your currently displayed Spotify activity
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -1250,7 +1519,7 @@ if(phoenix.gateway.sessionsReplace)phoenix.on(phoenix.gateway.sessionsReplace,re
 for(const [name,get] of [["track",a=>a.sync_id],["album",a=>a.metadata?.album_id],["artist",a=>a.metadata?.artist_ids?.[0]]])phoenix.commands.register({name,description:"Share your current Spotify "+name,execute(_,c){const id=spotify&&get(spotify);if(typeof id!=="string"||!/^[a-zA-Z0-9]{22}$/.test(id))return void c.reply("Your Spotify "+name+" is unavailable in the current activity.");return "https://open.spotify.com/"+name+"/"+id;}});
 })();
 }}),
-Object.assign({"id":"sticker-blocker","name":"Sticker Blocker","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"sticker-blocker","name":"Sticker Blocker","version":"0.1.0","path":"plugins/sticker-blocker.js","defaultEnabled":false},{start:function(phoenix){
 // @description Hide selected sticker IDs in this client
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
@@ -1270,7 +1539,7 @@ phoenix.ui.addMessageAction({label:"Block Stickers Locally",visible:c=>(c.messag
 phoenix.commands.register({name:"unblock-stickers",description:"Clear local sticker filter",execute(_,c){blocked.clear();phoenix.storage.set("blocked",[]);c.reply("Sticker filter cleared. Reload the channel.");}});
 })();
 }}),
-Object.assign({"id":"talk-in-reverse","name":"Talk In Reverse","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"talk-in-reverse","name":"Talk In Reverse","version":"1.0.1","path":"plugins/talk-in-reverse.js","defaultEnabled":false},{start:function(phoenix){
 // @description Reverse outgoing text when the composer toggle is enabled
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -1284,7 +1553,7 @@ const label=()=>on?"Talk in reverse (on)":"Talk in reverse (off)";
 const button=phoenix.ui.addComposerButton({icon:"res://ic_mana_angle_brackets",label:label(),tint:on?0xff5865f2:undefined,onPress(){on=!on;phoenix.storage.set("on",on);button.update({label:label(),tint:on?0xff5865f2:null});}});
 phoenix.messages.onSend(text=>{if(on&&typeof text==="string"&&text.trim()&&!text.startsWith("/"))return Array.from(text).reverse().join("");});
 }}),
-Object.assign({"id":"timezones","name":"Timezones","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"timezones","name":"Timezones","version":"0.1.0","path":"plugins/timezones.js","defaultEnabled":false},{start:function(phoenix){
 // @description Manually set and view timezone offsets without third-party lookups
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -1306,7 +1575,7 @@ phoenix.commands.register({name:"timezone-del",description:"Forget a saved offse
 phoenix.ui.addMessageAction({label:"Their Local Time",visible:c=>Object.hasOwn(zones,c.message?.author?.id??""),onPress(c){const n=zones[c.message?.author?.id];if(n!==undefined)phoenix.ui.toast("Local time: "+time(n)+" (manual UTC offset)");}});
 })();
 }}),
-Object.assign({"id":"tone-indicators","name":"Tone Indicators","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"tone-indicators","name":"Tone Indicators","version":"0.1.0","path":"plugins/tone-indicators.js","defaultEnabled":false},{start:function(phoenix){
 // @description Explain common tone indicators in a selected message
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -1325,7 +1594,7 @@ phoenix.ui.addMessageAction({label:"Explain Tone Indicators",visible:c=>explain(
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"typing-indicator-android","name":"Typing Indicator","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"typing-indicator-android","name":"Typing Indicator","version":"0.1.0","path":"plugins/typing-indicator-android.js","defaultEnabled":false},{start:function(phoenix){
 // @description Show recent typing status next to members and DM rows where supported
 // @version 0.1.0
 // @author SunbirdPlugins contributors; mantikafasi (original reference)
@@ -1356,7 +1625,7 @@ if(phoenix.gateway.messageCreate)phoenix.on(phoenix.gateway.messageCreate,p=>{if
 phoenix.onUnload(()=>{alive=false;entries.clear();decoration?.();});
 })();
 }}),
-Object.assign({"id":"unindent","name":"Unindent","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"unindent","name":"Unindent","version":"0.1.0","path":"plugins/unindent.js","defaultEnabled":false},{start:function(phoenix){
 // @description Remove common indentation from fenced code blocks
 // @version 0.1.0
 // @author Ven (Equibird port); SunbirdPlugins Android adaptation
@@ -1376,7 +1645,7 @@ for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])i
 phoenix.discord.onResponse({method:"GET",pathPrefix:"/channels/",pathIncludes:"/messages"},r=>{if(r.status!==200||!/\/messages(\?|$)/.test(r.path))return;const a=r.json();if(!Array.isArray(a))return;let changed=false;for(const m of a)changed=change(m)||changed;if(changed)return{body:a};});
 })();
 }}),
-Object.assign({"id":"unit-converter","name":"Unit Converter","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"unit-converter","name":"Unit Converter","version":"1.0.1","path":"plugins/unit-converter.js","defaultEnabled":false},{start:function(phoenix){
 // @description Convert measurement units from a selected message
 // @version 1.0.1
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -1406,7 +1675,7 @@ function conversions(text){if(typeof text!=="string"||text.length>100000)return 
 phoenix.ui.addMessageAction({label:"Convert Units",visible:ctx=>conversions(ctx.message?.content).length>0,async onPress(ctx){const text=conversions(ctx.message?.content).join("\n");if(!text)return;const i=await phoenix.ui.showSheet({title:"Unit conversions",text,options:["Copy","Close"]});if(active&&i===0)phoenix.ui.copy(text);}});
 phoenix.onUnload(()=>{active=false;});
 }}),
-Object.assign({"id":"view-icons","name":"View Icons","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"view-icons","name":"View Icons","version":"0.1.0","path":"plugins/view-icons.js","defaultEnabled":false},{start:function(phoenix){
 // @description Copy full-size public avatar or banner links
 // @version 0.1.0
 // @author Equicord contributors (Equibird port); SunbirdPlugins Android adaptation
@@ -1430,7 +1699,7 @@ phoenix.ui.addMessageAction({label:"View Icons",visible:c=>valid(c.message?.auth
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
-Object.assign({"id":"write-upper-case","name":"Write Upper Case","version":"1.0.2","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"write-upper-case","name":"Write Upper Case","version":"1.0.2","path":"plugins/write-upper-case.js","defaultEnabled":false},{start:function(phoenix){
 // @description Capitalize the beginning of sentences you send
 // @version 1.0.2
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
@@ -1463,7 +1732,7 @@ phoenix.messages.onSend(text=>{
     for(const m of modules){
       const on=live[toggles[m.id]]===true;
       sections.push({type:"text",title:m.name,text:m.version+" · "+(on?"Enabled":"Disabled")});
-      sections.push({type:"buttons",buttons:[{label:"Copy standalone URL",onPress:()=>host.ui.copy("https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/plugins/"+m.id+".js")}]});
+      sections.push({type:"buttons",buttons:[{label:"Copy standalone URL",onPress:()=>host.ui.copy("https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/"+m.path+"")}]});
     }
     host.ui.openPage({title:"Bundle catalog · "+modules.length+" plugins",sections});
   }};
