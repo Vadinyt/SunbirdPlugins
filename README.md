@@ -41,3 +41,15 @@ Repo Post does not send anything automatically. The configured thread and messag
 ## Android startup test — 2026-12-05
 
 Device console confirms five experimental plugins loaded. This is startup validation only, not feature validation. Repo Post 0.1.0 failed manifest parsing because its permissions used a comma. Version 0.1.1 uses whitespace as required by the upstream permission parser; device retest pending. CI now validates permission banner tokens.
+
+## All-in-one bundle
+
+Single install URL (Settings → Sunbird → Install plugin → From a URL):
+
+```
+https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/sunbird-plugins.js
+```
+
+The generated static script contains every implemented Android JavaScript adaptation listed in the active migration inventory. It is not a custom native repository feed or installer. All modules share the host plugin's permission grant; the bundle declares the union of their permissions. Individual module settings and storage keys are namespaced. Five initial non-post-editing modules are on by default within the bundle; Repo Post and future additions default off. The bundle itself starts disabled. Change individual switches in its settings and restart Discord for changes to take effect. Disable overlapping standalone adaptations before enabling the bundle. Settings from standalone plugins do not transfer automatically. Existing upstream alternatives are not included.
+
+CI regenerates the bundle and tests the individual sources and bundle before publishing the updated static script on main. Reinstall using the same URL to update; Sunbird's official-catalog updater does not automatically track third-party sources. This is experimental and needs Android functional testing. No downloaded script evaluation or self-installing code is used.

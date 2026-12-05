@@ -17,6 +17,8 @@ jobs:
           for f in plugins/*.js; do
             node --check "$f" || exit 1
           done
+      - run: node scripts/build-bundle.mjs
+      - run: node --check sunbird-plugins.js
       - run: node --test tests/*.test.mjs
       - uses: actions/upload-artifact@v4
         with:
@@ -24,4 +26,31 @@ jobs:
           path: |
             plugins/*.js
             migration/inventory.json
+            sunbird-plugins.js
           if-no-files-found: error
+  publish-bundle:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-android-bundle
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-bundle.mjs
+      - run: node --check sunbird-plugins.js && node --test tests/*.test.mjs
+      - name: Publish regenerated bundle
+        run: |
+          if git diff --quiet -- sunbird-plugins.js; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sunbird-plugins.js
+          git commit -m "chore: regenerate validated Android bundle"
+          git push origin HEAD:main
