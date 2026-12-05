@@ -38,7 +38,7 @@
       "permissions": [
         "hooks"
       ],
-      "note": "v0.2.1: direct clipboard export from settings, independent of openPage; capture attempts and errors included."
+      "note": "v0.2.2: activate native mirror through a node creation watcher, recover missing root from named nodes, direct clipboard export, report mirror availability."
     },
     {
       "name": "Character Counter",

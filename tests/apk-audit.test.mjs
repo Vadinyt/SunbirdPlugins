@@ -17,3 +17,15 @@ test("multi-screen capture is local, bounded, and redacts identifiers and unknow
  assert.match(s,/composer\.input/);assert.equal(copied.length,1);assert.equal(r.attempts,30);assert.equal(r.errors,0);
  schema.clear.onPress();schema.report.onPress();assert.equal(JSON.parse(copied[1]).snapshots.length,0);cleanup();
 });
+
+test("missing Root operation falls back to named nodes and their parents",async()=>{
+ let schema,watch,removed=false;const copied=[];
+ const host={platform:"android",ui:{root:()=>null,find:m=>typeof m==="object"?[2]:[],node:id=>id===2?{kind:"text",accessibilityId:"composer.input",parent:1,children:[]}:id===1?{kind:"view",children:[2]}:null,onNode(m,fn){assert.equal(m.prefix,"");watch=fn;return()=>{removed=true;};},toast(){},copy:s=>copied.push(s),addHeaderButton(){return()=>{};}},settings:{define:s=>{schema=s;}},sleep:async()=>{},onUnload(fn){host.cleanup=fn;}};
+ vm.runInNewContext(code,{phoenix:host});watch({id:2,accessibilityId:"private"});await schema.start.onPress();schema.report.onPress();
+ const r=JSON.parse(copied[0]);assert.equal(r.snapshots.length,1);assert.equal(r.snapshots[0].source,"named-node-fallback");assert.equal(r.snapshots[0].nodesVisited,2);assert.equal(r.createdSinceLoad,1);assert.equal(r.errors,0);host.cleanup();assert.equal(removed,true);
+});
+test("empty mirror is explicitly distinguished from missing root",async()=>{
+ let schema;const copied=[];const host={platform:"android",ui:{root:()=>null,find:()=>[],node:()=>null,onNode(){return()=>{};},toast(){},copy:s=>copied.push(s),addHeaderButton(){}},settings:{define:s=>{schema=s;}},sleep:async()=>{},onUnload(){}};
+ vm.runInNewContext(code,{phoenix:host});await schema.start.onPress();schema.report.onPress();
+ const r=JSON.parse(copied[0]);assert.equal(r.errors,30);assert.equal(r.createdSinceLoad,0);assert.equal(r.watcherRegistered,true);assert.equal(r.current.mirror.namedCount,0);assert.equal(r.snapshots.length,0);
+});

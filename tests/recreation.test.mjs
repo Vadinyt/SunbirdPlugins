@@ -27,7 +27,7 @@ test("native theme installs only scoped color rules and cleans them up",()=>{
  const off=mock();load("native/native-appearance.js",off.host);assert.equal(off.patches.length,0);
 });
 test("native diagnostics redacts snowflakes and keeps only structural metadata",()=>{
- const m=mock();load("native/native-diagnostics.js",m.host);m.actions[0].onPress();const raw=m.pages[0].sections[1].text;
+ const m=mock();load("native/native-diagnostics.js",m.host);m.actions[0].onPress();const raw=m.copies[0];
  assert.ok(!raw.includes(uid));assert.match(raw,/message\.content:<redacted>/);assert.match(raw,/composer\.input/);
 });
 test("no-track matches only exact analytics paths",()=>{
