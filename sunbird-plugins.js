@@ -1,5 +1,5 @@
 // @description All-in-one experimental Android adaptations from SunbirdPlugins; feature switches require restart.
-// @version 0.6.2
+// @version 0.6.3
 // @author SunbirdPlugins contributors; original credits in each module
 // @platform android
 // @enabled false
