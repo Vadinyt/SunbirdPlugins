@@ -1,5 +1,5 @@
 // @description All-in-one experimental Android adaptations from SunbirdPlugins; feature switches require restart.
-// @version 0.3.0
+// @version 0.4.0
 // @author SunbirdPlugins contributors; original credits in each module
 // @platform android
 // @enabled false
@@ -93,6 +93,24 @@ Object.assign({"id":"animal-commands","name":"Animal Commands","version":"0.1.0"
   phoenix.onUnload(()=>{ active=false; for(const remove of removers.values()) remove(); removers.clear(); });
 })();
 }}),
+Object.assign({"id":"attachment-info","name":"File Size on Picker","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Inspect filenames, types and sizes of selected message attachments
+// @version 0.1.0
+// @author contrabags, Palm; SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Valenced/valenced-community-plugins/tree/main/plugins/file-size-on-picker
+(function(){
+"use strict";
+let alive=true;
+const fmt=n=>!Number.isFinite(n)||n<0?"Unknown":n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KiB":(n/1048576).toFixed(2)+" MiB";
+phoenix.ui.addMessageAction({label:"Attachment Info",visible:c=>Boolean(c.message?.attachments?.length),async onPress(c){if(!alive)return;const files=(c.message?.attachments??[]).slice(0,30);if(!files.length)return;
+ const text=files.map(a=>[String(a.filename??"Unnamed"),"Size: "+fmt(a.size),"Type: "+String(a.content_type??"Unknown"),...(Number.isFinite(a.width)&&Number.isFinite(a.height)?[a.width+" × "+a.height+" px"]:[])].join("\n")).join("\n\n");
+ await phoenix.ui.showSheet({title:"Attachment information",text,options:["Close"]});}});
+phoenix.onUnload(()=>{alive=false;});
+})();
+}}),
 Object.assign({"id":"new-members","name":"New Members","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
 // @description Show recent guild join date in a message accessory
 // @version 0.1.0
@@ -145,6 +163,25 @@ phoenix.ui.addProfileTab({title:"Pronouns",async render(c){if(!/^\d{15,20}$/.tes
  try{const r=await phoenix.discord.get("/users/"+c.userId+"/profile");if(!alive)return [];const p=r.ok?r.json()?.user_profile?.pronouns:null;
  return [{type:"text",title:"Discord profile",text:typeof p==="string"&&p.trim()?p.trim().slice(0,100):"No pronouns published."}];}
  catch(_){return alive?[{type:"text",text:"Profile unavailable."}]:[];}}});
+phoenix.onUnload(()=>{alive=false;});
+})();
+}}),
+Object.assign({"id":"quoter","name":"Quoter","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Create a formatted text quote from a selected message
+// @version 0.1.0
+// @author Benjii; SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/VVispy/Benji-Valenced-Plugins-fork/tree/main/plugins/quoter
+(function(){
+"use strict";
+let alive=true;
+phoenix.ui.addMessageAction({label:"Quote Message",visible:c=>Boolean(c.message?.content?.trim()),async onPress(c){if(!alive)return;const m=c.message;if(!m?.content)return;
+ const name=String(m.author?.global_name??m.author?.username??"Unknown").replace(/[\r\n]/g," ").slice(0,80),content=m.content.slice(0,1700).split("\n").map(x=>"> "+x).join("\n");
+ const quote="**"+name+"**\n"+content;
+ const i=await phoenix.ui.showSheet({title:"Quote preview",text:quote,options:["Copy quote","Close"]});if(alive&&i===0)phoenix.ui.copy(quote);
+}});
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
@@ -509,6 +546,32 @@ Object.assign({"id":"who-reacted","name":"Who Reacted","version":"0.1.0","defaul
   phoenix.onUnload(()=>{active=false;remove();});
 })();
 }}),
+Object.assign({"id":"better-plus-reacts","name":"Better Plus Reacts","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description React to a recent message using +emoji shorthand
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions messages discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/betterPlusReacts
+(function(){
+"use strict";
+let alive=true,busy=false;
+const pattern=/^(\+{1,20})\s*(<a?:(\w+):(\d{15,20})>|(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:[\uFE0F\u200D\u{1F3FB}-\u{1F3FF}]|\p{Extended_Pictographic}|\p{Regional_Indicator})*)\s*$/u;
+const id=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+phoenix.messages.onSend((text,ctx)=>{
+ if(typeof text!=="string"||!id(ctx.channelId))return;const m=text.trim().match(pattern);if(!m)return;
+ if(busy){phoenix.ui.toast("A reaction request is already in progress.");return false;}
+ busy=true;const channel=ctx.channelId,depth=m[1].length,emoji=encodeURIComponent(m[4]?m[3]+":"+m[4]:m[2]);
+ (async()=>{try{const r=await phoenix.discord.get("/channels/"+channel+"/messages?limit="+depth);if(!alive)return;
+ if(!r.ok)throw Error("Message lookup failed");const list=r.json(),target=Array.isArray(list)?list[depth-1]:null;if(!id(target?.id))throw Error("No matching message");
+ const p=await phoenix.discord.put("/channels/"+channel+"/messages/"+target.id+"/reactions/"+emoji+"/@me");if(alive&&!p.ok)phoenix.ui.toast("Discord did not accept the reaction.");
+ }catch(_){if(alive)phoenix.ui.toast("Unable to react to that message.");}finally{busy=false;}})();return false;
+});
+phoenix.onUnload(()=>{alive=false;});
+})();
+}}),
 Object.assign({"id":"clean-channel-name","name":"Clean Channel Name","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
 // @description Normalize decorative channel names locally
 // @version 0.1.0
@@ -525,6 +588,29 @@ const map=Object.fromEntries(Array.from(chars,(x,i)=>[x,ascii[i]]));
 function clean(c){if(typeof c?.name!=="string")return;const sep=[2,4,13].includes(c.type)?" ":"-";const out=c.name.normalize("NFKC").replace(/[ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ]/g,x=>map[x]??x).replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,"").replace(/\s*\|\s*/g,sep).replace(/[- ]{2,}/g,sep).replace(/^[- ]+|[- ]+$/g,"");if(out)c.name=out;}
 const guild=g=>{for(const c of g?.channels??[])clean(c);for(const c of g?.threads??[])clean(c);};
 for(const [sig,fn] of [[phoenix.gateway.ready,r=>{for(const g of r?.guilds??[])guild(g);}],[phoenix.gateway.guildCreate,guild],[phoenix.gateway.channelCreate,clean],[phoenix.gateway.channelUpdate,clean],[phoenix.gateway.threadCreate,clean],[phoenix.gateway.threadUpdate,clean]])if(sig)phoenix.hook(sig,{before:fn});
+})();
+}}),
+Object.assign({"id":"client-side-block","name":"Client Side Block","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Mute chosen authors locally without altering server state
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions gateway discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/clientSideBlock
+(function(){
+"use strict";
+const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x),raw=phoenix.storage.get("blocked"),blocked=new Set(Array.isArray(raw)?raw.filter(valid).slice(0,500):[]);
+const s=phoenix.settings.define({users:{type:"text",title:"Additional blocked user IDs",default:""},hideReplies:{type:"switch",title:"Hide replies to blocked users",default:false},hideTyping:{type:"switch",title:"Hide their typing events",default:true}});
+let configured=new Set();let previous=null;function ids(){if(previous!==s.users){previous=s.users;configured=new Set(String(previous??"").split(/[,\s]+/).filter(valid).slice(0,500));}return configured;}
+const has=x=>blocked.has(x)||ids().has(x);
+const hidden=m=>Boolean(m&&(has(m.author?.id)||s.hideReplies&&has(m.referenced_message?.author?.id)));
+for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])if(sig)phoenix.hook(sig,{before:m=>hidden(m)?false:undefined});
+if(phoenix.gateway.typingStart)phoenix.hook(phoenix.gateway.typingStart,{before:t=>s.hideTyping&&has(t?.user_id)?false:undefined});
+phoenix.discord.onResponse({method:"GET",pathPrefix:"/channels/",pathIncludes:"/messages"},r=>{if(r.status!==200||!/\/messages(\?|$)/.test(r.path))return;const a=r.json();if(!Array.isArray(a))return;const out=a.filter(m=>!hidden(m));if(out.length!==a.length)return{body:out};});
+phoenix.ui.addMessageAction({label:"Block Author Locally",visible:c=>valid(c.message?.author?.id)&&c.message.author.id!==c.currentUserId,onPress(c){const id=c.message.author.id;if(blocked.size>=500)return phoenix.ui.toast("Local block list full.");blocked.add(id);phoenix.storage.set("blocked",[...blocked]);phoenix.ui.toast("Local block saved. Reload the channel.");}});
+phoenix.commands.register({name:"unblock-local",description:"Remove local block: user ID or all",execute(a,c){const id=a.trim();if(id==="all")blocked.clear();else if(valid(id))blocked.delete(id);else return void c.reply("Enter a user ID or all.");phoenix.storage.set("blocked",[...blocked]);c.reply("Local menu blocks updated; check manual IDs and reload.");}});
 })();
 }}),
 Object.assign({"id":"content-warning","name":"Content Warning","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
@@ -736,6 +822,27 @@ phoenix.ui.addMessageAction({label:"Export Message",visible:c=>Boolean(c.message
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
+Object.assign({"id":"friendship-ranks","name":"Friendship Ranks","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Show the signed-in user's existing friendship duration in a profile tab
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/friendshipRanks
+(function(){
+"use strict";
+let alive=true;const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const ranks=[[0,"Sprout"],[30,"Blooming"],[90,"Burning"],[183,"Fighter"],[365,"Star"],[730,"Royal"],[1827,"Besties"]];
+phoenix.ui.addProfileTab({title:"Friendship Rank",async render(c){if(!valid(c.userId)||c.userId===c.currentUserId)return [{type:"text",text:"Your own profile."}];
+ try{const r=await phoenix.discord.get("/users/@me/relationships");if(!alive)return [];if(!r.ok)return [{type:"text",text:"Friendship date unavailable."}];
+ const a=r.json();const rel=Array.isArray(a)?a.find(x=>x.id===c.userId&&x.type===1):null;const date=Date.parse(rel?.since??"");if(!Number.isFinite(date)||date>Date.now())return [{type:"text",text:"No friendship date returned."}];
+ const days=Math.floor((Date.now()-date)/86400000),rank=ranks.filter(([d])=>days>=d).at(-1)[1];
+ return [{type:"text",title:rank,text:"Friends since "+new Date(date).toISOString().slice(0,10)+" ("+days+" days)."}];}catch(_){return alive?[{type:"text",text:"Friendship date unavailable."}]:[];}}});
+phoenix.onUnload(()=>{alive=false;});
+})();
+}}),
 Object.assign({"id":"google-that","name":"Google That","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
 // @description Create a search link with /googlethat
 // @version 1.0.1
@@ -749,6 +856,70 @@ const settings=phoenix.settings.define({defaultEngine:{type:"select",title:"Sear
 phoenix.commands.register({name:"googlethat",description:"Create a search link",execute(args,ctx){const q=args.trim();if(!q){ctx.reply("Usage: /googlethat <query>");return;}
  const url=(ENGINES[settings.defaultEngine]||ENGINES.Google)+encodeURIComponent(q);const link=settings.noEmbed?"<"+url+">":url;
  return settings.hyperlink?"["+q.replace(/[[\]\\]/g,"")+"]("+link+")":link;}});
+}}),
+Object.assign({"id":"hide-media","name":"Hide Media","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Temporarily hide media in a selected message locally
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions gateway
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/hideMedia
+(function(){
+"use strict";
+const saved=new Map();let alive=true;const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const key=c=>c.channelId+":"+c.messageId,has=c=>Array.isArray(c.message?.attachments)&&c.message.attachments.length||Array.isArray(c.message?.embeds)&&c.message.embeds.length;
+phoenix.ui.addMessageAction({label:"Hide Media Locally",visible:c=>valid(c.channelId)&&valid(c.messageId)&&Boolean(has(c))&&!saved.has(key(c)),onPress(c){
+ if(!alive||!phoenix.gateway.messageUpdate||!c.message||saved.size>=50)return phoenix.ui.toast("Local hide unavailable or session limit reached.");
+ saved.set(key(c),{channel_id:c.channelId,id:c.messageId,attachments:c.message.attachments??[],embeds:c.message.embeds??[]});
+ phoenix.enqueue(phoenix.gateway.messageUpdate,{id:c.messageId,channel_id:c.channelId,attachments:[],embeds:[]});phoenix.ui.toast("Media hidden in this session.");}});
+phoenix.ui.addMessageAction({label:"Restore Hidden Media",visible:c=>saved.has(key(c)),onPress(c){const original=saved.get(key(c));if(!alive||!original||!phoenix.gateway.messageUpdate)return;phoenix.enqueue(phoenix.gateway.messageUpdate,original);saved.delete(key(c));}});
+phoenix.onUnload(()=>{alive=false;saved.clear();});
+})();
+}}),
+Object.assign({"id":"husk","name":"Husk","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description React to a selected message with one configured emoji
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/husk
+(function(){
+"use strict";
+let alive=true,busy=false;const id=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const s=phoenix.settings.define({emojiName:{type:"text",title:"Emoji",default:"husk"},emojiID:{type:"text",title:"Custom emoji ID (empty for Unicode)",default:"1026532993923293184"}});
+phoenix.ui.addMessageAction({label:"Husk",visible:c=>id(c.channelId)&&id(c.messageId),async onPress(c){
+ if(busy||!alive)return;const name=String(s.emojiName??"").trim(),eid=String(s.emojiID??"").trim();
+ if(!name||name.length>64||eid&&(!id(eid)||!/^\w+$/.test(name)))return phoenix.ui.toast("Invalid emoji settings.");
+ busy=true;try{const r=await phoenix.discord.put("/channels/"+c.channelId+"/messages/"+c.messageId+"/reactions/"+encodeURIComponent(eid?name+":"+eid:name)+"/@me");if(alive&&!r.ok)phoenix.ui.toast("Reaction not accepted by Discord.");}catch(_){if(alive)phoenix.ui.toast("Unable to react.");}finally{busy=false;}
+}});
+phoenix.onUnload(()=>{alive=false;});
+})();
+}}),
+Object.assign({"id":"ingtoninator","name":"Ingtoninator","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Add the ington suffix to an eligible word when explicitly toggled
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions messages
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/ingtoninator
+(function(){
+"use strict";
+let on=phoenix.storage.get("on")===true;const label=()=>on?"Ingtoninator (on)":"Ingtoninator (off)";
+const button=phoenix.ui.addComposerButton({icon:"res://ic_mana_angle_brackets",label:label(),tint:on?0xff5865f2:undefined,onPress(){on=!on;phoenix.storage.set("on",on);button.update({label:label(),tint:on?0xff5865f2:null});}});
+phoenix.messages.onSend(text=>{if(!on||typeof text!=="string"||text.startsWith("/")||text.length>2000||text.includes(String.fromCharCode(96)))return;
+ const protectedRanges=[...text.matchAll(/https?:\/\/\S+|<[^>\n]+>/g)].map(m=>[m.index,m.index+m[0].length]);
+ const words=[...text.matchAll(/\b[A-Za-z]{2,}\b/g)].filter(m=>!/[aeouy]$/i.test(m[0])&&!/ington$/i.test(m[0])&&!protectedRanges.some(([a,b])=>m.index<b&&m.index+m[0].length>a));
+ if(!words.length)return;const m=words[Math.floor(Math.random()*words.length)],w=m[0],upper=w.toUpperCase();let end="INGTON";
+ for(const suffix of ["INGTO","INGT","ING","IN","I"])if(upper.endsWith(suffix)){end="INGTON".slice(suffix.length);break;}
+ if(w!==upper)end=end.toLowerCase();const i=m.index+w.length;if(text.length+end.length<=2000)return text.slice(0,i)+end+text.slice(i);
+});
+})();
 }}),
 Object.assign({"id":"message-colors","name":"Message Colors","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
 // @description Display color codes from messages in a native viewer
@@ -796,6 +967,45 @@ phoenix.discord.onResponse(filter,r=>{if(!starts.has(r.path))return;const t=star
 phoenix.onUnload(()=>{starts.clear();});
 })();
 }}),
+Object.assign({"id":"more-commands","name":"More Commands","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Local utility commands: choices, dice, coin, random numbers and Morse
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/moreCommands
+(function(){
+"use strict";
+const pick=a=>a[Math.floor(Math.random()*a.length)],morse={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."," ":"/"};
+const reverse=Object.fromEntries(Object.entries(morse).map(([k,v])=>[v,k]));
+const cmds={
+ choose:a=>{const x=a.split(",").map(s=>s.trim()).filter(Boolean);return x.length?"Choice: "+pick(x):"Usage: /choose a, b, c";},
+ rolldice:a=>{const n=a.trim()?Number(a):6;return Number.isSafeInteger(n)&&n>=2&&n<=1000000?"Rolled "+(Math.floor(Math.random()*n)+1)+"/"+n:"Use 2–1000000 sides.";},
+ flipcoin:()=>pick(["Heads","Tails"]),ask:a=>a.trim()?pick(["Yes","No","Maybe","Ask again later"]):"Enter a question.",
+ randomnumber:a=>{const [x,y,...rest]=a.trim().split(/\s+/).map(Number);return !rest.length&&Number.isSafeInteger(x)&&Number.isSafeInteger(y)&&x<=y&&y-x<=1000000000?String(x+Math.floor(Math.random()*(y-x+1))):"Usage: /randomnumber min max";},
+ gettime:()=>new Date().toLocaleString(),mock:a=>Array.from(a,(c,i)=>i%2?c.toUpperCase():c.toLowerCase()).join(""),
+ morse:a=>/^[.\-/\s]+$/.test(a.trim())?a.trim().split(/\s+/).map(x=>reverse[x]??"?").join(""):Array.from(a.toUpperCase(),c=>morse[c]??"?").join(" ")
+};
+for(const [name,fn] of Object.entries(cmds))phoenix.commands.register({name,description:"Local utility: "+name,execute(args,c){const out=fn(args.slice(0,1000));c.reply(out.slice(0,1900));}});
+})();
+}}),
+Object.assign({"id":"no-track","name":"No Track","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Optionally suppress exact analytics POST endpoints
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/plugins/_core
+(function(){
+"use strict";
+const s=phoenix.settings.define({science:{type:"switch",title:"Block analytics /science",default:true},metrics:{type:"switch",title:"Block metrics /metrics",default:true}});
+let count=0;for(const path of ["/science","/metrics"])phoenix.discord.onRequest({method:"POST",pathPrefix:path},r=>{if(r.path.split("?")[0]===path&&s[path.slice(1)]){count++;return false;}});
+phoenix.commands.register({name:"notrack",description:"Show blocked analytics request count",execute(_,c){c.reply("Blocked analytics requests this session: "+count);}});
+})();
+}}),
 Object.assign({"id":"normalize-message-links","name":"Normalize Message Links","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
 // @description Normalize canary and PTB Discord links in sent and received messages
 // @version 1.0.1
@@ -812,6 +1022,33 @@ function rewrite(m){if(!settings.incoming||typeof m?.content!=="string")return f
 for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])if(sig)phoenix.hook(sig,{before:m=>void rewrite(m)});
 phoenix.discord.onResponse({method:"GET",pathPrefix:"/channels/",pathIncludes:"/messages"},res=>{if(res.status!==200||!/\/messages(\?|$)/.test(res.path))return;const list=res.json();if(!Array.isArray(list))return;let changed=false;for(const m of list)changed=rewrite(m)||changed;if(changed)return{body:list};});
 }}),
+Object.assign({"id":"polish-wording","name":"Polish Wording","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Correct contractions, capitalization and optional punctuation in your outgoing text
+// @version 0.1.0
+// @author Samwich, WKoA; SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions messages
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/polishWording
+(function(){
+"use strict";
+const s=phoenix.settings.define({fixApostrophes:{type:"switch",title:"Fix missing apostrophes",default:true},expandContractions:{type:"switch",title:"Expand contractions",default:false},fixCapitalization:{type:"switch",title:"Capitalize sentences",default:false},fixPunctuation:{type:"switch",title:"Add ending punctuation",default:false},blockedWords:{type:"text",title:"Do not capitalize (comma separated)",default:"ok, lol"},noPeriodWords:{type:"text",title:"No period after (comma separated)",default:"lol, lmao, ok"}});
+const expanded={"don't":"do not","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","didn't":"did not","doesn't":"does not","couldn't":"could not","shouldn't":"should not","wouldn't":"would not","haven't":"have not","hasn't":"has not","i'm":"I am","you're":"you are","we're":"we are","they're":"they are","i've":"I have","you've":"you have","i'll":"I will","you'll":"you will","that's":"that is","what's":"what is"};
+const missing=Object.fromEntries(Object.keys(expanded).map(k=>[k.replace(/'/g,""),k]));
+const list=t=>String(t??"").toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);
+const caseLike=(old,newText)=>old===old.toUpperCase()?newText.toUpperCase():/^[A-Z]/.test(old)?newText[0].toUpperCase()+newText.slice(1):newText;
+phoenix.messages.onSend(text=>{
+ if(typeof text!=="string"||text.startsWith("/")||text.length>2000||text.includes(String.fromCharCode(96))||/https?:\/\/|<[@#:a]|(?:^|\n)\s*>/.test(text))return;
+ let out=text;
+ if(s.fixApostrophes)out=out.replace(/\b[A-Za-z]+\b/g,w=>Object.hasOwn(missing,w.toLowerCase())?caseLike(w,missing[w.toLowerCase()]):w);
+ if(s.expandContractions)out=out.replace(/\b[A-Za-z]+'[A-Za-z]+\b/g,w=>Object.hasOwn(expanded,w.toLowerCase())?caseLike(w,expanded[w.toLowerCase()]):w);
+ if(s.fixCapitalization){const blocked=list(s.blockedWords);out=out.replace(/(^|[.!?]\s+|\n+)([A-Za-z])/g,(m,p,c,i)=>blocked.some(w=>out.slice(i+p.length).toLowerCase().startsWith(w))?m:p+c.toUpperCase());}
+ if(s.fixPunctuation){const skip=list(s.noPeriodWords);out=out.split("\n").map(line=>/[A-Za-z0-9]$/.test(line)&&!skip.some(x=>line.toLowerCase().endsWith(x))?line+".":line).join("\n");}
+ if(out!==text&&out.length<=2000)return out;
+});
+})();
+}}),
 Object.assign({"id":"preview-message","name":"Preview Message","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
 // @description Preview message text locally via /preview
 // @version 1.0.1
@@ -825,6 +1062,45 @@ phoenix.commands.register({name:"preview",description:"Preview a message only fo
  if(!args.trim()){ctx.reply("Usage: /preview <message>");return;}
  if(ctx.channelId)phoenix.messages.addLocal(ctx.channelId,args,{author:"Preview"});
 }});
+}}),
+Object.assign({"id":"repeat-messages","name":"Repeat Messages","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Copy or explicitly repeat a selected plain-text message
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/repeatMessages
+(function(){
+"use strict";
+let alive=true,busy=false;const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+phoenix.ui.addMessageAction({label:"Repeat Message",visible:c=>Boolean(c.message?.content?.trim()),async onPress(c){
+ if(!alive||busy)return;const content=c.message?.content;if(typeof content!=="string"||!content.trim())return;
+ busy=true;try{const i=await phoenix.ui.showSheet({title:"Repeat this message?",text:content,options:["Copy text","Send once","Cancel"]});if(!alive)return;if(i===0){phoenix.ui.copy(content);return;}if(i!==1||!valid(c.channelId)||content.length>2000)return;
+ const r=await phoenix.discord.post("/channels/"+c.channelId+"/messages",{content,allowed_mentions:{parse:[]}});if(alive&&!r.ok)phoenix.ui.toast("Message not sent.");
+ }catch(_){if(alive)phoenix.ui.toast("Could not repeat message.");}finally{busy=false;}
+}});
+phoenix.onUnload(()=>{alive=false;});
+})();
+}}),
+Object.assign({"id":"replace-google-search","name":"Replace Google Search","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Choose a search engine and copy a query link from a message
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/plugins/replaceGoogleSearch
+(function(){
+"use strict";
+let alive=true;
+const engines={Google:"https://www.google.com/search?q=",DuckDuckGo:"https://duckduckgo.com/?q=",Brave:"https://search.brave.com/search?q=",Bing:"https://www.bing.com/search?q=",Wikipedia:"https://en.wikipedia.org/w/index.php?search=",GitHub:"https://github.com/search?q=",Startpage:"https://www.startpage.com/sp/search?query="};
+phoenix.ui.addMessageAction({label:"Search With…",visible:c=>Boolean(c.message?.content?.trim()),async onPress(c){const text=c.message?.content?.trim().slice(0,500);if(!text)return;
+ const keys=Object.keys(engines),i=await phoenix.ui.choose({title:"Copy search link",options:keys});if(!alive||!keys[i])return;
+ phoenix.ui.copy(engines[keys[i]]+encodeURIComponent(text));phoenix.ui.toast("Search link copied. Open it in your browser when ready.");}});
+phoenix.onUnload(()=>{alive=false;});
+})();
 }}),
 Object.assign({"id":"send-timestamps","name":"Send Timestamps","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
 // @description Convert backticked clock times and /timestamp to Discord timestamps
@@ -890,6 +1166,47 @@ phoenix.messages.onSend(text=>{if(!on||typeof text!=="string"||!text.trim()||tex
  if(text.endsWith("\n"+footer)||text.length+footer.length+1>2000)return;return text+"\n"+footer;});
 })();
 }}),
+Object.assign({"id":"silence-users","name":"Silence Users","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Suppress local guild mention notifications from chosen authors
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions gateway
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/silenceUsers
+(function(){
+"use strict";
+const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x),raw=phoenix.storage.get("silenced"),chosen=new Set(Array.isArray(raw)?raw.filter(valid).slice(0,500):[]);
+const s=phoenix.settings.define({users:{type:"text",title:"Additional silenced user IDs",default:""}});
+let rawIds=null,extra=new Set();function muted(x){if(rawIds!==s.users){rawIds=s.users;extra=new Set(String(rawIds??"").split(/[,\s]+/).filter(valid).slice(0,500));}return chosen.has(x)||extra.has(x);}
+function quiet(m){if(!m?.guild_id||!muted(m.author?.id))return;m.mention_everyone=false;m.mention_roles=[];m.mentions=[];}
+for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])if(sig)phoenix.hook(sig,{before:quiet});
+phoenix.ui.addMessageAction({label:"Toggle Local Ping Mute",visible:c=>valid(c.message?.author?.id)&&c.message.author.id!==c.currentUserId,onPress(c){const id=c.message.author.id;if(chosen.has(id))chosen.delete(id);else if(chosen.size<500)chosen.add(id);phoenix.storage.set("silenced",[...chosen]);phoenix.ui.toast(muted(id)?"Local guild pings muted":"Local guild pings restored");}});
+})();
+}}),
+Object.assign({"id":"song-link","name":"Song Link","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Look up alternative music-service links after explicit confirmation
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions http
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/songLink
+(function(){
+"use strict";
+let alive=true,busy=false;const re=/https:\/\/(?:open\.spotify\.com\/(?:intl-\w+\/)?(?:track|album)\/|music\.apple\.com\/|music\.youtube\.com\/|(?:www\.)?deezer\.com\/|(?:listen\.)?tidal\.com\/|soundcloud\.com\/)[^\s<>)]+/i;
+const find=c=>c?.message?.content?.match(re)?.[0]?.slice(0,1000);
+phoenix.ui.addMessageAction({label:"Find Music Links",visible:c=>Boolean(find(c)),async onPress(c){const link=find(c);if(!link||busy||!alive)return;busy=true;
+ try{const yes=await phoenix.ui.choose({title:"Search other music services?",message:"Send only this music URL to song.link:\n"+link,options:["Search","Cancel"]});if(!alive||yes!==0)return;
+ const r=await phoenix.fetch("https://api.song.link/v1-alpha.1/links?url="+encodeURIComponent(link));if(!alive)return;if(!r.ok)throw Error("Unavailable");
+ const options=Object.entries(r.json()?.linksByPlatform??{}).filter(([k,x])=>typeof x?.url==="string"&&/^https:\/\/[a-z0-9.-]+\/[^\s<>]*$/i.test(x.url)).slice(0,30);
+ if(!options.length)return phoenix.ui.toast("No alternative links found.");const i=await phoenix.ui.choose({title:"Copy service link",options:options.map(([k])=>k)});if(alive&&options[i])phoenix.ui.copy(options[i][1].url);
+ }catch(_){if(alive)phoenix.ui.toast("Music link lookup failed.");}finally{busy=false;}}});
+phoenix.onUnload(()=>{alive=false;});
+})();
+}}),
 Object.assign({"id":"spotify-share-commands","name":"Spotify Share Commands","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
 // @description Share your currently displayed Spotify activity
 // @version 0.1.0
@@ -906,6 +1223,26 @@ function read(s){const sessions=Array.isArray(s)?s:[];const acts=sessions.find(x
 if(phoenix.gateway.ready)phoenix.on(phoenix.gateway.ready,r=>read(r?.sessions));
 if(phoenix.gateway.sessionsReplace)phoenix.on(phoenix.gateway.sessionsReplace,read);
 for(const [name,get] of [["track",a=>a.sync_id],["album",a=>a.metadata?.album_id],["artist",a=>a.metadata?.artist_ids?.[0]]])phoenix.commands.register({name,description:"Share your current Spotify "+name,execute(_,c){const id=spotify&&get(spotify);if(typeof id!=="string"||!/^[a-zA-Z0-9]{22}$/.test(id))return void c.reply("Your Spotify "+name+" is unavailable in the current activity.");return "https://open.spotify.com/"+name+"/"+id;}});
+})();
+}}),
+Object.assign({"id":"sticker-blocker","name":"Sticker Blocker","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Hide selected sticker IDs in this client
+// @version 0.1.0
+// @author Equicord contributors (Equibird port); SunbirdPlugins Android recreation
+// @platform android
+// @enabled false
+// @permissions gateway discord
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Original feature: https://github.com/Equicord/Equicord/tree/main/src/equicordplugins/stickerBlocker
+(function(){
+"use strict";
+const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const saved=phoenix.storage.get("blocked"),blocked=new Set(Array.isArray(saved)?saved.filter(valid).slice(0,500):[]);
+function strip(m){if(!m||!Array.isArray(m.sticker_items))return false;const a=m.sticker_items.filter(x=>!blocked.has(x.id));if(a.length===m.sticker_items.length)return false;m.sticker_items=a;if(Array.isArray(m.stickers))m.stickers=m.stickers.filter(x=>!blocked.has(x.id));return true;}
+for(const sig of [phoenix.gateway.messageCreate,phoenix.gateway.messageUpdate])if(sig)phoenix.hook(sig,{before:m=>{strip(m);}});
+phoenix.discord.onResponse({method:"GET",pathPrefix:"/channels/",pathIncludes:"/messages"},r=>{if(!blocked.size||r.status!==200||!/\/messages(\?|$)/.test(r.path))return;const a=r.json();if(!Array.isArray(a))return;let changed=false;for(const m of a)changed=strip(m)||changed;if(changed)return{body:a};});
+phoenix.ui.addMessageAction({label:"Block Stickers Locally",visible:c=>(c.message?.sticker_items??[]).some(x=>valid(x.id)),onPress(c){for(const x of c.message?.sticker_items??[])if(valid(x.id)&&blocked.size<500)blocked.add(x.id);phoenix.storage.set("blocked",[...blocked]);phoenix.ui.toast("Saved local sticker filter. Reload the channel to apply.");}});
+phoenix.commands.register({name:"unblock-stickers",description:"Clear local sticker filter",execute(_,c){blocked.clear();phoenix.storage.set("blocked",[]);c.reply("Sticker filter cleared. Reload the channel.");}});
 })();
 }}),
 Object.assign({"id":"talk-in-reverse","name":"Talk In Reverse","version":"1.0.1","defaultEnabled":false},{start:function(phoenix){
