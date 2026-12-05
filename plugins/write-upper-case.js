@@ -1,5 +1,5 @@
 // @description Capitalize the beginning of sentences you send
-// @version 1.0.1
+// @version 1.0.2
 // @author Equicord contributors (Equibird port; Android adaptation by SunbirdPlugins contributors)
 // @platform android
 // @enabled false
@@ -10,6 +10,6 @@ const settings=phoenix.settings.define({blockedWords:{type:"text",title:"Don't c
 phoenix.messages.onSend(text=>{
  if(typeof text!=="string"||text.startsWith("/")||text.includes(String.fromCharCode(96)))return;
  const blocked=String(settings.blockedWords??"").split(",").map(w=>w.trim().toLowerCase()).filter(Boolean);
- const result=text.replace(/(^|[.!?]+["')\]]*\s+)(\S+)/gu,(all,prefix,word)=>blocked.some(w=>word.toLowerCase().startsWith(w))?all:prefix+word.charAt(0).toUpperCase()+word.slice(1));
+ const result=text.replace(/(^|[.!?]+["')\]]*\s+)(\S)/gu,(all,prefix,ch,offset)=>blocked.some(w=>text.slice(offset+prefix.length).toLowerCase().startsWith(w))?all:prefix+ch.toUpperCase());
  if(result!==text)return result;
 });
