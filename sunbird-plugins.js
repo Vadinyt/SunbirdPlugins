@@ -1,5 +1,5 @@
 // @description All-in-one experimental Android adaptations from SunbirdPlugins; feature switches require restart.
-// @version 0.4.0
+// @version 0.5.0
 // @author SunbirdPlugins contributors; original credits in each module
 // @platform android
 // @enabled false
@@ -91,6 +91,31 @@ Object.assign({"id":"animal-commands","name":"Animal Commands","version":"0.1.0"
   const settings = phoenix.settings.define(specs);
   for (const name of Object.keys(providers)) configure(name, settings["enabled_"+name] !== false);
   phoenix.onUnload(()=>{ active=false; for(const remove of removers.values()) remove(); removers.clear(); });
+})();
+}}),
+Object.assign({"id":"composer-controls","name":"Better Chat Buttons","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Hide optional native composer buttons and restore them independently
+// @version 0.1.0
+// @author Palm, mantikafasi (feature references); SunbirdPlugins contributors
+// @platform android
+// @enabled false
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/sunbird-tools/sunbird/tree/main/plugins/hide-composer-buttons
+(function(){
+"use strict";
+const ui=phoenix.ui,removers=new Map();
+const ids={gift:"composer.gift",voice:"Record Voice Message"};
+function apply(key,on){
+ const old=removers.get(key);
+ if(old){old();removers.delete(key);}
+ if(on&&typeof ui.hide==="function")removers.set(key,ui.hide(ids[key]));
+}
+const s=phoenix.settings.define({
+ gift:{type:"switch",title:"Hide gift button",default:true,onChange:v=>apply("gift",v)},
+ voice:{type:"switch",title:"Hide voice message button",default:false,onChange:v=>apply("voice",v)}
+});
+for(const k of Object.keys(ids))apply(k,s[k]===true);
+phoenix.onUnload(()=>{for(const r of removers.values())r();removers.clear();});
 })();
 }}),
 Object.assign({"id":"attachment-info","name":"File Size on Picker","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
@@ -1300,6 +1325,37 @@ phoenix.ui.addMessageAction({label:"Explain Tone Indicators",visible:c=>explain(
 phoenix.onUnload(()=>{alive=false;});
 })();
 }}),
+Object.assign({"id":"typing-indicator-android","name":"Typing Indicator","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
+// @description Show recent typing status next to members and DM rows where supported
+// @version 0.1.0
+// @author SunbirdPlugins contributors; mantikafasi (original reference)
+// @platform android
+// @enabled false
+// @permissions gateway
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Feature reference: https://github.com/sunbird-tools/sunbird/tree/main/plugins/typing-indicator
+(function(){
+"use strict";
+let alive=true,decoration=null;const ttl=10000,entries=new Map(),valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
+const s=phoenix.settings.define({show:{type:"switch",title:"Show typing text",default:true}});
+if(typeof phoenix.ui.addMemberDecoration!=="function"||!phoenix.gateway.typingStart||typeof phoenix.sleep!=="function"){
+ phoenix.ui.toast("Android member decorations are unavailable on this build.");return;
+}
+decoration=phoenix.ui.addMemberDecoration({render(c){const expiry=entries.get(c.userId);return s.show&&expiry>Date.now()?{text:"…",color:0xffa6a6b0}:null;}});
+function refresh(id){if(alive)decoration.update?.(id);}
+function remove(id){if(entries.delete(id))refresh(id);}
+phoenix.on(phoenix.gateway.typingStart,p=>{
+ if(!alive||!valid(p?.user_id))return;
+ const id=p.user_id,old=entries.get(id),expiry=Date.now()+ttl;entries.set(id,expiry);
+ if(!old)refresh(id);
+ if(entries.size>150){const first=entries.keys().next().value;remove(first);}
+ if(old)return;
+ (async()=>{try{while(alive&&entries.has(id)){const left=entries.get(id)-Date.now();if(left<=0){remove(id);break;}await phoenix.sleep(left);}}catch(_){remove(id);}})();
+});
+if(phoenix.gateway.messageCreate)phoenix.on(phoenix.gateway.messageCreate,p=>{if(valid(p?.author?.id))remove(p.author.id);});
+phoenix.onUnload(()=>{alive=false;entries.clear();decoration?.();});
+})();
+}}),
 Object.assign({"id":"unindent","name":"Unindent","version":"0.1.0","defaultEnabled":false},{start:function(phoenix){
 // @description Remove common indentation from fenced code blocks
 // @version 0.1.0
@@ -1402,6 +1458,20 @@ phoenix.messages.onSend(text=>{
     toggles[m.id]=key;
     schema[key]={type:"switch",title:m.name+" ("+m.version+")",description:"Restart Discord after changing this switch.",default:m.defaultEnabled,onChange:()=>host.ui.toast("Restart Discord to apply this feature switch.")};
   }
+  schema.bundle_catalog={type:"button",title:"Browse bundled plugins",onPress(){
+    const sections=[];
+    for(const m of modules){
+      const on=live[toggles[m.id]]===true;
+      sections.push({type:"text",title:m.name,text:m.version+" · "+(on?"Enabled":"Disabled")});
+      sections.push({type:"buttons",buttons:[{label:"Copy standalone URL",onPress:()=>host.ui.copy("https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/plugins/"+m.id+".js")}]});
+    }
+    host.ui.openPage({title:"Bundle catalog · "+modules.length+" plugins",sections});
+  }};
+  schema.bundle_export={type:"button",title:"Export enabled bundle features",description:"Copies only feature names, versions and enabled flags. No settings values or credentials.",onPress(){
+    const data={format:"sunbird-bundle-feature-export-v1",plugins:modules.map(m=>({id:m.id,name:m.name,version:m.version,enabled:live[toggles[m.id]]===true}))};
+    host.ui.copy(JSON.stringify(data,null,2));
+    host.ui.toast("Bundle feature list copied.");
+  }};
   refresh();
   function scoped(m){
     const prefix=m.id+"__";
