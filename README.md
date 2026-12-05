@@ -37,3 +37,7 @@ No stable release yet. The initial workflow publishes a test artifact only; tagg
 | Repo Post | Settings: preview/copy, confirm update of your own post, restore last text | Manual only; GitHub raw URLs ending in post.json; ownership and conflict checks; previous text stored locally |
 
 Repo Post does not send anything automatically. The configured thread and message are checked against the signed-in account immediately before an edit. Mentions are disabled on update. No token extraction. The local backup belongs to one account and target post. Original source references: [Server Info](https://github.com/MarkLong0467/EskimoPlugins/tree/main/plugins/server-info), [Repo Post](https://github.com/MarkLong0467/EskimoPlugins/tree/main/plugins/repo-post), [Who Reacted](https://github.com/Valenced/valenced-community-plugins/tree/main/plugins/who-reacted), [Shiki Codeblocks](https://github.com/Valenced/valenced-community-plugins/tree/main/plugins/shiki-codeblocks). Original repositories are GPL-3.0.
+
+## Android startup test — 2026-12-05
+
+Device console confirms five experimental plugins loaded. This is startup validation only, not feature validation. Repo Post 0.1.0 failed manifest parsing because its permissions used a comma. Version 0.1.1 uses whitespace as required by the upstream permission parser; device retest pending. CI now validates permission banner tokens.

@@ -41,3 +41,15 @@ test("inventory contains only 84 unique enabled entries and real source files fo
  assert.equal(new Set(inventory.plugins.map(p=>p.id)).size,84);
  for(const p of inventory.plugins){assert.equal(p.enabled,true);assert.ok(p.sourceRepo.startsWith("https://"));assert.equal("settings" in p,false);if(p.file)assert.ok(readFileSync(new URL("../"+p.file,import.meta.url),"utf8").includes("// @platform android"));}
 });
+
+test("permission banners use Sunbird's whitespace-delimited tokens",()=>{
+ const inventory=JSON.parse(readFileSync(new URL("../migration/inventory.json",import.meta.url),"utf8"));
+ const accepted=new Set(["gateway","rewrite","discord","discord-read","discord-write","http","messages","hooks"]);
+ for(const plugin of inventory.plugins.filter(p=>p.file)){
+  const source=readFileSync(new URL("../"+plugin.file,import.meta.url),"utf8");
+  for(const match of source.matchAll(/^\/\/ @permissions\s+([^\r\n]+)$/gm)){
+   for(const name of match[1].trim().split(/\s+/)) assert.ok(accepted.has(name),plugin.file+": invalid permission "+name);
+  }
+  if(plugin.id==="marklong.repo-post") assert.match(source,/^\/\/ @permissions discord http$/m);
+ }
+});

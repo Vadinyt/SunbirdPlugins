@@ -11,7 +11,9 @@
       "sourceRepo": "https://xezjk.github.io/valenced-plugins/",
       "status": "adaptation-unverified",
       "file": "plugins/animal-commands.js",
-      "note": "14 command adaptations; original inserts into composer, current API adaptation copies URL to clipboard. Live API and Android testing pending."
+      "note": "14 command adaptations; original inserts into composer, current API adaptation copies URL to clipboard. Live API and Android testing pending.",
+      "androidStartup": "loaded",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "marklong.auto-show-all-channels",
@@ -500,7 +502,9 @@
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
       "status": "adaptation-unverified",
       "file": "plugins/repo-post.js",
-      "note": "Manual preview, copy, update and restore own message with confirmation and conflict check. No background sync. Public GitHub raw post.json URLs only."
+      "note": "Manual preview, copy, update and restore own message with confirmation and conflict check. No background sync. Public GitHub raw post.json URLs only.",
+      "androidStartup": "failed-0.1.0-invalid-permission-banner; 0.1.1-retest-pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "bleelblep.review-db",
@@ -560,7 +564,9 @@
       "sourceRepo": "https://community.valenced.app/index.json",
       "status": "adaptation-unverified",
       "file": "plugins/selectable-bios.js",
-      "note": "Copy-bio profile tab instead of selecting the native About Me view; authenticated profile GET, no caching or storage. Android testing pending."
+      "note": "Copy-bio profile tab instead of selecting the native About Me view; authenticated profile GET, no caching or storage. Android testing pending.",
+      "androidStartup": "loaded",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "dev.vadinyt.server-drawer",
@@ -579,7 +585,9 @@
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
       "status": "adaptation-unverified",
       "file": "plugins/server-info.js",
-      "note": "Current-server command, real counts when returned, metadata and copyable asset links. No long-press server-menu, friend membership list, owner avatar, or live updates yet."
+      "note": "Current-server command, real counts when returned, metadata and copyable asset links. No long-press server-menu, friend membership list, owner avatar, or live updates yet.",
+      "androidStartup": "loaded",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "palmdevs.shiki-codeblocks",
@@ -589,7 +597,9 @@
       "sourceRepo": "https://community.valenced.app/index.json",
       "status": "adaptation-unverified",
       "file": "plugins/codeblock-viewer.js",
-      "note": "Native highlighted code viewer and copy from message menu; not Shiki grammars, custom themes, inline highlighting, or tap-to-open."
+      "note": "Native highlighted code viewer and copy from message menu; not Shiki grammars, custom themes, inline highlighting, or tap-to-open.",
+      "androidStartup": "loaded",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "palmdevs.show-timeout-duration",
@@ -717,7 +727,9 @@
       "sourceRepo": "https://community.valenced.app/index.json",
       "status": "adaptation-unverified",
       "note": "On-demand message menu with normal/super reaction selection and bounded user lookup. Inline reaction avatars are not supported by this adaptation.",
-      "file": "plugins/who-reacted.js"
+      "file": "plugins/who-reacted.js",
+      "androidStartup": "loaded",
+      "androidFunctionalTest": "pending"
     }
   ]
 }

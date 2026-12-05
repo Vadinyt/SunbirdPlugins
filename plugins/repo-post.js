@@ -1,8 +1,8 @@
 // @description Preview, copy and manually update your own repository thread post.
-// @version 0.1.0
+// @version 0.1.1
 // @author MarkLong0467 (original), SunbirdPlugins contributors
 // @platform android
-// @permissions discord,http
+// @permissions discord http
 // @enabled false
 // SPDX-License-Identifier: GPL-3.0-only
 // Feature reference: https://github.com/MarkLong0467/EskimoPlugins/tree/main/plugins/repo-post
