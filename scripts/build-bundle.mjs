@@ -66,7 +66,7 @@ function generateBundle(modules){
 })(phoenix);
 `;
  const factories=parsed.map((m,i)=>`Object.assign(${JSON.stringify(metadata[i])},{start:function(phoenix){\n${m.source.trim()}\n}})`);
- return header+"\n"+bootstrap.replace("MODULES","[\n"+factories.join(",\n")+"\n]")+"\n";
+ return header+"\n"+bootstrap.replace("MODULES",()=>"[\n"+factories.join(",\n")+"\n]")+"\n";
 }
 const root=fileURLToPath(new URL("../",import.meta.url));
 const inv=JSON.parse(readFileSync(resolve(root,"migration/inventory.json"),"utf8"));
