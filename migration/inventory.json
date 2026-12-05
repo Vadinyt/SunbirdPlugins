@@ -498,7 +498,9 @@
       "version": "1.0.1",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "source-audit-required"
+      "status": "adaptation-unverified",
+      "file": "plugins/repo-post.js",
+      "note": "Manual preview, copy, update and restore own message with confirmation and conflict check. No background sync. Public GitHub raw post.json URLs only."
     },
     {
       "id": "bleelblep.review-db",
@@ -575,7 +577,9 @@
       "version": "1.2.2",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "source-audit-required"
+      "status": "adaptation-unverified",
+      "file": "plugins/server-info.js",
+      "note": "Current-server command, real counts when returned, metadata and copyable asset links. No long-press server-menu, friend membership list, owner avatar, or live updates yet."
     },
     {
       "id": "palmdevs.shiki-codeblocks",
@@ -583,7 +587,9 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required"
+      "status": "adaptation-unverified",
+      "file": "plugins/codeblock-viewer.js",
+      "note": "Native highlighted code viewer and copy from message menu; not Shiki grammars, custom themes, inline highlighting, or tap-to-open."
     },
     {
       "id": "palmdevs.show-timeout-duration",
@@ -709,8 +715,9 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required",
-      "note": "Original draws avatars inside reaction pills using native Valenced integration; exact Android hook not established."
+      "status": "adaptation-unverified",
+      "note": "On-demand message menu with normal/super reaction selection and bounded user lookup. Inline reaction avatars are not supported by this adaptation.",
+      "file": "plugins/who-reacted.js"
     }
   ]
 }

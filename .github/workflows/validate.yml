@@ -13,8 +13,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check plugins/animal-commands.js
-      - run: node --check plugins/selectable-bios.js
+      - run: |
+          for f in plugins/*.js; do
+            node --check "$f" || exit 1
+          done
       - run: node --test tests/*.test.mjs
       - uses: actions/upload-artifact@v4
         with:
