@@ -1,0 +1,39 @@
+{
+  "format": "sunbird-native-experiments-v1",
+  "plugins": [
+    {
+      "name": "Native Appearance",
+      "file": "native/native-appearance.js",
+      "platform": "android",
+      "status": "experimental-unverified",
+      "presets": [
+        "Catppuccin Mocha",
+        "Celestia",
+        "Frostfall",
+        "Nocturne",
+        "Obsidian",
+        "Sakura",
+        "Champagne",
+        "Cocoa",
+        "Periwinkle",
+        "Rose",
+        "Scarlet",
+        "Splatoon",
+        "Tangerine",
+        "Verdant"
+      ],
+      "permissions": [
+        "hooks"
+      ]
+    },
+    {
+      "name": "Native Diagnostics",
+      "file": "native/native-diagnostics.js",
+      "platform": "android",
+      "status": "experimental-unverified",
+      "permissions": [
+        "hooks"
+      ]
+    }
+  ]
+}

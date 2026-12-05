@@ -61,3 +61,7 @@ The 94-file `plugins.zip` contains Equicord ports credited to Equibird. See `mig
 ## Consolidated migration v0.3.0
 
 The full active inventory and imported archive are tracked in [migration/REVIEW.md](migration/REVIEW.md). 37 experimental Android implementations are now included in the generated bundle. New modules default off. Full Android parity is not claimed, and unverified native features are explicitly recorded as blocked or needing review.
+
+## Native recreation v0.4.0
+
+See [recreation report](migration/RECREATION.md). The regular bundle now contains 53 modules. Separately install [native-appearance.js](https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/native/native-appearance.js) or [native-diagnostics.js](https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/native/native-diagnostics.js). These use the broad hooks permission and start disabled. Appearance is scoped to verified native anchors rather than claiming whole-app theme parity. Restart after changing presets or disabling. Native diagnostic reports are copied locally only and redact snowflakes; review before sharing.

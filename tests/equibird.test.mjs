@@ -11,7 +11,7 @@ function mock(prefs={}){
  messages:{onSend(fn){hooks.push(fn);},addLocal(...args){replies.push(args);}},
  commands:{register(c){commands.set(c.name,c);return()=>commands.delete(c.name);},list(){return Array.from(commands.values());}},
  storage:{get:k=>store.get(k),set:(k,v)=>store.set(k,v),delete:k=>store.delete(k)},onUnload(){},
- discord:{async get(){return{ok:true,json:()=>({user_profile:{theme_colors:[0,0xffffff]}})};},onRequest(){},onResponse(){}},gateway:{messageCreate:"create",messageUpdate:"update",ready:"ready",sessionsReplace:"sessions",guildCreate:"guild",channelCreate:"channel"},hook(){},on(){}};
+ discord:{async get(){return{ok:true,json:()=>({user_profile:{theme_colors:[0,0xffffff]}})};},onRequest(){},onResponse(){}},gateway:{messageCreate:"create",messageUpdate:"update",ready:"ready",sessionsReplace:"sessions",guildCreate:"guild",channelCreate:"channel",typingStart:"typing"},hook(){},on(){},enqueue(){}};
  return {host,actions,copies,commands,hooks,replies,sheets,store,ctx:{channelId:id,reply:s=>replies.push(s)}};
 }
 test("every imported module is opt-in and starts without native dependencies in API mock",()=>{
