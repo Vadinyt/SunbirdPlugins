@@ -91,3 +91,7 @@ The Phoenix 358202 device log showed `Error converting from js 'undefined' into 
 ## v0.7.2 — server switcher and settings compatibility
 
 Android's NodeInfo.on is populated from Mirror.list_on; ordinary server rows may report no press. Server Switcher now also observes actual, non-intercepted empty-payload server presses and checks the current node before forwarding a selected press. It offers /server-switch if the header button is unavailable. It does not navigate to unverified rows, replace the server drawer, or claim 120 Hz animation performance. The catalog and startup-status report copy directly from settings without requiring openPage. A returned initializer is not proof of working functionality. Tests cover empty list_on, recycled nodes, unsupported payloads and missing navigator.
+
+## v0.7.3 — server press wrapper compatibility
+
+The device test confirmed /server-switch executes but found no verified presses. The new implementation resolves a native press target to a single associated server row through bounded structural traversal, rejects ambiguous shared containers and nonempty event payloads, and revalidates the association before dispatch. The status command copies aggregate counts only. This is still a quick-switcher, not the original animated drawer. The live character counter was visibly rendered on the user's device.

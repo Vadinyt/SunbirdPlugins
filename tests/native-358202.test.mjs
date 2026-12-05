@@ -56,3 +56,12 @@ test("ordinary Android rows with an empty list_on array become eligible only aft
  await command.execute();assert.equal(calls.length,1);
  cleanup();
 });
+
+test("unnamed press wrapper around a unique server row is replayed only while the same row remains mounted",async()=>{
+ let press,open,cleanup,ambiguous=false;const calls=[],toasts=[];
+ const nodes=()=>({1:{id:1,accessibilityId:"navigation.server:"+first,parent:10,children:[]},2:{id:2,accessibilityId:"navigation.server:"+second,parent:10,children:[]},10:{id:10,accessibilityId:null,children:ambiguous?[1,2]:[1]}});
+ const host={settings:{define:()=>({compact:false})},ui:{find:()=>[1,2],node:id=>nodes()[id],dispatch:(...x)=>{calls.push(x);return true;},onNode:()=>()=>{},onEvent:(e,f)=>{press=f;return()=>{};},addHeaderButton:o=>{open=o.onPress;return()=>{};},choose:async()=>0,toast:s=>toasts.push(s)},discord:{get:async()=>({ok:true,json:()=>[{id:first,name:"First"},{id:second,name:"Second"}]})},onUnload:f=>cleanup=f};
+ load("native/server-switcher.js",host);
+ press({node:10,accessibilityId:null,payload:{}});await open();assert.equal(calls.length,1);assert.equal(calls[0][0],10);
+ ambiguous=true;await open();assert.equal(calls.length,1);cleanup();
+});
