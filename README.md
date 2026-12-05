@@ -87,3 +87,7 @@ Device structural capture succeeded. Optional Native Appearance navigation/compo
 ## v0.7.1 — native patch options compatibility
 
 The Phoenix 358202 device log showed `Error converting from js 'undefined' into type 'object'` during palette registration. Native Appearance now always supplies an actual options object to `patchProps`; the compact server switcher uses the same convention. Regression tests mimic the strict Rust argument conversion. On-device rendering remains unverified. Keep only one bundle active, and disable equivalent standalone plugins. Other Sunbird host initialization and DNS warnings are not addressed by this fix.
+
+## v0.7.2 — server switcher and settings compatibility
+
+Android's NodeInfo.on is populated from Mirror.list_on; ordinary server rows may report no press. Server Switcher now also observes actual, non-intercepted empty-payload server presses and checks the current node before forwarding a selected press. It offers /server-switch if the header button is unavailable. It does not navigate to unverified rows, replace the server drawer, or claim 120 Hz animation performance. The catalog and startup-status report copy directly from settings without requiring openPage. A returned initializer is not proof of working functionality. Tests cover empty list_on, recycled nodes, unsupported payloads and missing navigator.

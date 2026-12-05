@@ -1,5 +1,5 @@
 // @description Experimental native server quick switcher for Phoenix 358202: select a currently rendered server without synthetic navigation guesses.
-// @version 0.1.1
+// @version 0.1.2
 // @author SunbirdPlugins contributors
 // @platform android
 // @permissions hooks discord-read
@@ -11,6 +11,7 @@ const ui=phoenix.ui;
 const prefix="navigation.server:";
 const valid=x=>typeof x==="string"&&/^\d{15,20}$/.test(x);
 let active=true,busy=false,removeWatcher=null;
+const observed=new Map();
 const s=phoenix.settings.define({
  compact:{type:"switch",title:"Compact server row padding (experimental)",default:false,onChange:()=>ui.toast("Restart Discord to apply server row spacing.")},
 });
@@ -18,14 +19,31 @@ if(typeof ui.find!=="function"||typeof ui.node!=="function"||typeof ui.dispatch!
  ui.toast("Native server navigation is unavailable on this build.");return;
 }
 // Ensure view observation is activated even if no other raw UI plugin is enabled.
-removeWatcher=ui.onNode({prefix},()=>{});
+removeWatcher=ui.onNode({prefix},node=>{observed.delete(node.id);});
 const removers=[];
+// Android's NodeInfo.on is derived from list_on, which is not the event array of
+// an ordinary server button. Observe real, non-intercepted presses as evidence.
+if(typeof ui.onEvent==="function"){
+ removers.push(ui.onEvent("press",ev=>{
+  if(!active||!Number.isInteger(ev.node))return;
+  const info=ui.node(ev.node),aid=info?.accessibilityId;
+  if(typeof aid!=="string"||!aid.startsWith(prefix)||!valid(aid.slice(prefix.length)))return;
+  if(ev.accessibilityId!=null&&ev.accessibilityId!==aid)return;
+  // Do not store or replay private payloads or unknown event shapes.
+  const p=ev.payload;
+  if(p!=null&&(typeof p!=="object"||Array.isArray(p)||Object.keys(p).length!==0))return;
+  observed.delete(ev.node);observed.set(ev.node,aid);
+  if(observed.size>200)observed.delete(observed.keys().next().value);
+ },{intercept:false}));
+}
 if(s.compact&&typeof ui.patchProps==="function")removers.push(ui.patchProps({prefix},{margin:[0,1,0,1]},{}));
 function liveRows(){
  const rows=new Map();
  for(const node of ui.find({prefix}).slice(0,200)){
   const info=ui.node(node),aid=info?.accessibilityId;
-  if(typeof aid!=="string"||!aid.startsWith(prefix)||!Array.isArray(info.on)||!info.on.includes("press"))continue;
+  if(typeof aid!=="string"||!aid.startsWith(prefix))continue;
+  const declared=Array.isArray(info.on)&&info.on.includes("press");
+  if(!declared&&observed.get(node)!==aid)continue;
   const id=aid.slice(prefix.length);
   if(valid(id)&&!rows.has(id))rows.set(id,node);
  }
@@ -36,7 +54,7 @@ async function open(){
  busy=true;
  try{
   const rows=liveRows();
-  if(!rows.size)return ui.toast("No server rows with a native press action are available. Open the server list.");
+  if(!rows.size)return ui.toast("No verified server presses yet. Open the server list, tap the servers normally, then try /server-switch.");
   const r=await phoenix.discord.get("/users/@me/guilds");
   if(!active)return;
   if(!r.ok)return ui.toast("Server names unavailable.");
@@ -52,6 +70,10 @@ async function open(){
   if(!ui.dispatch(node,"press",{}))ui.toast("Native server navigation was not accepted.");
  }catch(_){if(active)ui.toast("Server switcher unavailable in this screen.");}finally{busy=false;}
 }
-removers.push(ui.addHeaderButton({icon:"res://ic_mana_panel_open",label:"Switch server",onPress:open}));
-phoenix.onUnload(()=>{active=false;for(const remove of removers)if(typeof remove==="function")remove();if(typeof removeWatcher==="function")removeWatcher();});
+if(typeof phoenix.commands?.register==="function")removers.push(phoenix.commands.register({name:"server-switch",description:"Switch to a verified live server row",execute(){return open();}}));
+if(typeof ui.addHeaderButton==="function"){
+ try{removers.push(ui.addHeaderButton({icon:"res://ic_mana_puzzle_piece_plus",label:"Switch server",onPress:open}));}
+ catch(_){phoenix.log?.warn?.("Server Switcher: header unavailable; use /server-switch.");}
+}
+phoenix.onUnload(()=>{active=false;observed.clear();for(const remove of removers)if(typeof remove==="function")remove();if(typeof removeWatcher==="function")removeWatcher();});
 })();

@@ -5,7 +5,7 @@ import vm from "node:vm";
 const source=readFileSync(new URL("../sunbird-plugins.js",import.meta.url),"utf8");
 function run(chosen={}){
  const commands=new Map(), actions=[], tabs=[], unload=[], memory=new Map(), toasts=[];
- let latest={};const failures=[];
+ let latest={};const failures=[],copies=[];
  const host={platform:"android",settings:{define(schema){
   latest=Object.assign({},schema);
   const values={};
@@ -16,10 +16,10 @@ function run(chosen={}){
   return values;
  }},storage:{get:k=>memory.get(k),set:(k,v)=>memory.set(k,v),delete:k=>memory.delete(k),keys:()=>Array.from(memory.keys())},
  commands:{list(){return Array.from(commands.values());},register(c){commands.set(c.name,c);return()=>commands.delete(c.name);}},
- ui:{addHeaderButton(){return()=>{};},addMessageHeaderDecoration(){return Object.assign(()=>{},{update(){}});},hide(){return()=>{};},addMemberDecoration(){return Object.assign(()=>{},{update(){}});},addMessageAccessory(){return()=>{};},addComposerButton(){return Object.assign(()=>{},{update(){}});},notify(){},addMessageAction(a){actions.push(a);return()=>{};},addProfileTab(t){tabs.push(t);return()=>{};},toast:t=>toasts.push(t),copy(){},async showSheet(){return -1;},openPage(){}},
+ ui:{addHeaderButton(){return()=>{};},addMessageHeaderDecoration(){return Object.assign(()=>{},{update(){}});},hide(){return()=>{};},addMemberDecoration(){return Object.assign(()=>{},{update(){}});},addMessageAccessory(){return()=>{};},addComposerButton(){return Object.assign(()=>{},{update(){}});},notify(){},addMessageAction(a){actions.push(a);return()=>{};},addProfileTab(t){tabs.push(t);return()=>{};},toast:t=>toasts.push(t),copy(v){copies.push(v);},async showSheet(){return -1;},openPage(){throw Error('No active navigator');}},
  log:{error(s){failures.push(s);}},gateway:{ready:"ready",messageCreate:"create",messageUpdate:"update",sessionsReplace:"sessions",guildCreate:"guild",channelCreate:"channel",typingStart:"typing"},on(){},hook(){},sleep:async()=>{},messages:{onSend(){},addLocal(){}},discord:{onRequest(){},onResponse(){}},enqueue(){},fetch(){throw Error("unexpected startup network call");},onUnload(fn){unload.push(fn);}};
  vm.runInNewContext(source,{phoenix:host});
- return {commands,actions,tabs,unload,memory,toasts,failures,schema:()=>latest};
+ return {commands,actions,tabs,unload,memory,toasts,failures,copies,schema:()=>latest};
 }
 test("bundle includes all enabled implemented Android modules with namespaced settings",()=>{
  const r=run();const inv=JSON.parse(readFileSync(new URL("../migration/inventory.json",import.meta.url),"utf8"));
@@ -63,4 +63,11 @@ test("generated bundle preserves the original module source including replacemen
  const a=JSON.parse(readFileSync(new URL("../migration/inventory.json",import.meta.url),"utf8"));
  const b=JSON.parse(readFileSync(new URL("../migration/equibird.json",import.meta.url),"utf8"));
  for(const p of [...a.plugins,...b.plugins].filter(p=>p.enabled&&p.file))assert.ok(source.includes(readFileSync(new URL("../"+p.file,import.meta.url),"utf8").trim()),p.file+" differs from source");
+});
+
+test("catalog and module startup report copy without a native navigator",()=>{
+ const r=run();r.schema().bundle_catalog.onPress();assert.match(r.copies[0],/https:\/\/raw\.githubusercontent\.com\/Vadinyt\/SunbirdPlugins\/main\/plugins\/animal-commands\.js/);
+ r.schema().bundle_startup.onPress();const data=JSON.parse(r.copies[1]);
+ assert.equal(data.format,"sunbird-startup-v1");assert.equal(data.plugins.find(p=>p.id==="animal-commands").startup,"initialization-returned");assert.equal(data.plugins.find(p=>p.id==="repo-post").startup,"disabled");
+ assert.ok(!JSON.stringify(data).includes("postUrl"));
 });

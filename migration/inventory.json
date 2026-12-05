@@ -684,7 +684,7 @@
       "enabled": true,
       "sourceRepo": "https://raw.githubusercontent.com/Vadinyt/ValencedFonts/main/index.json",
       "status": "experimental-native-recreation",
-      "note": "Native server quick switcher and optional compact row spacing; target build report confirms navigation.server: rows, but their press event and actual navigation must be tested. Not equivalent to animated drawer, folder drag/drop or 120 Hz measured performance.",
+      "note": "Partial quick-switcher alternative only. Android NodeInfo.on is derived from list_on rather than ordinary view events; v0.1.2 observes real presses and revalidates the live row before dispatch. Full original drawer, native gestures and 120Hz performance remain unimplemented/unverified.",
       "nativeFile": "native/server-switcher.js"
     },
     {

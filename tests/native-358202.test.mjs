@@ -35,3 +35,24 @@ test("compact server switcher passes explicit patch options",()=>{
  load("native/server-switcher.js",{settings:{define:()=>({compact:true})},ui:{find:()=>[],node(){},dispatch(){},onNode:()=>()=>{},patchProps(m,p,o){assert.ok(o!==null&&typeof o==="object");calls.push(m);return()=>{};},addHeaderButton:()=>()=>{},toast(){}},onUnload:f=>cleanup=f});
  assert.equal(calls.length,1);cleanup();
 });
+
+test("ordinary Android rows with an empty list_on array become eligible only after a real observed press",async()=>{
+ let observe,created,command,cleanup,selection=0;
+ const calls=[],toasts=[];
+ const host={settings:{define:()=>({compact:false})},ui:{
+ find:()=>[1,2],node:id=>({id,accessibilityId:"navigation.server:"+(id===1?first:second),on:[]}),
+ dispatch:(...a)=>{calls.push(a);return true;},onNode:(m,f)=>{created=f;return()=>{};},
+ onEvent:(event,fn,opts)=>{assert.equal(event,"press");assert.equal(opts.intercept,false);observe=fn;return()=>{};},
+ addHeaderButton(){throw Error("host names not read yet");},toast:t=>toasts.push(t),choose:async()=>selection
+ },commands:{register(c){command=c;return()=>{};}},discord:{get:async()=>({ok:true,json:()=>[{id:first,name:"First"},{id:second,name:"Second"}]})},onUnload:fn=>cleanup=fn};
+ load("native/server-switcher.js",host);
+ assert.equal(command.name,"server-switch");
+ await command.execute();assert.equal(calls.length,0);
+ observe({node:2,accessibilityId:"navigation.server:"+second,payload:{unexpected:"data"}});
+ await command.execute();assert.equal(calls.length,0);
+ observe({node:1,accessibilityId:"navigation.server:"+first,payload:{}});
+ await command.execute();assert.equal(calls.length,1);assert.equal(calls[0][0],1);
+ created({id:1});
+ await command.execute();assert.equal(calls.length,1);
+ cleanup();
+});
