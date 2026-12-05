@@ -1,5 +1,5 @@
 // @description All-in-one experimental Android adaptations from SunbirdPlugins; feature switches require restart.
-// @version 0.7.0
+// @version 0.7.1
 // @author SunbirdPlugins contributors; original credits in each module
 // @platform android
 // @enabled false
@@ -1716,9 +1716,9 @@ phoenix.messages.onSend(text=>{
  if(result!==text)return result;
 });
 }}),
-Object.assign({"id":"native-appearance","name":"Native Appearance","version":"0.3.0","path":"native/native-appearance.js","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"native-appearance","name":"Native Appearance","version":"0.3.1","path":"native/native-appearance.js","defaultEnabled":false},{start:function(phoenix){
 // @description Experimental Android native palette for verified navigation and composer anchors. Restart required.
-// @version 0.3.0
+// @version 0.3.1
 // @author SunbirdPlugins contributors; palette credits: Benjii, dxckie, Catppuccin
 // @platform android
 // @permissions hooks
@@ -1748,7 +1748,7 @@ const s=phoenix.settings.define({
 const p=map[s.palette];if(!p)return;
 if(typeof phoenix.ui.patchProps!=="function"){phoenix.ui.toast("Native prop patching is unavailable on this build.");return;}
 const rgb=x=>(0xff000000|parseInt(x,16))>>>0,removers=[];
-function patch(match,props,options){const r=phoenix.ui.patchProps(match,props,options);if(typeof r==="function")removers.push(r);}
+function patch(match,props,options={}){const r=phoenix.ui.patchProps(match,props,options);if(typeof r==="function")removers.push(r);}
 try{
  // Known Phoenix 356207 accessibility IDs. No global root overrides.
  if(s.menus)patch("message.actions.root",{background:rgb(p.surface)},{target:"sheet"});
@@ -1970,9 +1970,9 @@ if(supported()&&settings.face!=="discord")void apply(settings.face,false);
 phoenix.onUnload(()=>{active=false;});
 })();
 }}),
-Object.assign({"id":"server-switcher","name":"Native Server Switcher","version":"0.1.0","path":"native/server-switcher.js","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"server-switcher","name":"Native Server Switcher","version":"0.1.1","path":"native/server-switcher.js","defaultEnabled":false},{start:function(phoenix){
 // @description Experimental native server quick switcher for Phoenix 358202: select a currently rendered server without synthetic navigation guesses.
-// @version 0.1.0
+// @version 0.1.1
 // @author SunbirdPlugins contributors
 // @platform android
 // @permissions hooks discord-read
@@ -1993,7 +1993,7 @@ if(typeof ui.find!=="function"||typeof ui.node!=="function"||typeof ui.dispatch!
 // Ensure view observation is activated even if no other raw UI plugin is enabled.
 removeWatcher=ui.onNode({prefix},()=>{});
 const removers=[];
-if(s.compact&&typeof ui.patchProps==="function")removers.push(ui.patchProps({prefix},{margin:[0,1,0,1]}));
+if(s.compact&&typeof ui.patchProps==="function")removers.push(ui.patchProps({prefix},{margin:[0,1,0,1]},{}));
 function liveRows(){
  const rows=new Map();
  for(const node of ui.find({prefix}).slice(0,200)){
