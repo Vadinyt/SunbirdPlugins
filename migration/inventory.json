@@ -1,0 +1,716 @@
+{
+  "format": "sunbird-migration-inventory-v1",
+  "sourceDate": "2026-12-05",
+  "upstreamCommit": "cf53563922538caeeefd11da2dbd369544777afb",
+  "plugins": [
+    {
+      "id": "com.xezjk.animal-commands",
+      "name": "Animal Commands",
+      "version": "1.1.6",
+      "enabled": true,
+      "sourceRepo": "https://xezjk.github.io/valenced-plugins/",
+      "status": "adaptation-unverified",
+      "file": "plugins/animal-commands.js",
+      "note": "14 command adaptations; original inserts into composer, current API adaptation copies URL to clipboard. Live API and Android testing pending."
+    },
+    {
+      "id": "marklong.auto-show-all-channels",
+      "name": "Auto Show All Channels",
+      "version": "1.0.2",
+      "enabled": true,
+      "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "yumistra.better-animations",
+      "name": "Better Animations",
+      "version": "1.0.30",
+      "enabled": true,
+      "sourceRepo": "https://yumistra.github.io/Freestyle-Valenced/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "marklong.better-calls",
+      "name": "Better Calls",
+      "version": "1.1.2",
+      "enabled": true,
+      "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "palmdevs.better-chat-buttons",
+      "name": "Better Chat Buttons",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "hide-composer-buttons",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/hide-composer-buttons"
+    },
+    {
+      "id": "marklong.better-medias",
+      "name": "Better Medias",
+      "version": "0.9.5",
+      "enabled": true,
+      "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "dev.benjii.better-you-bar",
+      "name": "Better You Bar",
+      "version": "1.0.1",
+      "enabled": true,
+      "sourceRepo": "https://plugins.benjiisworld.com/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "palmdevs.block-youtube-ads",
+      "name": "Block YouTube Ads",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "mxtiy.audiofix",
+      "name": "Bluetooth Audio Fix",
+      "version": "1.0.0.1",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "benjii.dev.theme.catppuccin",
+      "name": "Catppuccin",
+      "version": "1.3.2",
+      "enabled": true,
+      "sourceRepo": "https://plugins.benjiisworld.com/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "benjii.dev.theme.celestia",
+      "name": "Celestia",
+      "version": "1.1.7",
+      "enabled": true,
+      "sourceRepo": "https://plugins.benjiisworld.com/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "dxckie.theme.champagne",
+      "name": "Champagne",
+      "version": "1.1.4",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "thororen.character-counter",
+      "name": "Character Counter",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "marklong.chatbox-avatar",
+      "name": "Chatbox Avatar",
+      "version": "1.2.6",
+      "enabled": true,
+      "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "yumistra.clean-emoji",
+      "name": "Clean Emoji",
+      "version": "1.0.1",
+      "enabled": true,
+      "sourceRepo": "https://yumistra.github.io/Freestyle-Valenced/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "dev.cocobo1.command-lib",
+      "name": "Coco's Command Lib",
+      "version": "2.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required",
+      "note": "Phoenix already supplies command registration; assess dependent plugins rather than ship a Valenced API shim."
+    },
+    {
+      "id": "dxckie.theme.cocoa",
+      "name": "Cocoa",
+      "version": "1.4.2",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "marklong.colorful-channels",
+      "name": "Colorful Channels",
+      "version": "1.1.5",
+      "enabled": true,
+      "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "dev.kmmiio99o.custom.rpc",
+      "name": "Custom RPC",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://plugins.val.kmmiio99o.dev/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "lisaexists.custom-voice-messages",
+      "name": "Custom Voice Messages",
+      "version": "1.1.13",
+      "enabled": true,
+      "sourceRepo": "https://lisaexists.github.io/valenced-plugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "purpleeyez.darkened.amethyst",
+      "name": "Darkened Amethyst (AMOLED)",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://purple-eyez.github.io/Valenced-Plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "rosie.checkup",
+      "name": "Diagnostics",
+      "version": "1.1.5",
+      "enabled": true,
+      "sourceRepo": "https://val.is-your.app/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "k1ngop.disable-call-idle",
+      "name": "Disable Call Idle",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required",
+      "note": "Upstream disable-call-idle implementation is desktop-only according to the documented API. Android rewrite needs audit."
+    },
+    {
+      "id": "com.example.themes",
+      "name": "Example Themes",
+      "version": "1.0.1",
+      "enabled": true,
+      "sourceRepo": "https://valenced.mudrhiod.me/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "contrabag.file-size-on-picker",
+      "name": "File Size on Picker",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "benjii.dev.theme.frostfall",
+      "name": "Frostfall",
+      "version": "1.1.7",
+      "enabled": true,
+      "sourceRepo": "https://plugins.benjiisworld.com/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "wolfie.global-badges",
+      "name": "Global Badges",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "global-badges",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/global-badges"
+    },
+    {
+      "id": "rosie.global-emojis",
+      "name": "Global Emojis",
+      "version": "1.1.2",
+      "enabled": true,
+      "sourceRepo": "https://val.is-your.app/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "palmdevs.google-sans-flex",
+      "name": "Google Sans Flex",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "font-changer",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/font-changer",
+      "note": "Existing Android Font Changer supports user-imported font files; original variable-font behavior needs validation."
+    },
+    {
+      "id": "dxckie.theme.honey",
+      "name": "Honey",
+      "version": "1.1.0",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "k1ngop.instant-actions",
+      "name": "Instant Actions",
+      "version": "1.0.2",
+      "enabled": true,
+      "sourceRepo": "https://k1ng0p.github.io/Valenced-Plugins-by-k1ng0p/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "k1ngop.last-online-tracker",
+      "name": "Last Online Tracker",
+      "version": "1.1.0",
+      "enabled": true,
+      "sourceRepo": "https://k1ng0p.github.io/Valenced-Plugins-by-k1ng0p/",
+      "status": "source-audit-required",
+      "note": "Privacy review required; no background tracking implementation included."
+    },
+    {
+      "id": "valenced.themes.legacy",
+      "name": "Legacy Themes",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "palmdevs.mention-avatars",
+      "name": "Mention Avatars",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "palmdevs.message-logger",
+      "name": "Message Logger",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "message-logger",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/message-logger",
+      "note": "Upstream candidate only; do not enable or migrate retained messages automatically."
+    },
+    {
+      "id": "mlemception.mlemsutils",
+      "name": "mlem's utils",
+      "version": "1.6.9",
+      "enabled": true,
+      "sourceRepo": "https://67.mlem.my/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "rosie.more-alts",
+      "name": "More Alts!",
+      "version": "1.1.3",
+      "enabled": true,
+      "sourceRepo": "https://val.is-your.app/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "caramel.fontpacks.more-fonts",
+      "name": "more fonts",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://caramel3625.github.io/valenced-plugins/",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "font-changer",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/font-changer",
+      "note": "Existing Android Font Changer handles individual user-imported fonts; multi-pack management not equivalent."
+    },
+    {
+      "id": "caramel.themes.more-palettes",
+      "name": "more palettes",
+      "version": "1.0.2",
+      "enabled": true,
+      "sourceRepo": "https://caramel3625.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "bleelblep.multi-scrobbler",
+      "name": "Multi Scrobbler",
+      "version": "1.4.0",
+      "enabled": true,
+      "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "bleelblep.new-members",
+      "name": "New Members",
+      "version": "0.1.18",
+      "enabled": true,
+      "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "mlemception.nocompression",
+      "name": "No Compression",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://67.mlem.my/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "bleelblep.no-dividers",
+      "name": "No Dividers",
+      "version": "0.1.15",
+      "enabled": true,
+      "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "k1ngop.no-idle",
+      "name": "No Idle",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "marklong.no-suggestions",
+      "name": "No Suggestions",
+      "version": "1.3.2",
+      "enabled": true,
+      "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "benjii.dev.theme.nocturne",
+      "name": "Nocturne",
+      "version": "1.1.7",
+      "enabled": true,
+      "sourceRepo": "https://plugins.benjiisworld.com/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "benjii.dev.theme.obsidian",
+      "name": "Obsidian",
+      "version": "1.1.7",
+      "enabled": true,
+      "sourceRepo": "https://plugins.benjiisworld.com/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "dxckie.theme.periwinkle",
+      "name": "Periwinkle",
+      "version": "1.5.3",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "dev.cocobo1.petpet",
+      "name": "PetPet",
+      "version": "1.0.2",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required",
+      "note": "Original requires multipart GIF upload. The documented JavaScript fetch response only exposes text/JSON; no direct attachment port yet."
+    },
+    {
+      "id": "k1ngop.platform-indicators",
+      "name": "Platform Indicators",
+      "version": "1.2.7",
+      "enabled": true,
+      "sourceRepo": "https://k1ng0p.github.io/Valenced-Plugins-by-k1ng0p/",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "platform-indicators",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/platform-indicators"
+    },
+    {
+      "id": "rosie.plugin-browser",
+      "name": "Plugin Browser",
+      "version": "1.1.1",
+      "enabled": true,
+      "sourceRepo": "https://val.is-your.app/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "dev.ketsuyumi.plugin-exporter",
+      "name": "Plugin Exporter",
+      "version": "1.0.4",
+      "enabled": true,
+      "sourceRepo": "https://inkmachinegirl.github.io/Valenced-Plugins/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "dxckie.plugins-tree",
+      "name": "Plugins Tree",
+      "version": "1.3.1",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "dev.vadinyt.plus-font",
+      "name": "Plus Font",
+      "version": "1.0.1",
+      "enabled": true,
+      "sourceRepo": "https://raw.githubusercontent.com/Vadinyt/ValencedFonts/main/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "font-changer",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/font-changer",
+      "note": "Existing Android Font Changer supports local import. Original font not redistributed; multiple weights not verified."
+    },
+    {
+      "id": "k1ngop.profile-replies",
+      "name": "Profile Replies",
+      "version": "1.1.5",
+      "enabled": true,
+      "sourceRepo": "https://k1ng0p.github.io/Valenced-Plugins-by-k1ng0p/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "bleelblep.pronouns",
+      "name": "Pronouns",
+      "version": "1.0.9",
+      "enabled": true,
+      "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "wolfie.questify",
+      "name": "Questify",
+      "version": "1.0.3",
+      "enabled": true,
+      "sourceRepo": "https://plugins.obamabot.me/valenced-plugins",
+      "status": "source-audit-required",
+      "note": "Do not emulate completion or manipulate rewards; assess legitimate functionality before any port."
+    },
+    {
+      "id": "dev.benjii.quoter",
+      "name": "Quoter",
+      "version": "1.0.4",
+      "enabled": true,
+      "sourceRepo": "https://plugins.benjiisworld.com/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "marklong.repo-post",
+      "name": "Repo Post",
+      "version": "1.0.1",
+      "enabled": true,
+      "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "bleelblep.review-db",
+      "name": "ReviewDB",
+      "version": "0.1.28",
+      "enabled": true,
+      "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "reviewdb",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/reviewdb"
+    },
+    {
+      "id": "dxckie.theme.rose",
+      "name": "Rose",
+      "version": "1.2.2",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "caramel.themes.rose-pine",
+      "name": "Rosé Pine",
+      "version": "1.2.0",
+      "enabled": true,
+      "sourceRepo": "https://caramel3625.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "mudrhiod.rosieblue",
+      "name": "Rosieblue",
+      "version": "1.0.3",
+      "enabled": true,
+      "sourceRepo": "https://valenced.mudrhiod.me/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "benjii.dev.theme.sakura",
+      "name": "Sakura",
+      "version": "1.1.7",
+      "enabled": true,
+      "sourceRepo": "https://plugins.benjiisworld.com/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "dxckie.theme.scarlet",
+      "name": "Scarlet",
+      "version": "1.2.2",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "dev.loki-vtx.selectablebios",
+      "name": "Selectable Bios",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "adaptation-unverified",
+      "file": "plugins/selectable-bios.js",
+      "note": "Copy-bio profile tab instead of selecting the native About Me view; authenticated profile GET, no caching or storage. Android testing pending."
+    },
+    {
+      "id": "dev.vadinyt.server-drawer",
+      "name": "Server Drawer 120Hz",
+      "version": "1.0.14",
+      "enabled": true,
+      "sourceRepo": "https://raw.githubusercontent.com/Vadinyt/ValencedFonts/main/index.json",
+      "status": "source-audit-required",
+      "note": "Native Phoenix UI and gesture rewrite required; Android 120 Hz device profiling required."
+    },
+    {
+      "id": "marklong.server-info",
+      "name": "Server Info",
+      "version": "1.2.2",
+      "enabled": true,
+      "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "palmdevs.shiki-codeblocks",
+      "name": "Shiki Codeblocks",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "palmdevs.show-timeout-duration",
+      "name": "Show Timeout Duration",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "show-timeout-duration",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/show-timeout-duration"
+    },
+    {
+      "id": "dev.loki-vtx.SilentDelete",
+      "name": "SilentDelete",
+      "version": "1.0.2",
+      "enabled": true,
+      "sourceRepo": "https://loki-vtx.github.io/Valnced-Plugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "dev.loki-vtx.SilentEdit",
+      "name": "SilentEdit",
+      "version": "1.0.1",
+      "enabled": true,
+      "sourceRepo": "https://loki-vtx.github.io/Valnced-Plugins/",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "mudrhiod.solar",
+      "name": "Solar",
+      "version": "1.2.1",
+      "enabled": true,
+      "sourceRepo": "https://valenced.mudrhiod.me/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "dxckie.theme.splatoon",
+      "name": "Splatoon",
+      "version": "1.2.0",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "bleelblep.staff-tags",
+      "name": "Staff Tags",
+      "version": "1.3.17",
+      "enabled": true,
+      "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "dxckie.theme.tangerine",
+      "name": "Tangerine",
+      "version": "1.1.2",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "bleelblep.text-animation",
+      "name": "Text Animation",
+      "version": "0.1.14",
+      "enabled": true,
+      "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "valenced.settings.themes",
+      "name": "Themes",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "valenced.api.themes",
+      "name": "Themes API",
+      "version": "1.0.1",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "bleelblep.timezones",
+      "name": "Timezones",
+      "version": "0.3.0",
+      "enabled": true,
+      "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
+      "status": "source-audit-required"
+    },
+    {
+      "id": "cookie.valate",
+      "name": "Valate",
+      "version": "1.0.7",
+      "enabled": true,
+      "sourceRepo": "https://valenced-plugins.655.workers.dev/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "translate",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/translate"
+    },
+    {
+      "id": "k1ngop.valid-user",
+      "name": "ValidUser",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "upstream-candidate",
+      "upstreamPlugin": "valid-user",
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/valid-user"
+    },
+    {
+      "id": "dxckie.theme.verdant",
+      "name": "Verdant",
+      "version": "1.1.2",
+      "enabled": true,
+      "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
+      "status": "android-theme-api-review"
+    },
+    {
+      "id": "palmdevs.who-reacted",
+      "name": "Who Reacted",
+      "version": "1.0.0",
+      "enabled": true,
+      "sourceRepo": "https://community.valenced.app/index.json",
+      "status": "source-audit-required",
+      "note": "Original draws avatars inside reaction pills using native Valenced integration; exact Android hook not established."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+name: Validate Android plugin adaptations
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check plugins/animal-commands.js
+      - run: node --check plugins/selectable-bios.js
+      - run: node --test tests/*.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-experimental-adaptations
+          path: |
+            plugins/*.js
+            migration/inventory.json
+          if-no-files-found: error
