@@ -1,5 +1,5 @@
 // @description All-in-one experimental Android adaptations from SunbirdPlugins; feature switches require restart.
-// @version 0.6.1
+// @version 0.6.2
 // @author SunbirdPlugins contributors; original credits in each module
 // @platform android
 // @enabled false
@@ -1758,9 +1758,9 @@ try{
 phoenix.onUnload(()=>{for(const r of removers.splice(0).reverse())try{r();}catch(_){}});
 })();
 }}),
-Object.assign({"id":"native-diagnostics","name":"Native Diagnostics","version":"0.2.0","path":"native/native-diagnostics.js","defaultEnabled":false},{start:function(phoenix){
+Object.assign({"id":"native-diagnostics","name":"Native Diagnostics","version":"0.2.1","path":"native/native-diagnostics.js","defaultEnabled":false},{start:function(phoenix){
 // @description Redacted native view-tree and capability report for Phoenix Android; one bounded, local capture session
-// @version 0.2.0
+// @version 0.2.1
 // @author SunbirdPlugins contributors
 // @platform android
 // @permissions hooks
@@ -1798,20 +1798,20 @@ function capture(){
  const top=m=>[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(0,180).map(([pattern,count])=>({pattern,count}));
  return {schema:2,platform:phoenix.platform,nodesVisited:seen.size,truncated:at<queue.length,patterns:top(counts),parentPatterns:top(edges),knownAnchors:anchors.map(id=>({id,matches:typeof ui.find==="function"?ui.find(id).length:null}))};
 }
-let alive=true,collecting=false,epoch=0,snapshots=[],fingerprints=new Set();
+let alive=true,collecting=false,epoch=0,snapshots=[],fingerprints=new Set(),attempts=0,errors=0;
 function stop(){collecting=false;epoch++;}
 function addSnapshot(){
- const snap=capture();if(snap.error)return;
+ attempts++;const snap=capture();if(snap.error){errors++;return;}
  const key=JSON.stringify([snap.patterns,snap.parentPatterns,snap.knownAnchors]);
  if(!fingerprints.has(key)&&snapshots.length<12){fingerprints.add(key);snapshots.push(snap);}
 }
 async function start(){
  if(!alive||collecting)return ui.toast("A diagnostic capture is already running.");
  if(typeof phoenix.sleep!=="function"||typeof ui.root!=="function")return ui.toast("Capture unavailable on this build.");
- snapshots=[];fingerprints.clear();collecting=true;const run=++epoch;
+ snapshots=[];fingerprints.clear();attempts=0;errors=0;collecting=true;const run=++epoch;
  ui.toast("Capture started. Visit the server list, channel list, chat composer, message menu, profile and emoji picker.");
  try{for(let i=0;i<30&&alive&&collecting&&run===epoch;i++){
-   try{addSnapshot();}catch(_){}
+   try{addSnapshot();}catch(_){errors++;}
    if(i<29&&snapshots.length<12)await phoenix.sleep(1500);else break;
  }}finally{if(alive&&epoch===run){collecting=false;ui.toast("Capture complete: "+snapshots.length+" unique view structures. Open Native Diagnostics settings and copy report.");}}
 }
@@ -1820,13 +1820,21 @@ function page(report){
  ui.openPage({title:"Native diagnostics",sections:[{type:"text",text:"Redacted structure and API availability only. No draft or message contents, numeric user IDs, node IDs, settings, tokens or network transmission. Review before sharing."},{type:"code",text:raw,monospace:true},{type:"buttons",buttons:[{label:"Copy report",onPress:()=>ui.copy(raw)}]}]});
 }
 function show(){try{page({...capture(),capabilities:capabilities()});}catch(_){ui.toast("Could not capture native tree.");}}
-function report(){stop();try{page({schema:2,platform:phoenix.platform,capabilities:capabilities(),snapshots:snapshots.slice()});}catch(_){ui.toast("Could not display collected report.");}}
+function report(){
+ stop();
+ try{
+  const data={schema:2,platform:phoenix.platform,capabilities:capabilities(),attempts,errors,snapshots:snapshots.slice()};
+  if(!data.snapshots.length){try{data.current=capture();}catch(_){data.current={error:"Current view capture failed"};}}
+  ui.copy(JSON.stringify(data));
+  ui.toast("Report copied: "+data.snapshots.length+" unique structures. Paste it into ChatGPT after review.");
+ }catch(_){ui.toast("Could not copy report. Check Sunbird console.");phoenix.log?.error?.("Native Diagnostics: clipboard export failed");}
+}
 ui.addHeaderButton({icon:"res://ic_mana_angle_brackets",label:"Native diagnostics",onPress:show});
 phoenix.settings.define({
  capture:{type:"button",title:"Capture current view tree",onPress:show},
  start:{type:"button",title:"Start one multi-screen capture",description:"Visit the relevant screens over approximately 45 seconds. In-memory, local only.",onPress:start},
- report:{type:"button",title:"Stop capture and show report",onPress:report},
- clear:{type:"button",title:"Discard collected report",onPress(){stop();snapshots=[];fingerprints.clear();ui.toast("Diagnostic data discarded.");}}
+ report:{type:"button",title:"Stop capture and copy report",onPress:report},
+ clear:{type:"button",title:"Discard collected report",onPress(){stop();snapshots=[];fingerprints.clear();attempts=0;errors=0;ui.toast("Diagnostic data discarded.");}}
 });
 phoenix.onUnload(()=>{alive=false;stop();snapshots=[];fingerprints.clear();});
 })();
