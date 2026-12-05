@@ -7,11 +7,11 @@ const id="123456789012345678";
 function mock(prefs={}){
  const actions=[],copies=[],commands=new Map(),hooks=[],replies=[],sheets=[],store=new Map();
  const host={settings:{define(schema){return Object.fromEntries(Object.entries(schema).map(([k,v])=>[k,prefs[k]??v.default]));}},
- ui:{addMessageAction(a){actions.push(a);return()=>{};},copy(s){copies.push(s);},toast(){},async showSheet(o){sheets.push(o);return 0;},async choose(){return 0;},addComposerButton(){return Object.assign(()=>{},{update(){}});},addProfileTab(){return()=>{};},notify(){}},
+ ui:{addMemberDecoration(){return Object.assign(()=>{},{update(){}});},addMessageAction(a){actions.push(a);return()=>{};},copy(s){copies.push(s);},toast(){},async showSheet(o){sheets.push(o);return 0;},async choose(){return 0;},addComposerButton(){return Object.assign(()=>{},{update(){}});},addProfileTab(){return()=>{};},notify(){}},
  messages:{onSend(fn){hooks.push(fn);},addLocal(...args){replies.push(args);}},
  commands:{register(c){commands.set(c.name,c);return()=>commands.delete(c.name);},list(){return Array.from(commands.values());}},
  storage:{get:k=>store.get(k),set:(k,v)=>store.set(k,v),delete:k=>store.delete(k)},onUnload(){},
- discord:{async get(){return{ok:true,json:()=>({user_profile:{theme_colors:[0,0xffffff]}})};},onRequest(){},onResponse(){}},gateway:{messageCreate:"create",messageUpdate:"update",ready:"ready",sessionsReplace:"sessions",guildCreate:"guild",channelCreate:"channel",typingStart:"typing"},hook(){},on(){},enqueue(){}};
+ discord:{async get(){return{ok:true,json:()=>({user_profile:{theme_colors:[0,0xffffff]}})};},onRequest(){},onResponse(){}},gateway:{messageCreate:"create",messageUpdate:"update",ready:"ready",sessionsReplace:"sessions",guildCreate:"guild",channelCreate:"channel",typingStart:"typing"},hook(){},on(){},enqueue(){},sleep:async()=>{}};
  return {host,actions,copies,commands,hooks,replies,sheets,store,ctx:{channelId:id,reply:s=>replies.push(s)}};
 }
 test("every imported module is opt-in and starts without native dependencies in API mock",()=>{

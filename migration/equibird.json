@@ -847,8 +847,11 @@
       "archivePath": "plugins/typing-indicator.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "android-api-review",
-      "note": "Official plugin displayed unsupported on user's phone; requires Android-native review."
+      "status": "adaptation-unverified",
+      "note": "Ephemeral (10 seconds), bounded in-memory typing state; member/DM decorations only, not Android channel-list row indicators. No history or external calls.",
+      "file": "plugins/typing-indicator-android.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.unindent",

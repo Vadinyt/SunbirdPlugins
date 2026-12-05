@@ -48,9 +48,13 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "upstream-candidate",
+      "status": "adaptation-unverified",
       "upstreamPlugin": "hide-composer-buttons",
-      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/hide-composer-buttons"
+      "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/hide-composer-buttons",
+      "file": "plugins/composer-controls.js",
+      "note": "Android native hide API, verified official Hide Composer Buttons uses the same IDs. Does not remove the send button or expression picker.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "marklong.better-medias",
@@ -127,8 +131,11 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "blocked-or-review-native",
-      "note": "Documented API exposes send interception, not live composer text; a send-time count is not equivalent."
+      "status": "experimental-native-recreation",
+      "note": "Live UTF-16 length from the exact native composer/changeText anchor in the Sunbird Rust mirror. Coalesced native text mount, no draft persistence, no intercepted sends. Actual rendering and count clearing on the installed build still need device tests.",
+      "nativeFile": "native/character-counter.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "marklong.chatbox-avatar",
@@ -201,8 +208,10 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://purple-eyez.github.io/Valenced-Plugins/",
-      "status": "blocked-android-theme-api",
-      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
+      "status": "experimental-native-palette",
+      "note": "Source-derived dark palette applied to the existing scoped native appearance rules; whole-app colors, backgrounds and other variants still require native support.",
+      "nativeFile": "native/native-appearance.js",
+      "preset": "darkened-amethyst"
     },
     {
       "id": "rosie.checkup",
@@ -280,10 +289,11 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "upstream-candidate",
+      "status": "experimental-native-recreation",
       "upstreamPlugin": "font-changer",
       "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/font-changer",
-      "note": "Existing Android Font Changer supports user-imported font files; original variable-font behavior needs validation."
+      "note": "Uses the real Android font APIs. Local file only; no font redistributed. A single imported file is retained by the host. Restore Discord default before disabling; cannot reproduce original multi-weight pack management. Original upstream font-changer remains an alternative.",
+      "nativeFile": "native/font-manager.js"
     },
     {
       "id": "dxckie.theme.honey",
@@ -365,10 +375,11 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://caramel3625.github.io/valenced-plugins/",
-      "status": "upstream-candidate",
+      "status": "experimental-native-recreation",
       "upstreamPlugin": "font-changer",
       "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/font-changer",
-      "note": "Existing Android Font Changer handles individual user-imported fonts; multi-pack management not equivalent."
+      "note": "Uses the real Android font APIs. Local file only; no font redistributed. A single imported file is retained by the host. Restore Discord default before disabling; cannot reproduce original multi-weight pack management. Original upstream font-changer remains an alternative.",
+      "nativeFile": "native/font-manager.js"
     },
     {
       "id": "caramel.themes.more-palettes",
@@ -376,8 +387,10 @@
       "version": "1.0.2",
       "enabled": true,
       "sourceRepo": "https://caramel3625.github.io/valenced-plugins/",
-      "status": "blocked-android-theme-api",
-      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
+      "status": "experimental-native-palette",
+      "note": "Source-derived dark palette applied to the existing scoped native appearance rules; whole-app colors, backgrounds and other variants still require native support.",
+      "nativeFile": "native/native-appearance.js",
+      "preset": "more-purple"
     },
     {
       "id": "bleelblep.multi-scrobbler",
@@ -494,8 +507,8 @@
       "version": "1.1.1",
       "enabled": true,
       "sourceRepo": "https://val.is-your.app/",
-      "status": "blocked-or-review-native",
-      "note": "Custom catalog installation not exposed to plugin API; official installer accepts single .js URL."
+      "status": "local-bundle-manager-alternative",
+      "note": "Generated All-in-One now provides its own installed-feature catalog and safe flag-only export. It does not enumerate, install or modify other Sunbird plugins, or expose their settings."
     },
     {
       "id": "dev.ketsuyumi.plugin-exporter",
@@ -503,8 +516,8 @@
       "version": "1.0.4",
       "enabled": true,
       "sourceRepo": "https://inkmachinegirl.github.io/Valenced-Plugins/index.json",
-      "status": "blocked-or-review-native",
-      "note": "Documented plugin API cannot enumerate other installed plugins or their private settings; all-in-one inventory is not an export of live configuration."
+      "status": "local-bundle-manager-alternative",
+      "note": "Generated All-in-One now provides its own installed-feature catalog and safe flag-only export. It does not enumerate, install or modify other Sunbird plugins, or expose their settings."
     },
     {
       "id": "dxckie.plugins-tree",
@@ -512,8 +525,8 @@
       "version": "1.3.1",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "blocked-or-review-native",
-      "note": "No documented API for enumerating and changing other installed plugins."
+      "status": "local-bundle-manager-alternative",
+      "note": "Generated All-in-One now provides its own installed-feature catalog and safe flag-only export. It does not enumerate, install or modify other Sunbird plugins, or expose their settings."
     },
     {
       "id": "dev.vadinyt.plus-font",
@@ -521,10 +534,11 @@
       "version": "1.0.1",
       "enabled": true,
       "sourceRepo": "https://raw.githubusercontent.com/Vadinyt/ValencedFonts/main/index.json",
-      "status": "upstream-candidate",
+      "status": "experimental-native-recreation",
       "upstreamPlugin": "font-changer",
       "upstreamSource": "https://github.com/sunbird-tools/sunbird/tree/cf53563922538caeeefd11da2dbd369544777afb/plugins/font-changer",
-      "note": "Existing Android Font Changer supports local import. Original font not redistributed; multiple weights not verified."
+      "note": "Uses the real Android font APIs. Local file only; no font redistributed. A single imported file is retained by the host. Restore Discord default before disabling; cannot reproduce original multi-weight pack management. Original upstream font-changer remains an alternative.",
+      "nativeFile": "native/font-manager.js"
     },
     {
       "id": "k1ngop.profile-replies",
@@ -610,8 +624,10 @@
       "version": "1.2.0",
       "enabled": true,
       "sourceRepo": "https://caramel3625.github.io/valenced-plugins/",
-      "status": "blocked-android-theme-api",
-      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
+      "status": "experimental-native-palette",
+      "note": "Source-derived dark palette applied to the existing scoped native appearance rules; whole-app colors, backgrounds and other variants still require native support.",
+      "nativeFile": "native/native-appearance.js",
+      "preset": "rose-pine"
     },
     {
       "id": "mudrhiod.rosieblue",
@@ -619,8 +635,10 @@
       "version": "1.0.3",
       "enabled": true,
       "sourceRepo": "https://valenced.mudrhiod.me/",
-      "status": "blocked-android-theme-api",
-      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
+      "status": "experimental-native-palette",
+      "note": "Source-derived dark palette applied to the existing scoped native appearance rules; whole-app colors, backgrounds and other variants still require native support.",
+      "nativeFile": "native/native-appearance.js",
+      "preset": "rosieblue"
     },
     {
       "id": "benjii.dev.theme.sakura",
@@ -723,8 +741,8 @@
       "version": "1.2.1",
       "enabled": true,
       "sourceRepo": "https://valenced.mudrhiod.me/",
-      "status": "blocked-android-theme-api",
-      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
+      "status": "blocked-native-icon-api",
+      "note": "Original is an icon pack (bold, duotone and broken), not a color theme. Requires native resource replacement API; palette approximation would be incorrect."
     },
     {
       "id": "dxckie.theme.splatoon",

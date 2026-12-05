@@ -65,3 +65,7 @@ The full active inventory and imported archive are tracked in [migration/REVIEW.
 ## Native recreation v0.4.0
 
 See [recreation report](migration/RECREATION.md). The regular bundle now contains 53 modules. Separately install [native-appearance.js](https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/native/native-appearance.js) or [native-diagnostics.js](https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/native/native-diagnostics.js). These use the broad hooks permission and start disabled. Appearance is scoped to verified native anchors rather than claiming whole-app theme parity. Restart after changing presets or disabling. Native diagnostic reports are copied locally only and redact snowflakes; review before sharing.
+
+## v0.5.0
+
+See [native continuation](migration/NATIVE-CONTINUATION.md). New standalone native Character Counter and Font Manager, 18 appearance presets, two regular Android recreations, and a generated bundle catalog / flag-only export. Full native parity and device tests remain unfinished.

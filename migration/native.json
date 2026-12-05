@@ -20,7 +20,11 @@
         "Scarlet",
         "Splatoon",
         "Tangerine",
-        "Verdant"
+        "Verdant",
+        "Rosé Pine",
+        "Rosieblue",
+        "Darkened Amethyst (AMOLED)",
+        "More Purple"
       ],
       "permissions": [
         "hooks"
@@ -34,6 +38,22 @@
       "permissions": [
         "hooks"
       ]
+    },
+    {
+      "name": "Character Counter",
+      "file": "native/character-counter.js",
+      "platform": "android",
+      "status": "experimental-unverified",
+      "permissions": [
+        "hooks"
+      ]
+    },
+    {
+      "name": "Font Manager",
+      "file": "native/font-manager.js",
+      "platform": "android",
+      "status": "experimental-unverified",
+      "permissions": []
     }
   ]
 }
