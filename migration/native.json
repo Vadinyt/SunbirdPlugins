@@ -38,7 +38,7 @@
       "permissions": [
         "hooks"
       ],
-      "note": "v0.2.0: multi-screen bounded local structural capture and capability matrix; static APK audit for build 358202."
+      "note": "v0.2.1: direct clipboard export from settings, independent of openPage; capture attempts and errors included."
     },
     {
       "name": "Character Counter",

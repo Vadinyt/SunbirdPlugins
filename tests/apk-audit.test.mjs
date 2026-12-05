@@ -9,11 +9,11 @@ test("APK-specific audit records static evidence without overstating runtime com
 });
 test("multi-screen capture is local, bounded, and redacts identifiers and unknown name components",async()=>{
  let schema,stage=0,pages=[],copied=[],cleanup,header;
- const host={platform:"android",ui:{root:()=>1,node(id){return id===1?{id:1,kind:"view",accessibilityId:"server.SecretGuildName:123456789012345678",children:[2]}:{id:2,kind:"text",accessibilityId:stage?"composer.input":"channel.SecretChannelName.123456789012345678",children:[]};},find:()=>[],toast(){},addHeaderButton(x){header=x;return()=>{};},openPage(p){pages.push(p);},copy(s){copied.push(s);}},settings:{define(s){schema=s;return{};}},sleep:async()=>{stage=1;},onUnload(fn){cleanup=fn;}};
+ const host={platform:"android",ui:{root:()=>1,node(id){return id===1?{id:1,kind:"view",accessibilityId:"server.SecretGuildName:123456789012345678",children:[2]}:{id:2,kind:"text",accessibilityId:stage?"composer.input":"channel.SecretChannelName.123456789012345678",children:[]};},find:()=>[],toast(){},addHeaderButton(x){header=x;return()=>{};},openPage(){throw Error('Settings cannot open native page');},copy(s){copied.push(s);}},settings:{define(s){schema=s;return{};}},sleep:async()=>{stage=1;},onUnload(fn){cleanup=fn;}};
  vm.runInNewContext(code,{phoenix:host});
- await schema.start.onPress();schema.report.onPress();const s=pages[0].sections[1].text,r=JSON.parse(s);
+ await schema.start.onPress();schema.report.onPress();const s=copied[0],r=JSON.parse(s);
  assert.equal(r.snapshots.length,2);assert.equal(r.capabilities.node,true);assert.equal(r.capabilities.addServerListButton,false);
  assert.ok(!s.includes("SecretGuildName")&&!s.includes("SecretChannelName")&&!s.includes("123456789012345678"));
- assert.match(s,/composer\.input/);pages[0].sections[2].buttons[0].onPress();assert.equal(copied[0],s);
- schema.clear.onPress();schema.report.onPress();assert.equal(JSON.parse(pages[1].sections[1].text).snapshots.length,0);cleanup();
+ assert.match(s,/composer\.input/);assert.equal(copied.length,1);assert.equal(r.attempts,30);assert.equal(r.errors,0);
+ schema.clear.onPress();schema.report.onPress();assert.equal(JSON.parse(copied[1]).snapshots.length,0);cleanup();
 });
