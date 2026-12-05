@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "apk": "discord-358202-sunbird.apk",
+  "sha256": "dd3fbc581680fdde60a9ca7bfc62f9f2fda6b927fc638c65b9e4c044217ce88a",
+  "zipEntries": 11714,
+  "uncompressedBytes": 332110251,
+  "discordManifest": {
+    "build": "35820200000000",
+    "commit": "c08d67a231a291f16f2217b4406a91368137ed82"
+  },
+  "abi": [
+    "arm64-v8a"
+  ],
+  "nativeLibraries": {
+    "libplm.so": 16767544,
+    "liblibdiscord_wasm_host.so": 99140896
+  },
+  "dexFiles": 4,
+  "observedClassNames": [
+    "com.discord.nativeapp.leyline.bridge.GuestHost",
+    "com.discord.phoenix_launch.PhoenixLaunch",
+    "com.discord.phoenix_launch.FatClientHostInstaller"
+  ],
+  "runtimeStringEvidence": {
+    "present": [
+      "onEvent",
+      "onNode",
+      "patchProps",
+      "changeText",
+      "composer",
+      "addMemberDecoration",
+      "addMessageHeaderDecoration",
+      "importFont",
+      "setDefaultFont",
+      "addMessageAccessory"
+    ],
+    "notFound": [
+      "addChannelDecoration",
+      "addServerListButton",
+      "openUrl"
+    ]
+  },
+  "hostMethodNameEvidence": [
+    "AppState.setTheme",
+    "MediaPicker.pick",
+    "MediaPicker.read",
+    "MediaPicker.release"
+  ],
+  "verifiedDrawableAliases": [
+    "ic_mana_clock",
+    "ic_mana_id",
+    "ic_mana_pencil",
+    "ic_mana_angle_brackets",
+    "ic_mana_puzzle_piece_plus"
+  ],
+  "limitations": [
+    "Static string presence does not establish a callable API, hook semantics or rendered UI compatibility.",
+    "APK includes host and React Native assets; active Phoenix guest screen tree is generated at runtime.",
+    "Upstream public protocol documentation is for build 356207, not this build. Numeric bridge calls are not assumed compatible.",
+    "Discord manifest commit is not a Sunbird source revision.",
+    "No APK, native library, font, resource or account information is redistributed."
+  ]
+}

@@ -75,3 +75,7 @@ See [native continuation](migration/NATIVE-CONTINUATION.md). New standalone nati
 **Full install URL:** https://raw.githubusercontent.com/Vadinyt/SunbirdPlugins/main/sunbird-plugins-full.js
 
 The full variant includes 65 regular adaptations and 4 native experiments. The native features default off and require the broad hooks permission. Do not enable both bundles or overlapping standalone plugins. Existing standard URL still provides the narrower-permission bundle. [Consolidated implementation and remaining runtime requirements](migration/CONSOLIDATED.md). Device verification remains pending; not all original features are implemented.
+
+## v0.6.1 — Phoenix 358202 compatibility audit
+
+[Static APK audit and single-session native capture](migration/APK-358202.md). Native Diagnostics v0.2.0 adds local, bounded multi-screen structural capture and API availability reporting. No APK or proprietary resources are published. Native functionality remains subject to device testing.

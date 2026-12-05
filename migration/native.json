@@ -37,7 +37,8 @@
       "status": "experimental-unverified",
       "permissions": [
         "hooks"
-      ]
+      ],
+      "note": "v0.2.0: multi-screen bounded local structural capture and capability matrix; static APK audit for build 358202."
     },
     {
       "name": "Character Counter",
