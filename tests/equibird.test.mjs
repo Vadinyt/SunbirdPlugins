@@ -19,7 +19,7 @@ test("every imported module is opt-in and starts without native dependencies in 
  assert.equal(inv.plugins.length,94);assert.equal(new Set(inv.plugins.map(p=>p.id)).size,94);
  for(const p of inv.plugins.filter(p=>p.file)){
   const src=readFileSync(new URL("../"+p.file,import.meta.url),"utf8");assert.match(src,/^\/\/ @enabled false$/m);assert.match(src,/^\/\/ @platform android$/m);
-  load(p.id.slice(9),mock().host);
+  load(p.file.slice("plugins/".length,-3),mock().host);
  }
 });
 test("copy user URLs, mentions and custom emojis",async()=>{
