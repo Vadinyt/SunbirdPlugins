@@ -9,7 +9,8 @@
       "archivePath": "plugins/at-someone.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Avoid unsolicited random mentions; existing source sends an additional message."
     },
     {
       "id": "equibird.auto-dnd-while-playing",
@@ -17,7 +18,8 @@
       "archivePath": "plugins/auto-dnd-while-playing.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Requires broad hooks grant and outgoing presence validation."
     },
     {
       "id": "equibird.better-plus-reacts",
@@ -25,7 +27,8 @@
       "archivePath": "plugins/better-plus-reacts.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.better-sessions",
@@ -33,7 +36,8 @@
       "archivePath": "plugins/better-sessions.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Session management and device identifiers require dedicated security/privacy review."
     },
     {
       "id": "equibird.block-keywords",
@@ -59,7 +63,8 @@
       "archivePath": "plugins/bypass-status.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.clean-channel-name",
@@ -67,7 +72,11 @@
       "archivePath": "plugins/clean-channel-name.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/clean-channel-name.js",
+      "note": "Client-side normalization; no server changes; restart to restore cached original names.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.client-side-block",
@@ -75,7 +84,8 @@
       "archivePath": "plugins/client-side-block.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.content-warning",
@@ -83,7 +93,11 @@
       "archivePath": "plugins/content-warning.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/content-warning.js",
+      "note": "Local client-only spoilers; existing spoilers are preserved. No reveal-all or age restriction changes.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.copy-emoji-markdown",
@@ -102,7 +116,11 @@
       "archivePath": "plugins/copy-file-contents.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/copy-file-contents.js",
+      "note": "Explicitly selected Discord CDN text attachments only; 512 KiB cap; no automatic export.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.copy-profile-colors",
@@ -154,7 +172,8 @@
       "archivePath": "plugins/custom-idle.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Requires broad hooks grant and outgoing presence validation."
     },
     {
       "id": "equibird.custom-rpc",
@@ -162,7 +181,8 @@
       "archivePath": "plugins/custom-rpc.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Requires broad hooks grant and outgoing presence validation."
     },
     {
       "id": "equibird.decode-base64",
@@ -181,7 +201,11 @@
       "archivePath": "plugins/download-all-attachments.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/download-all-attachments.js",
+      "note": "Selected message only; links copied instead of opening many browser windows; no file-write API.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.equicord-themes",
@@ -198,7 +222,11 @@
       "archivePath": "plugins/export-messages.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/export-messages.js",
+      "note": "One user-selected message, omits signed attachment links and hidden metadata; no chat history collection.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.fake-profile-themes",
@@ -206,7 +234,8 @@
       "archivePath": "plugins/fake-profile-themes.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Hidden encoded profile data and native profile theme rewrite require separate review."
     },
     {
       "id": "equibird.favorite-anything",
@@ -223,7 +252,8 @@
       "archivePath": "plugins/fix-file-extensions.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Renaming file extensions without transcoding can misrepresent actual formats; conflicts with anonymise-file-names."
     },
     {
       "id": "equibird.friend-invites",
@@ -231,7 +261,8 @@
       "archivePath": "plugins/friend-invites.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.friendship-ranks",
@@ -239,7 +270,8 @@
       "archivePath": "plugins/friendship-ranks.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.google-that",
@@ -258,7 +290,8 @@
       "archivePath": "plugins/hide-media.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.hide-messages",
@@ -266,7 +299,8 @@
       "archivePath": "plugins/hide-messages.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.husk",
@@ -274,7 +308,8 @@
       "archivePath": "plugins/husk.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.i-remember-you",
@@ -282,7 +317,8 @@
       "archivePath": "plugins/i-remember-you.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Persistent user-history collection needs privacy review."
     },
     {
       "id": "equibird.ignore-activities",
@@ -290,7 +326,8 @@
       "archivePath": "plugins/ignore-activities.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Requires broad hooks grant and outgoing presence validation."
     },
     {
       "id": "equibird.ignore-calls",
@@ -298,7 +335,8 @@
       "archivePath": "plugins/ignore-calls.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.in-role",
@@ -306,7 +344,8 @@
       "archivePath": "plugins/in-role.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Enumerating members and caching their roles needs scope and privacy review."
     },
     {
       "id": "equibird.ingtoninator",
@@ -314,7 +353,8 @@
       "archivePath": "plugins/ingtoninator.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.invisible-chat",
@@ -322,7 +362,8 @@
       "archivePath": "plugins/invisible-chat.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Original hidden-content semantics and safe permission boundaries need review."
     },
     {
       "id": "equibird.keyword-notify",
@@ -339,7 +380,8 @@
       "archivePath": "plugins/message-burst.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Avoid repeated automated posting."
     },
     {
       "id": "equibird.message-click-actions",
@@ -356,7 +398,11 @@
       "archivePath": "plugins/message-colors.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/message-colors.js",
+      "note": "Native menu and colored notification; no inline swatches.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.message-fetch-timer",
@@ -364,7 +410,11 @@
       "archivePath": "plugins/message-fetch-timer.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/message-fetch-timer.js",
+      "note": "Request-response latency, not full UI render time; bounded timing state.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.message-link-embeds",
@@ -372,7 +422,8 @@
       "archivePath": "plugins/message-link-embeds.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.message-notifier",
@@ -380,7 +431,8 @@
       "archivePath": "plugins/message-notifier.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Notification monitoring and retention need review."
     },
     {
       "id": "equibird.message-peek",
@@ -388,7 +440,8 @@
       "archivePath": "plugins/message-peek.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Needs verification that only authorized messages are retrieved."
     },
     {
       "id": "equibird.more-commands",
@@ -396,7 +449,8 @@
       "archivePath": "plugins/more-commands.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.music-rich-presence",
@@ -404,7 +458,8 @@
       "archivePath": "plugins/music-rich-presence.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Requires hooks and external scrobbler credentials; archive includes a shared API key, not republished."
     },
     {
       "id": "equibird.mutual-group-dms",
@@ -412,7 +467,8 @@
       "archivePath": "plugins/mutual-group-dms.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.new-guild-settings",
@@ -420,7 +476,8 @@
       "archivePath": "plugins/new-guild-settings.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.no-reply-ping",
@@ -437,7 +494,8 @@
       "archivePath": "plugins/no-track.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.normalize-message-links",
@@ -456,7 +514,8 @@
       "archivePath": "plugins/pause-invites-forever.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Automatic server administrative writes require separate authorization and confirmation."
     },
     {
       "id": "equibird.ping-notifications",
@@ -464,7 +523,8 @@
       "archivePath": "plugins/ping-notifications.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.polish-wording",
@@ -472,7 +532,8 @@
       "archivePath": "plugins/polish-wording.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.preview-message",
@@ -491,7 +552,8 @@
       "archivePath": "plugins/questify.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "No reward automation or quest completion spoofing."
     },
     {
       "id": "equibird.read-all-notifications",
@@ -499,7 +561,8 @@
       "archivePath": "plugins/read-all-notifications.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Mass changes to read state require confirmation design."
     },
     {
       "id": "equibird.repeat-messages",
@@ -507,7 +570,8 @@
       "archivePath": "plugins/repeat-messages.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.replace-google-search",
@@ -515,7 +579,8 @@
       "archivePath": "plugins/replace-google-search.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.reply-ping-control",
@@ -523,7 +588,8 @@
       "archivePath": "plugins/reply-ping-control.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.reveal-all-spoilers",
@@ -531,7 +597,8 @@
       "archivePath": "plugins/reveal-all-spoilers.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Do not automatically expose hidden content."
     },
     {
       "id": "equibird.scheduled-messages",
@@ -539,7 +606,8 @@
       "archivePath": "plugins/scheduled-messages.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "No verified scheduler/explicit per-message confirmation flow."
     },
     {
       "id": "equibird.sed-enhanced",
@@ -547,7 +615,8 @@
       "archivePath": "plugins/sed-enhanced.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Original may delete previous message on empty replacement; no implicit deletion shipped."
     },
     {
       "id": "equibird.send-timestamps",
@@ -575,7 +644,8 @@
       "archivePath": "plugins/show-badges-in-chat.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.show-connections",
@@ -583,7 +653,11 @@
       "archivePath": "plugins/show-connections.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/show-connections.js",
+      "note": "No external lookups, no private connections, no background account discovery; copies visible account names.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.show-me-your-name",
@@ -600,7 +674,11 @@
       "archivePath": "plugins/signature.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/signature.js",
+      "note": "Explicit toggle, empty default signature, length guard; avoids accidental repeated suffix.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.silence-users",
@@ -608,7 +686,8 @@
       "archivePath": "plugins/silence-users.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.song-link",
@@ -616,7 +695,8 @@
       "archivePath": "plugins/song-link.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.split-large-messages",
@@ -624,7 +704,8 @@
       "archivePath": "plugins/split-large-messages.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "review-required",
+      "note": "Multiple asynchronous sends require explicit preview and confirmation."
     },
     {
       "id": "equibird.spotify-share-commands",
@@ -632,7 +713,11 @@
       "archivePath": "plugins/spotify-share-commands.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/spotify-share-commands.js",
+      "note": "Uses only signed-in user's existing Discord Spotify activity; no external credentials.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.sticker-blocker",
@@ -640,7 +725,8 @@
       "archivePath": "plugins/sticker-blocker.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.streaks",
@@ -648,7 +734,8 @@
       "archivePath": "plugins/streaks.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.talk-in-reverse",
@@ -676,7 +763,11 @@
       "archivePath": "plugins/timezones.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/timezones.js",
+      "note": "Manual offsets only; no location inference or external requests; daylight saving must be adjusted manually; no continuously tracking people.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.toast-notifications",
@@ -684,7 +775,8 @@
       "archivePath": "plugins/toast-notifications.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.tone-indicators",
@@ -692,7 +784,11 @@
       "archivePath": "plugins/tone-indicators.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/tone-indicators.js",
+      "note": "On-demand explanations; does not alter received message text; avoids ambiguous or sensitive indicators.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.trivia-ai",
@@ -700,7 +796,8 @@
       "archivePath": "plugins/trivia-ai.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "External message transmission and credentials require explicit consent and secure provider handling."
     },
     {
       "id": "equibird.typing-indicator",
@@ -717,7 +814,11 @@
       "archivePath": "plugins/unindent.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "adaptation-unverified",
+      "file": "plugins/unindent.js",
+      "note": "Outgoing and locally displayed incoming fenced blocks; no edit to someone else's server-side message.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.unit-converter",
@@ -745,7 +846,8 @@
       "archivePath": "plugins/user-voice-show.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "source-review-pending"
+      "status": "source-review-pending",
+      "note": "Archive source identified; Android behavior and API dependencies not yet verified. No executable shipped."
     },
     {
       "id": "equibird.view-icons",
@@ -753,8 +855,11 @@
       "archivePath": "plugins/view-icons.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "android-api-review",
-      "note": "Original uses desktop-only openUrl and submenu; needs Android-specific adaptation."
+      "status": "adaptation-unverified",
+      "note": "Android chooses avatar/banner and copies URL; no desktop openUrl or submenu dependency.",
+      "file": "plugins/view-icons.js",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "equibird.voice-channel-log",
@@ -762,7 +867,8 @@
       "archivePath": "plugins/voice-channel-log.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Do not ship persistent tracking of other people's voice activity."
     },
     {
       "id": "equibird.voice-chat-utilities",
@@ -770,7 +876,8 @@
       "archivePath": "plugins/voice-chat-utilities.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Bulk voice moderation requires explicit permission and per-action confirmation design."
     },
     {
       "id": "equibird.voice-download",
@@ -787,7 +894,8 @@
       "archivePath": "plugins/voice-join-messages.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Avoid monitoring other people's voice joins/leaves by default."
     },
     {
       "id": "equibird.voice-stats",
@@ -795,7 +903,8 @@
       "archivePath": "plugins/voice-stats.js",
       "enabled": true,
       "source": "user-uploaded plugins.zip (2026-12-03); Equibird port attribution",
-      "status": "permission-or-privacy-review"
+      "status": "review-required",
+      "note": "Do not ship persistent tracking of other people's activity."
     },
     {
       "id": "equibird.write-upper-case",

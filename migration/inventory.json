@@ -21,7 +21,8 @@
       "version": "1.0.2",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Original modifies opt-in guild settings and listens for joins. No verified Phoenix join/settings store equivalent; requires account-scoped validation."
     },
     {
       "id": "yumistra.better-animations",
@@ -29,7 +30,8 @@
       "version": "1.0.30",
       "enabled": true,
       "sourceRepo": "https://yumistra.github.io/Freestyle-Valenced/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Native screen transition animation hooks and renderer timing are not exposed by documented plugin API."
     },
     {
       "id": "marklong.better-calls",
@@ -37,7 +39,8 @@
       "version": "1.1.2",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Silent-call network interception alone cannot preserve native remembered Android audio routing; no complete port."
     },
     {
       "id": "palmdevs.better-chat-buttons",
@@ -55,7 +58,8 @@
       "version": "0.9.5",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Native media player lifecycle, PiP and media notification APIs need Android native work."
     },
     {
       "id": "dev.benjii.better-you-bar",
@@ -63,7 +67,8 @@
       "version": "1.0.1",
       "enabled": true,
       "sourceRepo": "https://plugins.benjiisworld.com/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Original account bar layout needs verified native accessibility IDs and view-tree hooks."
     },
     {
       "id": "palmdevs.block-youtube-ads",
@@ -71,7 +76,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Native embedded YouTube WebView integration, not documented by Phoenix UI API."
     },
     {
       "id": "mxtiy.audiofix",
@@ -79,7 +85,8 @@
       "version": "1.0.0.1",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Bluetooth audio routing needs Android call/audio service integration."
     },
     {
       "id": "benjii.dev.theme.catppuccin",
@@ -87,7 +94,8 @@
       "version": "1.3.2",
       "enabled": true,
       "sourceRepo": "https://plugins.benjiisworld.com/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "benjii.dev.theme.celestia",
@@ -95,7 +103,8 @@
       "version": "1.1.7",
       "enabled": true,
       "sourceRepo": "https://plugins.benjiisworld.com/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "dxckie.theme.champagne",
@@ -103,7 +112,8 @@
       "version": "1.1.4",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "thororen.character-counter",
@@ -111,7 +121,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Documented API exposes send interception, not live composer text; a send-time count is not equivalent."
     },
     {
       "id": "marklong.chatbox-avatar",
@@ -119,7 +130,8 @@
       "version": "1.2.6",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Native composer node layout and live account/avatar integration need captured view tree."
     },
     {
       "id": "yumistra.clean-emoji",
@@ -127,7 +139,8 @@
       "version": "1.0.1",
       "enabled": true,
       "sourceRepo": "https://yumistra.github.io/Freestyle-Valenced/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Emoji picker rendering hooks need verification; no replacement for native picker shipped."
     },
     {
       "id": "dev.cocobo1.command-lib",
@@ -135,8 +148,8 @@
       "version": "2.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required",
-      "note": "Phoenix already supplies command registration; assess dependent plugins rather than ship a Valenced API shim."
+      "status": "native-api-replacement",
+      "note": "Phoenix already supplies commands.register; Valenced library ABI cannot be reused, dependent modules need individual rewrites."
     },
     {
       "id": "dxckie.theme.cocoa",
@@ -144,7 +157,8 @@
       "version": "1.4.2",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "marklong.colorful-channels",
@@ -152,7 +166,8 @@
       "version": "1.1.5",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "source-audit-required"
+      "status": "source-audit-required",
+      "note": "Original feature still requires source and Android API verification; no implementation claimed."
     },
     {
       "id": "dev.kmmiio99o.custom.rpc",
@@ -160,7 +175,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://plugins.val.kmmiio99o.dev/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Equibird uses outgoing gateway hooks; requires broad hooks grant and real presence validation; excluded from all-in-one."
     },
     {
       "id": "lisaexists.custom-voice-messages",
@@ -168,7 +184,8 @@
       "version": "1.1.13",
       "enabled": true,
       "sourceRepo": "https://lisaexists.github.io/valenced-plugins/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Documented JS HTTP API lacks binary multipart/voice recorder integration."
     },
     {
       "id": "purpleeyez.darkened.amethyst",
@@ -176,7 +193,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://purple-eyez.github.io/Valenced-Plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "rosie.checkup",
@@ -184,7 +202,8 @@
       "version": "1.1.5",
       "enabled": true,
       "sourceRepo": "https://val.is-your.app/",
-      "status": "source-audit-required"
+      "status": "source-audit-required",
+      "note": "Original feature still requires source and Android API verification; no implementation claimed."
     },
     {
       "id": "k1ngop.disable-call-idle",
@@ -192,8 +211,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required",
-      "note": "Upstream disable-call-idle implementation is desktop-only according to the documented API. Android rewrite needs audit."
+      "status": "blocked-or-review-native",
+      "note": "Official disable-call-idle documented desktop-only; mobile call timer integration not available."
     },
     {
       "id": "com.example.themes",
@@ -201,7 +220,8 @@
       "version": "1.0.1",
       "enabled": true,
       "sourceRepo": "https://valenced.mudrhiod.me/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "contrabag.file-size-on-picker",
@@ -209,7 +229,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Original shows file sizes inside Android media picker, not attachment message menu. Picker node APIs unavailable."
     },
     {
       "id": "benjii.dev.theme.frostfall",
@@ -217,7 +238,8 @@
       "version": "1.1.7",
       "enabled": true,
       "sourceRepo": "https://plugins.benjiisworld.com/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "wolfie.global-badges",
@@ -235,7 +257,8 @@
       "version": "1.1.2",
       "enabled": true,
       "sourceRepo": "https://val.is-your.app/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Native emoji pack/picker support not verified; no entitlement circumvention implemented."
     },
     {
       "id": "palmdevs.google-sans-flex",
@@ -254,7 +277,8 @@
       "version": "1.1.0",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "k1ngop.instant-actions",
@@ -262,7 +286,8 @@
       "version": "1.0.2",
       "enabled": true,
       "sourceRepo": "https://k1ng0p.github.io/Valenced-Plugins-by-k1ng0p/",
-      "status": "source-audit-required"
+      "status": "source-audit-required",
+      "note": "Original feature still requires source and Android API verification; no implementation claimed."
     },
     {
       "id": "k1ngop.last-online-tracker",
@@ -271,7 +296,7 @@
       "enabled": true,
       "sourceRepo": "https://k1ng0p.github.io/Valenced-Plugins-by-k1ng0p/",
       "status": "source-audit-required",
-      "note": "Privacy review required; no background tracking implementation included."
+      "note": "Original feature still requires source and Android API verification; no implementation claimed."
     },
     {
       "id": "valenced.themes.legacy",
@@ -279,7 +304,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "palmdevs.mention-avatars",
@@ -287,7 +313,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Original uses Android native mention renderer; documented text/decoration API cannot reproduce inline avatars."
     },
     {
       "id": "palmdevs.message-logger",
@@ -306,7 +333,8 @@
       "version": "1.6.9",
       "enabled": true,
       "sourceRepo": "https://67.mlem.my/index.json",
-      "status": "source-audit-required"
+      "status": "source-audit-required",
+      "note": "Original feature still requires source and Android API verification; no implementation claimed."
     },
     {
       "id": "rosie.more-alts",
@@ -314,7 +342,8 @@
       "version": "1.1.3",
       "enabled": true,
       "sourceRepo": "https://val.is-your.app/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Account switching integration and secure account storage not exposed to regular plugin API."
     },
     {
       "id": "caramel.fontpacks.more-fonts",
@@ -333,7 +362,8 @@
       "version": "1.0.2",
       "enabled": true,
       "sourceRepo": "https://caramel3625.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "bleelblep.multi-scrobbler",
@@ -341,7 +371,8 @@
       "version": "1.4.0",
       "enabled": true,
       "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "External account authorization and scrobble lifecycle need explicit service integration and original source review."
     },
     {
       "id": "bleelblep.new-members",
@@ -349,7 +380,11 @@
       "version": "0.1.18",
       "enabled": true,
       "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
-      "status": "source-audit-required"
+      "status": "adaptation-unverified",
+      "file": "plugins/new-members.js",
+      "note": "Uses only member join timestamps present on loaded messages; no speculative role icon, no extra member requests.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "mlemception.nocompression",
@@ -357,7 +392,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://67.mlem.my/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Android media compression and upload pipeline integration needs native verification."
     },
     {
       "id": "bleelblep.no-dividers",
@@ -365,7 +401,8 @@
       "version": "0.1.15",
       "enabled": true,
       "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Original hooks TableRowDivider React component; no stable Phoenix divider identifier verified."
     },
     {
       "id": "k1ngop.no-idle",
@@ -373,7 +410,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Equibird custom-idle requires outgoing gateway presence hook with broad hooks grant; no equivalent safe regular-plugin port."
     },
     {
       "id": "marklong.no-suggestions",
@@ -381,7 +419,8 @@
       "version": "1.3.2",
       "enabled": true,
       "sourceRepo": "https://marklong0467.github.io/EskimoPlugins/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Original rewrites channel-list Suggested section and dismisses recent channels; native targets not established."
     },
     {
       "id": "benjii.dev.theme.nocturne",
@@ -389,7 +428,8 @@
       "version": "1.1.7",
       "enabled": true,
       "sourceRepo": "https://plugins.benjiisworld.com/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "benjii.dev.theme.obsidian",
@@ -397,7 +437,8 @@
       "version": "1.1.7",
       "enabled": true,
       "sourceRepo": "https://plugins.benjiisworld.com/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "dxckie.theme.periwinkle",
@@ -405,7 +446,8 @@
       "version": "1.5.3",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "dev.cocobo1.petpet",
@@ -413,8 +455,8 @@
       "version": "1.0.2",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "source-audit-required",
-      "note": "Original requires multipart GIF upload. The documented JavaScript fetch response only exposes text/JSON; no direct attachment port yet."
+      "status": "blocked-or-review-native",
+      "note": "Original generates and uploads GIF; JS fetch only provides text/JSON, no verified binary attachment upload."
     },
     {
       "id": "k1ngop.platform-indicators",
@@ -432,7 +474,8 @@
       "version": "1.1.1",
       "enabled": true,
       "sourceRepo": "https://val.is-your.app/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Custom catalog installation not exposed to plugin API; official installer accepts single .js URL."
     },
     {
       "id": "dev.ketsuyumi.plugin-exporter",
@@ -440,7 +483,8 @@
       "version": "1.0.4",
       "enabled": true,
       "sourceRepo": "https://inkmachinegirl.github.io/Valenced-Plugins/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Documented plugin API cannot enumerate other installed plugins or their private settings; all-in-one inventory is not an export of live configuration."
     },
     {
       "id": "dxckie.plugins-tree",
@@ -448,7 +492,8 @@
       "version": "1.3.1",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "No documented API for enumerating and changing other installed plugins."
     },
     {
       "id": "dev.vadinyt.plus-font",
@@ -467,7 +512,11 @@
       "version": "1.1.5",
       "enabled": true,
       "sourceRepo": "https://k1ng0p.github.io/Valenced-Plugins-by-k1ng0p/",
-      "status": "source-audit-required"
+      "status": "adaptation-unverified",
+      "file": "plugins/profile-replies.js",
+      "note": "Bio quote only; no automatic DM creation or sending, no status/emoji reaction feature.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "bleelblep.pronouns",
@@ -475,7 +524,11 @@
       "version": "1.0.9",
       "enabled": true,
       "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
-      "status": "source-audit-required"
+      "status": "adaptation-unverified",
+      "file": "plugins/pronouns.js",
+      "note": "Only self-published profile text; no inference, PronounDB or chat-wide collection.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "wolfie.questify",
@@ -483,8 +536,8 @@
       "version": "1.0.3",
       "enabled": true,
       "sourceRepo": "https://plugins.obamabot.me/valenced-plugins",
-      "status": "source-audit-required",
-      "note": "Do not emulate completion or manipulate rewards; assess legitimate functionality before any port."
+      "status": "excluded-reward-automation",
+      "note": "No automated reward completion or eligibility manipulation implemented."
     },
     {
       "id": "dev.benjii.quoter",
@@ -492,7 +545,8 @@
       "version": "1.0.4",
       "enabled": true,
       "sourceRepo": "https://plugins.benjiisworld.com/",
-      "status": "source-audit-required"
+      "status": "source-audit-required",
+      "note": "Original feature still requires source and Android API verification; no implementation claimed."
     },
     {
       "id": "marklong.repo-post",
@@ -522,7 +576,8 @@
       "version": "1.2.2",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "caramel.themes.rose-pine",
@@ -530,7 +585,8 @@
       "version": "1.2.0",
       "enabled": true,
       "sourceRepo": "https://caramel3625.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "mudrhiod.rosieblue",
@@ -538,7 +594,8 @@
       "version": "1.0.3",
       "enabled": true,
       "sourceRepo": "https://valenced.mudrhiod.me/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "benjii.dev.theme.sakura",
@@ -546,7 +603,8 @@
       "version": "1.1.7",
       "enabled": true,
       "sourceRepo": "https://plugins.benjiisworld.com/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "dxckie.theme.scarlet",
@@ -554,7 +612,8 @@
       "version": "1.2.2",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "dev.loki-vtx.selectablebios",
@@ -574,8 +633,8 @@
       "version": "1.0.14",
       "enabled": true,
       "sourceRepo": "https://raw.githubusercontent.com/Vadinyt/ValencedFonts/main/index.json",
-      "status": "source-audit-required",
-      "note": "Native Phoenix UI and gesture rewrite required; Android 120 Hz device profiling required."
+      "status": "blocked-or-review-native",
+      "note": "Native Phoenix server-drawer, gesture, virtualization and frame pacing hooks required; cannot reuse React Native FlashList."
     },
     {
       "id": "marklong.server-info",
@@ -617,7 +676,8 @@
       "version": "1.0.2",
       "enabled": true,
       "sourceRepo": "https://loki-vtx.github.io/Valnced-Plugins/",
-      "status": "source-audit-required"
+      "status": "source-audit-required",
+      "note": "Original feature still requires source and Android API verification; no implementation claimed."
     },
     {
       "id": "dev.loki-vtx.SilentEdit",
@@ -625,7 +685,8 @@
       "version": "1.0.1",
       "enabled": true,
       "sourceRepo": "https://loki-vtx.github.io/Valnced-Plugins/",
-      "status": "source-audit-required"
+      "status": "source-audit-required",
+      "note": "Original feature still requires source and Android API verification; no implementation claimed."
     },
     {
       "id": "mudrhiod.solar",
@@ -633,7 +694,8 @@
       "version": "1.2.1",
       "enabled": true,
       "sourceRepo": "https://valenced.mudrhiod.me/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "dxckie.theme.splatoon",
@@ -641,7 +703,8 @@
       "version": "1.2.0",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "bleelblep.staff-tags",
@@ -649,7 +712,11 @@
       "version": "1.3.17",
       "enabled": true,
       "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
-      "status": "source-audit-required"
+      "status": "adaptation-unverified",
+      "file": "plugins/staff-tags.js",
+      "note": "Manual guild-role permission inspection; not native header pills or channel-effective permissions.",
+      "androidStartup": "pending",
+      "androidFunctionalTest": "pending"
     },
     {
       "id": "dxckie.theme.tangerine",
@@ -657,7 +724,8 @@
       "version": "1.1.2",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "bleelblep.text-animation",
@@ -665,7 +733,8 @@
       "version": "0.1.14",
       "enabled": true,
       "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
-      "status": "source-audit-required"
+      "status": "blocked-or-review-native",
+      "note": "Native live editor and cursor animation hooks required."
     },
     {
       "id": "valenced.settings.themes",
@@ -673,7 +742,8 @@
       "version": "1.0.0",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "valenced.api.themes",
@@ -681,7 +751,8 @@
       "version": "1.0.1",
       "enabled": true,
       "sourceRepo": "https://community.valenced.app/index.json",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "bleelblep.timezones",
@@ -689,7 +760,9 @@
       "version": "0.3.0",
       "enabled": true,
       "sourceRepo": "https://bleelblep.github.io/bleel-bazinga-repo/index.json",
-      "status": "source-audit-required"
+      "status": "local-alternative-candidate",
+      "note": "The Equibird Timezones adaptation provides manual offsets and a message menu only; not equivalent to Valenced shared timezone sources or inline tags.",
+      "alternative": "timezones"
     },
     {
       "id": "cookie.valate",
@@ -717,7 +790,8 @@
       "version": "1.1.2",
       "enabled": true,
       "sourceRepo": "https://dxckie-cell.github.io/valenced-plugins/",
-      "status": "android-theme-api-review"
+      "status": "blocked-android-theme-api",
+      "note": "Pinned Sunbird appearance API exposes themes on desktop; Android exposes default font import, not full theme replacement. Native theme implementation required; no approximation shipped."
     },
     {
       "id": "palmdevs.who-reacted",
